@@ -22,33 +22,38 @@
                 <ResourceDictionary Source="pack://application:,,,/Joufflu.Data;component/Controls/DataResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <!--  Header of a node  -->
+            <!--  The key of a node  -->
+            <Style
+                x:Key="DataKeyBox"
+                BasedOn="{StaticResource {x:Type TextBox}}"
+                TargetType="TextBox">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="toolkit:Sizing.Size" Value="sm" />
+                <Setter Property="FontFamily" Value="Consolas" />
+                <Setter Property="Text" Value="{Binding Key, UpdateSourceTrigger=PropertyChanged}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding CanEditKey}" Value="False">
+                        <Setter Property="IsReadOnly" Value="True" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderThickness" Value="0" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  Header of an object or an array  -->
             <DataTemplate x:Key="DataNodeHeader">
-                <Grid toolkit:Spacing.Gap="4">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="auto" />
-                    </Grid.ColumnDefinitions>
+                <StackPanel toolkit:Spacing.Gap="4" Orientation="Horizontal">
                     <jata:DataIcon Type="{Binding Type}" />
-                    <TextBox
-                        Grid.Column="1"
-                        VerticalAlignment="Center"
-                        toolkit:Sizing.Size="sm"
-                        FontFamily="Consolas"
-                        Text="{Binding Key, UpdateSourceTrigger=PropertyChanged}">
-                        <TextBox.Style>
-                            <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="TextBox">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CanEditKey}" Value="False">
-                                        <Setter Property="IsReadOnly" Value="True" />
-                                        <Setter Property="Background" Value="Transparent" />
-                                        <Setter Property="BorderThickness" Value="0" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBox.Style>
-                    </TextBox>
-                </Grid>
+                    <TextBox Style="{StaticResource DataKeyBox}" />
+                </StackPanel>
+            </DataTemplate>
+
+            <!--  Header of a value : only a value has an input, a path showing its own icon  -->
+            <DataTemplate x:Key="DataValueHeader">
+                <StackPanel toolkit:Spacing.Gap="4" Orientation="Horizontal">
+                    <jata:DataIcon Input="{Binding Input}" Type="{Binding Type}" />
+                    <TextBox Style="{StaticResource DataKeyBox}" />
+                </StackPanel>
             </DataTemplate>
 
         </ResourceDictionary>
@@ -68,17 +73,6 @@
             </Style>
         </TreeView.ItemContainerStyle>
         <TreeView.Resources>
-            <x:Array x:Key="DataTypes" Type="{x:Type jodels:EnumDataType}">
-                <x:Static Member="jodels:EnumDataType.String" />
-                <x:Static Member="jodels:EnumDataType.Integer" />
-                <x:Static Member="jodels:EnumDataType.Number" />
-                <x:Static Member="jodels:EnumDataType.Boolean" />
-                <x:Static Member="jodels:EnumDataType.TimeSpan" />
-                <x:Static Member="jodels:EnumDataType.DateTime" />
-                <x:Static Member="jodels:EnumDataType.Choice" />
-                <x:Static Member="jodels:EnumDataType.Array" />
-                <x:Static Member="jodels:EnumDataType.Object" />
-            </x:Array>
             <DataTemplate DataType="{x:Type converters:DataArrayAddRow}">
                 <Grid>
                     <Button
@@ -103,7 +97,7 @@
                             <TextBlock VerticalAlignment="Center">Add</TextBlock>
                         </StackPanel>
                         <jnputs:Dropdown.Popup>
-                            <ItemsControl ItemsSource="{StaticResource DataTypes}">
+                            <ItemsControl ItemsSource="{x:Static converters:DataAddChoice.All}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Button
@@ -112,8 +106,8 @@
                                             CommandParameter="{Binding}"
                                             Style="{StaticResource GhostButton}">
                                             <StackPanel toolkit:Spacing.Gap="4" Orientation="Horizontal">
-                                                <jata:DataIcon Type="{Binding}" />
-                                                <TextBlock Text="{Binding}" />
+                                                <jata:DataIcon Input="{Binding Input}" Type="{Binding Type}" />
+                                                <TextBlock Text="{Binding Name}" />
                                             </StackPanel>
                                         </Button>
                                     </DataTemplate>
@@ -134,7 +128,7 @@
                         <TextBlock VerticalAlignment="Center">Add</TextBlock>
                     </StackPanel>
                     <jnputs:Dropdown.Popup>
-                        <ItemsControl ItemsSource="{StaticResource DataTypes}">
+                        <ItemsControl ItemsSource="{x:Static converters:DataAddChoice.All}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Button
@@ -143,8 +137,8 @@
                                         CommandParameter="{Binding}"
                                         Style="{StaticResource GhostButton}">
                                         <StackPanel toolkit:Spacing.Gap="4" Orientation="Horizontal">
-                                            <jata:DataIcon Type="{Binding}" />
-                                            <TextBlock Text="{Binding}" />
+                                            <jata:DataIcon Input="{Binding Input}" Type="{Binding Type}" />
+                                            <TextBlock Text="{Binding Name}" />
                                         </StackPanel>
                                     </Button>
                                 </DataTemplate>
@@ -221,7 +215,7 @@
                         <ColumnDefinition Width="auto" />
                         <ColumnDefinition Width="auto" />
                     </Grid.ColumnDefinitions>
-                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource DataNodeHeader}" />
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource DataValueHeader}" />
                     <ContentControl
                         Grid.Column="1"
                         VerticalAlignment="Center"

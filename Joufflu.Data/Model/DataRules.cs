@@ -39,6 +39,14 @@ public static class DataInputs
         Multiline => EnumDataInput.Multiline,
         _ => EnumDataInput.Text,
     };
+
+    /// <summary>The value of <see cref="SchemaKey"/> [input] is written as, null for a line of text : the default needs no key.</summary>
+    public static string? KeyOf(EnumDataInput input) => input switch
+    {
+        EnumDataInput.File => File,
+        EnumDataInput.Multiline => Multiline,
+        _ => null,
+    };
 }
 
 /// <summary>

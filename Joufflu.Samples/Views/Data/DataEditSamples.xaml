@@ -18,7 +18,7 @@
             <c:CodeExample
                 Title="Build from scratch"
                 Code="{Binding EditCode}"
-                Description="DataEdit builds a node freely: add properties and array items of any type, rename keys and set values. A key must be unique within its object.">
+                Description="DataEdit builds a node freely: add properties and array items of any type (a Path is a string picked with a FilePicker), rename keys and set values. A key must be unique within its object.">
                 <Grid Height="420" toolkit:Spacing.Gap="4">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />

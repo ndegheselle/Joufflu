@@ -22,6 +22,8 @@ public DataObject Node { get; set; } = new("");
 
 - New properties are named `key`, `key 1`, `key 2`…; a duplicate key is flagged on its text box.
 - **Add** on an array picks the item type, or clones its `Template` when it has one.
+- **Path** in the **Add** menu is a string typed with a `FilePicker` (`Input` is `EnumDataInput.File`).
+  `ToJsonSchema()` writes it as `x-input: file`, so [Data form](data-form.md) shows the same picker.
 - A `Choice` value edits its options (strings) from the list button next to it: type one and
   press Enter, or remove one. The first option becomes the value.
 

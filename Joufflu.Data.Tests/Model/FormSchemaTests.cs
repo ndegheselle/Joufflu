@@ -61,6 +61,22 @@ public class FormSchemaTests
         Assert.That(field.FileFilter, Is.EqualTo("CSV|*.csv"));
     }
 
+    [Test]
+    public async Task A_path_keeps_its_input_and_filter_through_its_schema()
+    {
+        DataObject root = new("");
+        root.Add(new DataValue(EnumDataType.String, "Report", []) { Input = EnumDataInput.File, FileFilter = "PDF|*.pdf" });
+
+        JsonSchema written = await JsonSchema.FromJsonAsync(root.ToJsonSchema().ToJson());
+        DataValue read = (DataValue)((DataObject)written.ToDataNode()).Properties.Single();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(read.Input, Is.EqualTo(EnumDataInput.File));
+            Assert.That(read.FileFilter, Is.EqualTo("PDF|*.pdf"));
+        });
+    }
+
     [TestCase(0L, "At least 1.")]
     [TestCase(101L, "At most 100.")]
     [TestCase(50L, null)]

@@ -485,6 +485,21 @@ public static class DataFactory
                 }
                 break;
         }
+
+        FillInput(schema, value);
+    }
+
+    /// <summary>The <see cref="DataInputs"/> keys of [value], so a form built from the schema types it the same way.</summary>
+    private static void FillInput(JsonSchema schema, DataValue value)
+    {
+        string? input = DataInputs.KeyOf(value.Input);
+        if (input is null)
+            return;
+
+        schema.ExtensionData ??= new Dictionary<string, object?>();
+        schema.ExtensionData[DataInputs.SchemaKey] = input;
+        if (value.FileFilter != "")
+            schema.ExtensionData[DataInputs.FileFilterSchemaKey] = value.FileFilter;
     }
 
     /// <summary>The type all the non null [options] share, none if they differ.</summary>

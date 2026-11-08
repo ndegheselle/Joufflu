@@ -55,9 +55,9 @@ public partial class DataArrayAddRow(DataArray array)
     private void AddFromTemplate() => Array.AddFromTemplate();
 
     [RelayCommand]
-    private void AddOfType(EnumDataType type)
+    private void AddOfType(DataAddChoice choice)
     {
-        DataNode item = DataNode.Create(type, "");
+        DataNode item = choice.Create("");
         Array.Add(item);
     }
 }
@@ -71,10 +71,41 @@ public partial class DataObjectAddRow(DataObject obj)
     public bool IsExpanded { get; set; }
 
     [RelayCommand]
-    private void Add(EnumDataType type)
+    private void Add(DataAddChoice choice)
     {
         string key = Object.UniqueKey("key");
-        DataNode property = DataNode.Create(type, key);
+        DataNode property = choice.Create(key);
         Object.Add(property);
+    }
+}
+
+/// <summary>
+/// What the add rows offer : a type, and for a string the way it is typed. A path is a string
+/// typed with <see cref="EnumDataInput.File"/>, as a schema writes it, not a type of its own.
+/// </summary>
+public record DataAddChoice(EnumDataType Type, EnumDataInput Input = EnumDataInput.Text)
+{
+    public static IReadOnlyList<DataAddChoice> All { get; } =
+    [
+        new(EnumDataType.String),
+        new(EnumDataType.String, EnumDataInput.File),
+        new(EnumDataType.Integer),
+        new(EnumDataType.Number),
+        new(EnumDataType.Boolean),
+        new(EnumDataType.TimeSpan),
+        new(EnumDataType.DateTime),
+        new(EnumDataType.Choice),
+        new(EnumDataType.Array),
+        new(EnumDataType.Object),
+    ];
+
+    public string Name => Controls.DataIcon.NameOf(Type, Input);
+
+    /// <summary>An empty node of the choice under [key], see <see cref="DataNode.Create"/>.</summary>
+    public DataNode Create(string key)
+    {
+        if (Input == EnumDataInput.Text)
+            return DataNode.Create(Type, key);
+        return new DataValue(Type, key, []) { Input = Input };
     }
 }

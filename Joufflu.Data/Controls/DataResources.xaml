@@ -54,6 +54,11 @@
     <DataTemplate x:Key="TimeEditor">
         <jnputs:TimeSpanPicker Value="{Binding Value}" />
     </DataTemplate>
+
+    <converters:DataFileOptionsConverter x:Key="FileOptionsConverter" />
+    <DataTemplate x:Key="FileEditor">
+        <jnputs:FilePicker FilePath="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Options="{Binding FileFilter, Converter={StaticResource FileOptionsConverter}}" />
+    </DataTemplate>
     <!--#endregion-->
 
     <converters:DataManualValuesConverter x:Key="ManualValuesConverter" />
@@ -68,6 +73,7 @@
         DateTemplate="{StaticResource DateEditor}"
         EnumerationTemplate="{StaticResource EnumerationEditor}"
         FallbackTemplate="{StaticResource StringEditor}"
+        FileTemplate="{StaticResource FileEditor}"
         IntegerTemplate="{StaticResource IntegerEditor}"
         NumberTemplate="{StaticResource NumberEditor}"
         StringTemplate="{StaticResource StringEditor}"

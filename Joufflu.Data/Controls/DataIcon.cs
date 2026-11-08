@@ -26,26 +26,51 @@ public class DataIcon : FontIcon
         set => SetValue(TypeProperty, value);
     }
 
+    public static readonly DependencyProperty InputProperty = DependencyProperty.Register(
+        nameof(Input), typeof(EnumDataInput), typeof(DataIcon),
+        new PropertyMetadata(EnumDataInput.Text, (d, _) => ((DataIcon)d).Refresh()));
+
+    /// <summary>How a string is typed : a path has a glyph of its own, the type decides otherwise.</summary>
+    public EnumDataInput Input
+    {
+        get => (EnumDataInput)GetValue(InputProperty);
+        set => SetValue(InputProperty, value);
+    }
+
     public DataIcon() { Refresh(); }
 
     private void Refresh()
     {
-        Text = GlyphOf(Type);
-        ToolTip = Type?.ToString() ?? "null";
+        Text = GlyphOf(Type, Input);
+        ToolTip = NameOf(Type, Input);
     }
 
-    /// <summary>The glyph [type] is read by.</summary>
-    public static string GlyphOf(EnumDataType? type) => type switch
+    /// <summary>The glyph [type] typed through [input] is read by.</summary>
+    public static string GlyphOf(EnumDataType? type, EnumDataInput input = EnumDataInput.Text)
     {
-        null => LucideFontIcons.CircleSlash,
-        EnumDataType.Object => LucideFontIcons.Braces,
-        EnumDataType.Array => LucideFontIcons.Brackets,
-        EnumDataType.String => LucideFontIcons.Type,
-        EnumDataType.Integer or EnumDataType.Number => LucideFontIcons.Hash,
-        EnumDataType.Boolean => LucideFontIcons.ToggleLeft,
-        EnumDataType.DateTime => LucideFontIcons.Calendar,
-        EnumDataType.TimeSpan => LucideFontIcons.Timer,
-        EnumDataType.Choice => LucideFontIcons.List,
-        _ => LucideFontIcons.CircleHelp
-    };
+        if (input == EnumDataInput.File)
+            return LucideFontIcons.File;
+
+        return type switch
+        {
+            null => LucideFontIcons.CircleSlash,
+            EnumDataType.Object => LucideFontIcons.Braces,
+            EnumDataType.Array => LucideFontIcons.Brackets,
+            EnumDataType.String => LucideFontIcons.Type,
+            EnumDataType.Integer or EnumDataType.Number => LucideFontIcons.Hash,
+            EnumDataType.Boolean => LucideFontIcons.ToggleLeft,
+            EnumDataType.DateTime => LucideFontIcons.Calendar,
+            EnumDataType.TimeSpan => LucideFontIcons.Timer,
+            EnumDataType.Choice => LucideFontIcons.List,
+            _ => LucideFontIcons.CircleHelp
+        };
+    }
+
+    /// <summary>The name [type] typed through [input] is read by.</summary>
+    public static string NameOf(EnumDataType? type, EnumDataInput input = EnumDataInput.Text)
+    {
+        if (input == EnumDataInput.File)
+            return "Path";
+        return type?.ToString() ?? "null";
+    }
 }

@@ -82,7 +82,8 @@ JsonSchema schema = Node.ToJsonSchema();
 string json = schema.ToJson();
 ```
 
-Keys, `Description`, `IsNullable`, `IsRequired` and the enum `Options` are kept; values are not.
+Keys, `Description`, `IsNullable`, `IsRequired`, the enum `Options` and the `x-input` /
+`x-file-filter` of a [form input](data-form.md) are kept; values are not.
 
 ## From JSON
 

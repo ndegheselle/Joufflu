@@ -21,7 +21,6 @@
                 <ResourceDictionary Source="pack://application:,,,/Joufflu.Data;component/Controls/DataResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <converters:DataFileOptionsConverter x:Key="FileOptionsConverter" />
             <converters:DataManualToggleVisibilityConverter x:Key="ManualToggleVisibilityConverter" />
             <converters:DataArrayValuesConverter x:Key="ArrayValuesConverter" />
             <Thickness x:Key="ItemsSpacing">0,0,0,4</Thickness>
@@ -36,10 +35,6 @@
                     Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
                     TextWrapping="Wrap"
                     VerticalScrollBarVisibility="Auto" />
-            </DataTemplate>
-
-            <DataTemplate x:Key="FileEditor">
-                <jnputs:FilePicker FilePath="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Options="{Binding FileFilter, Converter={StaticResource FileOptionsConverter}}" />
             </DataTemplate>
 
             <jata:DataValueTemplateSelector
