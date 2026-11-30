@@ -79,6 +79,8 @@ public class ShellViewModel : ObservableObject, IDisposable
             () => new());
         Register<ThemeTokensViewModel, ThemeTokens>("Design tokens", "Every colour, brush and dimension a theme is made of.",
             () => new());
+        Register<LocalizationSamplesViewModel, LocalizationSamples>("Localization", "Switch the controls between English and French live, or add a language of your own.",
+            () => new(Toasts));
 
         // Natives
         Register<TypographySamplesViewModel, TypographySamples>("Typography", "Text sizes, headings, muted text and the named text styles.",

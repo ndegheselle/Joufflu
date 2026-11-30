@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Joufflu.Data.Converters;
+using Joufflu.Data.Localization;
 using Newtonsoft.Json.Linq;
 
 namespace Joufflu.Data.Model;
@@ -169,7 +170,7 @@ public abstract partial class DataNode : ObservableObject, INotifyDataErrorInfo
 
         foreach (DataNode node in siblings)
             node.SetKeyError(node.Key is not null && duplicates?.Contains(node.Key) == true
-                ? $"The key [{node.Key}] is already used."
+                ? DataTexts.Format(DataTexts.KeyAlreadyUsed, node.Key)
                 : null);
     }
 

@@ -10,6 +10,7 @@
     xmlns:jonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
     xmlns:jonverters="clr-namespace:Joufflu.Converters;assembly=Joufflu"
     xmlns:joufflu="clr-namespace:Joufflu;assembly=Joufflu"
+    xmlns:localization="clr-namespace:Joufflu.Data.Localization"
     xmlns:local="clr-namespace:Joufflu.Data.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:toolkit="clr-namespace:Joufflu.Toolkit;assembly=Joufflu"
@@ -83,7 +84,7 @@
                         Visibility="{Binding Array.Template, Converter={x:Static jonverters:VisibilityConverter.Default}}">
                         <StackPanel toolkit:Spacing.Gap="2" Orientation="Horizontal">
                             <jonts:FontIcon Text="{x:Static jonts:LucideFontIcons.Plus}" />
-                            <TextBlock VerticalAlignment="Center">Add</TextBlock>
+                            <TextBlock VerticalAlignment="Center" Text="{localization:DataText Add}" />
                         </StackPanel>
                     </Button>
                     <ToggleButton
@@ -94,7 +95,7 @@
                         Visibility="{Binding Array.Template, Converter={x:Static jonverters:VisibilityConverter.Default}, ConverterParameter=False}">
                         <StackPanel toolkit:Spacing.Gap="2" Orientation="Horizontal">
                             <jonts:FontIcon Text="{x:Static jonts:LucideFontIcons.Plus}" />
-                            <TextBlock VerticalAlignment="Center">Add</TextBlock>
+                            <TextBlock VerticalAlignment="Center" Text="{localization:DataText Add}" />
                         </StackPanel>
                         <jnputs:Dropdown.Popup>
                             <ItemsControl ItemsSource="{x:Static converters:DataAddChoice.All}">
@@ -125,7 +126,7 @@
                     Style="{StaticResource SoftPrimaryToggleButton}">
                     <StackPanel toolkit:Spacing.Gap="2" Orientation="Horizontal">
                         <jonts:FontIcon Text="{x:Static jonts:LucideFontIcons.Plus}" />
-                        <TextBlock VerticalAlignment="Center">Add</TextBlock>
+                        <TextBlock VerticalAlignment="Center" Text="{localization:DataText Add}" />
                     </StackPanel>
                     <jnputs:Dropdown.Popup>
                         <ItemsControl ItemsSource="{x:Static converters:DataAddChoice.All}">
@@ -228,7 +229,7 @@
                         Grid.Column="2"
                         toolkit:Sizing.IsSquare="True"
                         toolkit:Sizing.Size="sm"
-                        ToolTip="Edit the options">
+                        ToolTip="{localization:DataText EditOptions}">
                         <ToggleButton.Style>
                             <Style BasedOn="{StaticResource {x:Type ToggleButton}}" TargetType="ToggleButton">
                                 <Setter Property="Visibility" Value="Collapsed" />

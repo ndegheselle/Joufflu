@@ -67,6 +67,35 @@ Or a `ComboBox`:
           SelectedItem="{Binding Theme, Source={x:Static themes:ThemeManager.Instance}, Mode=TwoWay}" />
 ```
 
+## Localization (`Joufflu.Localization`)
+
+`LocalizationManager.Instance.Culture` (a `CultureInfo`, the Windows UI culture by default)
+sets the language of every Joufflu control; assigning it updates the displayed texts live.
+English and French ship. Texts live in `Joufflu.Inputs`, `Joufflu.Navigation`,
+`Joufflu.FileExplorer` and `Joufflu.Data` (each `<Package>/Localization/Strings.resx`); core and
+Feedback have none. XAML: `{localization:InputsText Key}`, `NavigationText`, `ExplorerText`,
+`DataText` (namespace `<Package>.Localization`).
+
+```csharp
+// OnStartup. Add a language or reword texts from the app's own .resx (same keys as the
+// package's neutral Strings.resx, e.g. Joufflu.FileExplorer/Localization/Strings.resx).
+LocalizationManager.Instance.AddSource(
+    new ResourceManager("MyApp.Localization.JouffluTexts", typeof(App).Assembly));
+LocalizationManager.Instance.Culture = new CultureInfo("de");
+```
+
+Lookup: added sources (latest first), then the package's texts; in each, the culture then its
+language (`fr-BE`, `fr`); then English; then the key itself. The app's **neutral** `.resx` is
+never read (write `JouffluTexts.en.resx` to reword English). Missing keys keep Joufflu's text.
+
+Dates and numbers in bindings follow `FrameworkElement.Language` (en-US by default), which the
+app sets once: `FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
+new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(culture.IetfLanguageTag)))`.
+
+A package of your own: derive `LocalizedTextExtension`, override `BuiltIn` with its
+`ResourceManager`, then `{local:MyText Key}` or `{local:MyText Key, Value={Binding Count}}`
+(fills `{0}`). In code: `LocalizationManager.Instance.GetString(key, builtIn)` / `Format(key, builtIn, args)`.
+
 ## Overriding tokens without a new theme
 
 Tweak dimensions (or colours for every theme) in a dictionary merged **after** the core

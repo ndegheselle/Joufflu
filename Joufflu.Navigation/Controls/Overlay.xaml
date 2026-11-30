@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:fonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
     xmlns:joufflu="clr-namespace:Joufflu;assembly=Joufflu"
+    xmlns:localization="clr-namespace:Joufflu.Navigation.Localization"
     xmlns:nav="clr-namespace:Joufflu.Navigation"
     xmlns:toolkit="clr-namespace:Joufflu.Toolkit;assembly=Joufflu">
 
@@ -137,7 +138,7 @@
                     Style="{StaticResource SecondaryButton}">
                     <StackPanel Orientation="Horizontal">
                         <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.x}" />
-                        <TextBlock Margin="4,0,0,0" Text="Cancel" />
+                        <TextBlock Margin="4,0,0,0" Text="{localization:NavigationText Cancel}" />
                     </StackPanel>
                 </Button>
                 <Button
@@ -146,7 +147,7 @@
                     Style="{StaticResource PrimaryButton}">
                     <StackPanel Orientation="Horizontal">
                         <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Check}" />
-                        <TextBlock Margin="4,0,0,0" Text="Confirm" />
+                        <TextBlock Margin="4,0,0,0" Text="{localization:NavigationText Confirm}" />
                     </StackPanel>
                 </Button>
             </StackPanel>

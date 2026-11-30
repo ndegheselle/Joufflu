@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fileSystem="clr-namespace:Joufflu.FileExplorer.FileSystem"
     xmlns:fonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
+    xmlns:localization="clr-namespace:Joufflu.FileExplorer.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     mc:Ignorable="d">
@@ -17,7 +18,7 @@
             <MenuItem
                 Command="{Binding BeginRenameCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Rename"
+                Header="{localization:ExplorerText Rename}"
                 InputGestureText="F2">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Pencil}" />
@@ -27,7 +28,7 @@
             <MenuItem
                 Command="{Binding OpenCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Open">
+                Header="{localization:ExplorerText Open}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FolderOpen}" />
                 </MenuItem.Icon>
@@ -35,7 +36,7 @@
             <MenuItem
                 Command="{Binding OpenInExplorerCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Open in explorer">
+                Header="{localization:ExplorerText OpenInExplorer}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FolderOpenDot}" />
                 </MenuItem.Icon>
@@ -43,7 +44,7 @@
             <MenuItem
                 Command="{Binding CopyPathCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Copy path">
+                Header="{localization:ExplorerText CopyPath}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Copy}" />
                 </MenuItem.Icon>
@@ -51,7 +52,7 @@
             <Separator />
             <MenuItem
                 Command="{Binding CopyCommand}"
-                Header="Copy"
+                Header="{localization:ExplorerText Copy}"
                 InputGestureText="Ctrl+C">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ClipboardCopy}" />
@@ -60,7 +61,7 @@
             <MenuItem
                 Command="{Binding PasteCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Paste"
+                Header="{localization:ExplorerText Paste}"
                 InputGestureText="Ctrl+V">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ClipboardPaste}" />
@@ -68,7 +69,7 @@
             </MenuItem>
             <MenuItem
                 Command="{Binding CutCommand}"
-                Header="Cut"
+                Header="{localization:ExplorerText Cut}"
                 InputGestureText="Ctrl+X">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ClipboardX}" />
@@ -77,8 +78,8 @@
             <Separator />
             <MenuItem
                 Command="{Binding RemoveCommand}"
-                Header="Delete"
-                InputGestureText="Delete"
+                Header="{localization:ExplorerText Delete}"
+                InputGestureText="{localization:ExplorerText DeleteKey}"
                 Style="{StaticResource DangerMenuItem}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Trash}" />
@@ -91,7 +92,7 @@
             <MenuItem
                 Command="{Binding BeginRenameCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Rename"
+                Header="{localization:ExplorerText Rename}"
                 InputGestureText="F2">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Pencil}" />
@@ -101,7 +102,7 @@
             <MenuItem
                 Command="{Binding OpenCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Open">
+                Header="{localization:ExplorerText Open}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FileSearch}" />
                 </MenuItem.Icon>
@@ -109,7 +110,7 @@
             <MenuItem
                 Command="{Binding OpenWithDefaultCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Open with default software">
+                Header="{localization:ExplorerText OpenWithDefault}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FileScan}" />
                 </MenuItem.Icon>
@@ -117,7 +118,7 @@
             <MenuItem
                 Command="{Binding OpenInExplorerCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Open in explorer">
+                Header="{localization:ExplorerText OpenInExplorer}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FolderOpenDot}" />
                 </MenuItem.Icon>
@@ -125,7 +126,7 @@
             <MenuItem
                 Command="{Binding CopyPathCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Copy path">
+                Header="{localization:ExplorerText CopyPath}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Copy}" />
                 </MenuItem.Icon>
@@ -133,7 +134,7 @@
             <Separator />
             <MenuItem
                 Command="{Binding CopyCommand}"
-                Header="Copy"
+                Header="{localization:ExplorerText Copy}"
                 InputGestureText="Ctrl+C">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ClipboardCopy}" />
@@ -141,7 +142,7 @@
             </MenuItem>
             <MenuItem
                 Command="{Binding CutCommand}"
-                Header="Cut"
+                Header="{localization:ExplorerText Cut}"
                 InputGestureText="Ctrl+X">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ClipboardX}" />
@@ -150,8 +151,8 @@
             <Separator />
             <MenuItem
                 Command="{Binding RemoveCommand}"
-                Header="Delete"
-                InputGestureText="Delete"
+                Header="{localization:ExplorerText Delete}"
+                InputGestureText="{localization:ExplorerText DeleteKey}"
                 Style="{StaticResource DangerMenuItem}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Trash}" />
@@ -163,7 +164,7 @@
         <ContextMenu d:DataContext="{d:DesignInstance Type=base:ExplorerMenuContext}">
             <MenuItem
                 Command="{Binding CopyCommand}"
-                Header="Copy"
+                Header="{localization:ExplorerText Copy}"
                 InputGestureText="Ctrl+C">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ClipboardCopy}" />
@@ -171,7 +172,7 @@
             </MenuItem>
             <MenuItem
                 Command="{Binding CutCommand}"
-                Header="Cut"
+                Header="{localization:ExplorerText Cut}"
                 InputGestureText="Ctrl+X">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ClipboardX}" />
@@ -180,8 +181,8 @@
             <Separator />
             <MenuItem
                 Command="{Binding RemoveCommand}"
-                Header="Delete"
-                InputGestureText="Delete"
+                Header="{localization:ExplorerText Delete}"
+                InputGestureText="{localization:ExplorerText DeleteKey}"
                 Style="{StaticResource DangerMenuItem}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Trash}" />
@@ -194,7 +195,7 @@
             <MenuItem
                 Command="{Binding CreateDirectoryCommand}"
                 CommandParameter="{Binding Node}"
-                Header="New directory">
+                Header="{localization:ExplorerText NewDirectory}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FolderPlus}" />
                 </MenuItem.Icon>
@@ -202,7 +203,7 @@
             <MenuItem
                 Command="{Binding OpenInExplorerCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Open in explorer">
+                Header="{localization:ExplorerText OpenInExplorer}">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FolderOpenDot}" />
                 </MenuItem.Icon>
@@ -210,7 +211,7 @@
             <MenuItem
                 Command="{Binding PasteCommand}"
                 CommandParameter="{Binding Node}"
-                Header="Paste"
+                Header="{localization:ExplorerText Paste}"
                 InputGestureText="Ctrl+V">
                 <MenuItem.Icon>
                     <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ClipboardPaste}" />

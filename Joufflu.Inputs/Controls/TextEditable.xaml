@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:fonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
     xmlns:joufflu="clr-namespace:Joufflu;assembly=Joufflu"
+    xmlns:localization="clr-namespace:Joufflu.Inputs.Localization"
     xmlns:local="clr-namespace:Joufflu.Inputs.Controls"
     xmlns:toolkit="clr-namespace:Joufflu.Toolkit;assembly=Joufflu">
 
@@ -39,7 +40,7 @@
                                 VerticalAlignment="Center"
                                 Cursor="Hand"
                                 Text="{Binding Text}"
-                                ToolTip="Double click to edit">
+                                ToolTip="{localization:InputsText DoubleClickToEdit}">
                                 <TextBlock.InputBindings>
                                     <MouseBinding Command="{Binding EditCommand}" Gesture="LeftDoubleClick" />
                                 </TextBlock.InputBindings>

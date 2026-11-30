@@ -58,9 +58,9 @@ internal static class ExplorerPaths
 
     /// <summary>
     /// "File - Copy.ext", then "File - Copy (2).ext" while <paramref name="isTaken"/>, the way Windows names a copy
-    /// made next to its source.
+    /// made next to its source, <paramref name="copySuffix"/> being "Copy" in the language of the interface.
     /// </summary>
-    public static string CopyName(string name, Func<string, bool> isTaken)
+    public static string CopyName(string name, string copySuffix, Func<string, bool> isTaken)
     {
         string bareName = Path.GetFileNameWithoutExtension(name);
         string extension = Path.GetExtension(name);
@@ -68,7 +68,7 @@ internal static class ExplorerPaths
         for (int index = 1; index < int.MaxValue; index++)
         {
             string number = index > 1 ? $" ({index})" : "";
-            string candidate = $"{bareName} - Copy{number}{extension}";
+            string candidate = $"{bareName} - {copySuffix}{number}{extension}";
             if (!isTaken(candidate))
                 return candidate;
         }
@@ -77,12 +77,11 @@ internal static class ExplorerPaths
     }
 
     /// <summary>
-    /// "New folder", then "New folder (2)" while <paramref name="isTaken"/>, the way Windows does.
+    /// <paramref name="baseName"/> ("New folder" in the language of the interface), then "New folder (2)" while
+    /// <paramref name="isTaken"/>, the way Windows does.
     /// </summary>
-    public static string NewDirectoryName(Func<string, bool> isTaken)
+    public static string NewDirectoryName(string baseName, Func<string, bool> isTaken)
     {
-        const string baseName = "New folder";
-
         for (int index = 1; index < int.MaxValue; index++)
         {
             string candidate = index > 1 ? $"{baseName} ({index})" : baseName;

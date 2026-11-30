@@ -136,6 +136,8 @@ C# namespaces:
 | Type | Namespace |
 |---|---|
 | `ThemeManager` | `Joufflu.Themes` |
+| `LocalizationManager`, `LocalizedTextExtension` | `Joufflu.Localization` |
+| `InputsTextExtension`, `NavigationTextExtension`, `ExplorerTextExtension`, `DataTextExtension` | `Joufflu.<Package>.Localization` |
 | `Navigator`, `INavigator`, `IPage`, `Overlayer`, `IOverlayer`, `OverlayOptions`, `IOverlayContent`, `EnumConfirmationType` | `Joufflu.Navigation` |
 | `ToastService`, `IToastService`, `ToastOptions`, `ToastType` | `Joufflu.Feedback` |
 | `ToastContainer`, `ToastPosition`, `Badge`, `BadgeVariant`, `Spinner` | `Joufflu.Feedback.Controls` |
@@ -192,7 +194,7 @@ Read the one matching the task before writing code:
 |---|---|
 | [references/natives.md](references/natives.md) | Named styles: buttons and toggle buttons, cards, typography, text boxes (`MultilineTextBox`), menu items, lists; `FontIcon`, `Chevron`; styled natives |
 | [references/toolkit.md](references/toolkit.md) | `Sizing`, `Spacing`, `Derive`, `SharedWidth`, `Tooltip`, `PopupPlacement`, `Animate`, `DropTarget`/`DragSource`, converters, helpers |
-| [references/theming.md](references/theming.md) | `ThemeManager`, custom themes, persistence, switcher, every design token |
+| [references/theming.md](references/theming.md) | `ThemeManager`, custom themes, persistence, switcher, every design token, localization (`LocalizationManager`) |
 | [references/inputs.md](references/inputs.md) | All `Joufflu.Inputs` controls and `Dropdown` |
 | [references/navigation.md](references/navigation.md) | `ThemedWindow` shell, `NavigationMenu`, `Navigator`, overlays, `Paging` |
 | [references/feedback.md](references/feedback.md) | `Badge`, `Spinner`, toasts |

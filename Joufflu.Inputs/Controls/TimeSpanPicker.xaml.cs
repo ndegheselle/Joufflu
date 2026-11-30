@@ -1,5 +1,6 @@
 using System.Windows;
 using Joufflu.Inputs.Controls.Format;
+using Joufflu.Inputs.Localization;
 
 namespace Joufflu.Inputs.Controls
 {
@@ -13,13 +14,13 @@ namespace Joufflu.Inputs.Controls
         protected override IReadOnlyList<FormatPart> DefaultParts { get; } =
         [
             TimeGroup(max: 365, stringFormat: "000"),
-            new FormatLiteral { Text = "d " },
+            new FormatLiteral { Text = InputsTexts.Get(InputsTexts.TimeSpanDays) + " " },
             TimeGroup(max: 23, stringFormat: "00"),
-            new FormatLiteral { Text = "h " },
+            new FormatLiteral { Text = InputsTexts.Get(InputsTexts.TimeSpanHours) + " " },
             TimeGroup(max: 59, stringFormat: "00"),
-            new FormatLiteral { Text = "m " },
+            new FormatLiteral { Text = InputsTexts.Get(InputsTexts.TimeSpanMinutes) + " " },
             TimeGroup(max: 59, stringFormat: "00"),
-            new FormatLiteral { Text = "s" },
+            new FormatLiteral { Text = InputsTexts.Get(InputsTexts.TimeSpanSeconds) },
         ];
 
         private static IntegerGroup TimeGroup(long max, string stringFormat)

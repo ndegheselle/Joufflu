@@ -1,5 +1,6 @@
 using System.Windows;
 using Joufflu.Assets.Fonts;
+using Joufflu.Data.Localization;
 using Joufflu.Data.Model;
 
 namespace Joufflu.Data.Controls;
@@ -70,7 +71,10 @@ public class DataIcon : FontIcon
     public static string NameOf(EnumDataType? type, EnumDataInput input = EnumDataInput.Text)
     {
         if (input == EnumDataInput.File)
-            return "Path";
-        return type?.ToString() ?? "null";
+            return DataTexts.Get(DataTexts.TypePath);
+        // The JSON literal, the same in every language.
+        if (type == null)
+            return "null";
+        return DataTexts.Get(DataTexts.TypeKeyOf(type.Value));
     }
 }

@@ -2,6 +2,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using Joufflu.FileExplorer.Localization;
 
 namespace Joufflu.FileExplorer.FileSystem
 {
@@ -130,7 +131,7 @@ namespace Joufflu.FileExplorer.FileSystem
             // The codes aren't Win32 ones and have no message of their own, hence the raw value : they are the DE_
             // ones of SHFileOperation, and are only meant to tell one refusal from another.
             if (result != 0)
-                throw new IOException($"The operation failed (0x{result:X}).");
+                throw new IOException(ExplorerTexts.Format(ExplorerTexts.OperationFailed, result));
 
             return true;
         }

@@ -8,6 +8,7 @@
     xmlns:jonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
     xmlns:jonverters="clr-namespace:Joufflu.Data.Converters"
     xmlns:joufflu="clr-namespace:Joufflu;assembly=Joufflu"
+    xmlns:localization="clr-namespace:Joufflu.Data.Localization"
     xmlns:local="clr-namespace:Joufflu.Data.Controls"
     xmlns:toolkit="clr-namespace:Joufflu.Toolkit;assembly=Joufflu">
     <UserControl.Resources>
@@ -78,7 +79,7 @@
                         Grid.Column="1"
                         Opacity="{DynamicResource {x:Static joufflu:Colors.MutedOpacity}}"
                         Text="{x:Static jonts:LucideFontIcons.Feather}"
-                        ToolTip="Forced value"
+                        ToolTip="{localization:DataText ForcedValue}"
                         Visibility="{Binding IsManual, Converter={x:Static converters:VisibilityConverter.Default}}" />
                     <TextBlock
                         Grid.Column="2"
@@ -201,7 +202,7 @@
                             Margin="4,0,0,0"
                             Opacity="{DynamicResource {x:Static joufflu:Colors.MutedOpacity}}"
                             Text="{x:Static jonts:LucideFontIcons.Feather}"
-                            ToolTip="Forced value"
+                            ToolTip="{localization:DataText ForcedValue}"
                             Visibility="{Binding IsManual, Converter={x:Static converters:VisibilityConverter.Default}}" />
                         <TextBlock
                             Grid.Column="2"

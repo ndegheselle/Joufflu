@@ -2,6 +2,12 @@
 
 Needs `Joufflu.Feedback` too (sources report errors as toasts).
 
+Texts (menus, columns, status bar, toasts, "New folder" / "File - Copy" names) are English or
+French following `LocalizationManager.Instance.Culture`; keys in
+`Joufflu.FileExplorer/Localization/Strings.resx`, other languages added by the app — see
+`theming.md`, Localization. `{localization:ExplorerText Key}` (namespace
+`Joufflu.FileExplorer.Localization`) gives the same texts in your own menus.
+
 ```xml
 xmlns:fileExplorer="clr-namespace:Joufflu.FileExplorer.Controls;assembly=Joufflu.FileExplorer"
 xmlns:base="clr-namespace:Joufflu.FileExplorer.Controls.Base;assembly=Joufflu.FileExplorer"

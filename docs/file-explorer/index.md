@@ -72,3 +72,10 @@ Both the list and the tree come with:
 - **Drag and drop** — between the controls, and with the Windows explorer.
 - **Shortcuts** — `F2` renames, `Ctrl+C` / `Ctrl+X` / `Ctrl+V` copy, cut and paste, `Delete` removes.
 - **`VisibleNodes`** — the kinds of node shown: `All`, `Files` or `Directories`.
+
+## Language
+
+The texts of the explorer (menus, columns, status bar, notifications, "New folder" and
+"File - Copy" names) are in English or French, following
+`LocalizationManager.Instance.Culture`. Your app can add another language or reword
+a text without changing the package — see [localization](../themes/localization.md).

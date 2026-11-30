@@ -1,3 +1,4 @@
+using Joufflu.FileExplorer.Localization;
 using Joufflu.FileExplorer.Nodes;
 using System.Globalization;
 using System.IO;
@@ -39,12 +40,12 @@ namespace Joufflu.FileExplorer.Controls
         private static string Format(long size)
         {
             if (size >= (1 << 30))
-                return $"{size >> 30} Gb";
+                return ExplorerTexts.Format(ExplorerTexts.SizeGigabytes, size >> 30);
             if (size >= (1 << 20))
-                return $"{size >> 20} Mb";
+                return ExplorerTexts.Format(ExplorerTexts.SizeMegabytes, size >> 20);
             if (size >= (1 << 10))
-                return $"{size >> 10} Kb";
-            return $"{size} b";
+                return ExplorerTexts.Format(ExplorerTexts.SizeKilobytes, size >> 10);
+            return ExplorerTexts.Format(ExplorerTexts.SizeBytes, size);
         }
     }
 }

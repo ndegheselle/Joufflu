@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
+using Joufflu.Data.Localization;
 
 namespace Joufflu.Data.Model;
 
@@ -73,9 +74,9 @@ public sealed record DataRules(
     private string? ErrorOfNumber(decimal number)
     {
         if (number < Minimum)
-            return $"At least {Text(Minimum.Value)}.";
+            return DataTexts.Format(DataTexts.RuleMinimum, Text(Minimum.Value));
         if (number > Maximum)
-            return $"At most {Text(Maximum.Value)}.";
+            return DataTexts.Format(DataTexts.RuleMaximum, Text(Maximum.Value));
         return null;
     }
 
@@ -83,11 +84,11 @@ public sealed record DataRules(
     {
         if (text.Length < MinLength)
             // A minimum length of one is what a required string amounts to.
-            return MinLength == 1 ? "Required." : $"At least {MinLength} characters.";
+            return MinLength == 1 ? DataTexts.Get(DataTexts.RuleRequired) : DataTexts.Format(DataTexts.RuleMinLength, MinLength);
         if (text.Length > MaxLength)
-            return $"At most {MaxLength} characters.";
+            return DataTexts.Format(DataTexts.RuleMaxLength, MaxLength);
         if (Pattern != null && !Regex.IsMatch(text, Pattern))
-            return $"Doesn't match the expected format ({Pattern}).";
+            return DataTexts.Format(DataTexts.RulePattern, Pattern);
         return null;
     }
 

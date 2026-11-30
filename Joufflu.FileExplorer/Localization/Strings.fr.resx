@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Context menu -->
+  <data name="Rename" xml:space="preserve"><value>Renommer</value></data>
+  <data name="Open" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="OpenWithDefault" xml:space="preserve"><value>Ouvrir avec le logiciel par défaut</value></data>
+  <data name="OpenInExplorer" xml:space="preserve"><value>Ouvrir dans l'explorateur</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Copier le chemin</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copier</value></data>
+  <data name="Cut" xml:space="preserve"><value>Couper</value></data>
+  <data name="Paste" xml:space="preserve"><value>Coller</value></data>
+  <data name="Delete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="DeleteKey" xml:space="preserve"><value>Suppr</value></data>
+  <data name="NewDirectory" xml:space="preserve"><value>Nouveau dossier</value></data>
+
+  <!-- Control bar, list and status bar -->
+  <data name="ParentFolder" xml:space="preserve"><value>Dossier parent</value></data>
+  <data name="ColumnName" xml:space="preserve"><value>Nom</value></data>
+  <data name="ColumnModifiedAt" xml:space="preserve"><value>Modifié le</value></data>
+  <data name="ColumnSize" xml:space="preserve"><value>Taille</value></data>
+  <data name="ItemsCount" xml:space="preserve"><value>{0} élément(s)</value></data>
+  <data name="SelectedCount" xml:space="preserve"><value>{0} sélectionné(s)</value></data>
+  <data name="SizeBytes" xml:space="preserve"><value>{0} o</value></data>
+  <data name="SizeKilobytes" xml:space="preserve"><value>{0} Ko</value></data>
+  <data name="SizeMegabytes" xml:space="preserve"><value>{0} Mo</value></data>
+  <data name="SizeGigabytes" xml:space="preserve"><value>{0} Go</value></data>
+
+  <!-- Notifications -->
+  <data name="ClipboardUnavailable" xml:space="preserve"><value>Le presse-papiers n'est pas disponible.</value></data>
+  <data name="ElementsCopied" xml:space="preserve"><value>{0} élément(s) copié(s).</value></data>
+  <data name="ElementsCut" xml:space="preserve"><value>{0} élément(s) coupé(s).</value></data>
+  <data name="PathCopied" xml:space="preserve"><value>Chemin copié dans le presse-papiers.</value></data>
+  <data name="InvalidName" xml:space="preserve"><value>Un nom ne peut pas contenir les caractères suivants : {0}</value></data>
+  <data name="OperationFailed" xml:space="preserve"><value>L'opération a échoué (0x{0:X}).</value></data>
+
+  <!-- Names given to new nodes, as Windows names them -->
+  <data name="NewFolderName" xml:space="preserve"><value>Nouveau dossier</value></data>
+  <data name="CopySuffix" xml:space="preserve"><value>Copie</value></data>
+</root>

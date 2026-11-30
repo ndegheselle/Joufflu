@@ -36,4 +36,8 @@
     <Resource Include="Assets\Fonts\lucide.ttf" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Joufflu.Tests" />
+  </ItemGroup>
+
 </Project>

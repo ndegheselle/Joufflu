@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.Windows.Input;
 using Joufflu.Inputs.Controls;
+using Joufflu.Localization;
 
 namespace Joufflu.Inputs.Tests.Format;
 

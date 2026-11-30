@@ -128,6 +128,12 @@
                         </nav:NavigationItem.Icon>
                         Design tokens
                     </nav:NavigationItem>
+                    <nav:NavigationItem TargetType="{x:Type themesSamples:LocalizationSamplesViewModel}">
+                        <nav:NavigationItem.Icon>
+                            <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Languages}" />
+                        </nav:NavigationItem.Icon>
+                        Localization
+                    </nav:NavigationItem>
 
                     <!--  Featured native controls (kept at top level)  -->
                     <nav:NavigationTitle>Natives</nav:NavigationTitle>

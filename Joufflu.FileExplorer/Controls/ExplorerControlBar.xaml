@@ -4,6 +4,7 @@
     xmlns:nodes="clr-namespace:Joufflu.FileExplorer.Nodes"
     xmlns:fonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
     xmlns:joufflu="clr-namespace:Joufflu;assembly=Joufflu"
+    xmlns:localization="clr-namespace:Joufflu.FileExplorer.Localization"
     xmlns:local="clr-namespace:Joufflu.FileExplorer.Controls"
     xmlns:toolkit="clr-namespace:Joufflu.Toolkit;assembly=Joufflu">
 
@@ -30,7 +31,7 @@
                             toolkit:Sizing.IsSquare="True"
                             Command="{Binding OpenCommand}"
                             CommandParameter="{Binding Source.Current.Parent}"
-                            ToolTip="Parent folder">
+                            ToolTip="{localization:ExplorerText ParentFolder}">
                             <Button.Style>
                                 <Style BasedOn="{StaticResource GhostButton}" TargetType="{x:Type Button}">
                                     <Style.Triggers>

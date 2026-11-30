@@ -4,6 +4,7 @@ using System.Security;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Joufflu.Feedback;
+using Joufflu.FileExplorer.Localization;
 using Joufflu.FileExplorer.Nodes;
 
 namespace Joufflu.FileExplorer.FileSystem
@@ -297,7 +298,8 @@ namespace Joufflu.FileExplorer.FileSystem
 
                     // Pasted next to itself : the shell refuses to copy a node onto itself, so the copy is named
                     // "File - Copy.ext" the way Windows does.
-                    string copyName = ExplorerPaths.CopyName(name, candidate => IsTaken(Path.Combine(targetPath, candidate), destinations));
+                    string copySuffix = ExplorerTexts.Get(ExplorerTexts.CopySuffix);
+                    string copyName = ExplorerPaths.CopyName(name, copySuffix, candidate => IsTaken(Path.Combine(targetPath, candidate), destinations));
                     destination = Path.Combine(targetPath, copyName);
                 }
 
@@ -345,11 +347,11 @@ namespace Joufflu.FileExplorer.FileSystem
 
             if (!ExplorerClipboard.TrySetPaths(paths, isMove))
             {
-                toasts?.Error("The clipboard is not available.");
+                toasts?.Error(ExplorerTexts.Get(ExplorerTexts.ClipboardUnavailable));
                 return;
             }
 
-            toasts?.Info(isMove ? $"{paths.Length} element(s) cut." : $"{paths.Length} element(s) copied.");
+            toasts?.Info(ExplorerTexts.Format(isMove ? ExplorerTexts.ElementsCut : ExplorerTexts.ElementsCopied, paths.Length));
         }
 
         #endregion
@@ -360,7 +362,7 @@ namespace Joufflu.FileExplorer.FileSystem
         public void CopyPath(IExplorerNode node)
         {
             Clipboard.SetText(node.Path);
-            toasts?.Info("Path copied to clipboard.");
+            toasts?.Info(ExplorerTexts.Get(ExplorerTexts.PathCopied));
         }
 
         /// <summary>
@@ -376,7 +378,7 @@ namespace Joufflu.FileExplorer.FileSystem
             // Checked here, where the shell only reports a refusal as a code of its own.
             if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             {
-                toasts?.Error($"A name cannot contain any of the following characters : {InvalidNameCharacters}");
+                toasts?.Error(ExplorerTexts.Format(ExplorerTexts.InvalidName, InvalidNameCharacters));
                 return;
             }
 
@@ -435,7 +437,8 @@ namespace Joufflu.FileExplorer.FileSystem
             try
             {
                 string parentPath = parent.Path;
-                string name = ExplorerPaths.NewDirectoryName(candidate => Exists(Path.Combine(parentPath, candidate)));
+                string baseName = ExplorerTexts.Get(ExplorerTexts.NewFolderName);
+                string name = ExplorerPaths.NewDirectoryName(baseName, candidate => Exists(Path.Combine(parentPath, candidate)));
                 Directory.CreateDirectory(Path.Combine(parentPath, name));
             }
             catch (Exception exception)

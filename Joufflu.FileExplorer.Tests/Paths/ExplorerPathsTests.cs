@@ -83,13 +83,13 @@ public class ExplorerPathsTests
     [Test]
     public void A_copy_is_named_like_windows_names_it()
     {
-        Assert.That(ExplorerPaths.CopyName("Report.txt", isTaken: _ => false), Is.EqualTo("Report - Copy.txt"));
+        Assert.That(ExplorerPaths.CopyName("Report.txt", "Copy", isTaken: _ => false), Is.EqualTo("Report - Copy.txt"));
     }
 
     [Test]
     public void A_copy_whose_name_is_taken_is_numbered_from_two()
     {
-        string name = ExplorerPaths.CopyName("Report.txt", isTaken: candidate => candidate == "Report - Copy.txt");
+        string name = ExplorerPaths.CopyName("Report.txt", "Copy", isTaken: candidate => candidate == "Report - Copy.txt");
 
         Assert.That(name, Is.EqualTo("Report - Copy (2).txt"));
     }
@@ -97,13 +97,13 @@ public class ExplorerPathsTests
     [Test]
     public void A_copy_of_a_name_without_extension_gets_none()
     {
-        Assert.That(ExplorerPaths.CopyName("Folder", isTaken: _ => false), Is.EqualTo("Folder - Copy"));
+        Assert.That(ExplorerPaths.CopyName("Folder", "Copy", isTaken: _ => false), Is.EqualTo("Folder - Copy"));
     }
 
     [Test]
     public void A_new_directory_whose_name_is_taken_is_numbered_from_two()
     {
-        string name = ExplorerPaths.NewDirectoryName(isTaken: candidate => candidate == "New folder");
+        string name = ExplorerPaths.NewDirectoryName("New folder", isTaken: candidate => candidate == "New folder");
 
         Assert.That(name, Is.EqualTo("New folder (2)"));
     }

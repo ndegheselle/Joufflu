@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English texts of Joufflu.Data, the neutral language. The keys are public : an application translates or
+  rewords them in .resx files of its own, registered with LocalizationManager.Instance.AddSource.
+  Renaming a key breaks those translations.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="ForcedValue" xml:space="preserve"><value>Forced value</value></data>
+  <data name="EditOptions" xml:space="preserve"><value>Edit the options</value></data>
+  <data name="Required" xml:space="preserve"><value>Required</value></data>
+  <data name="RuleMinimum" xml:space="preserve"><value>At least {0}.</value></data>
+  <data name="RuleMaximum" xml:space="preserve"><value>At most {0}.</value></data>
+  <data name="RuleRequired" xml:space="preserve"><value>Required.</value></data>
+  <data name="RuleMinLength" xml:space="preserve"><value>At least {0} characters.</value></data>
+  <data name="RuleMaxLength" xml:space="preserve"><value>At most {0} characters.</value></data>
+  <data name="RulePattern" xml:space="preserve"><value>Doesn't match the expected format ({0}).</value></data>
+  <data name="KeyAlreadyUsed" xml:space="preserve"><value>The key [{0}] is already used.</value></data>
+  <data name="TypeString" xml:space="preserve"><value>String</value></data>
+  <data name="TypeInteger" xml:space="preserve"><value>Integer</value></data>
+  <data name="TypeNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="TypeBoolean" xml:space="preserve"><value>Boolean</value></data>
+  <data name="TypeTimeSpan" xml:space="preserve"><value>TimeSpan</value></data>
+  <data name="TypeDateTime" xml:space="preserve"><value>DateTime</value></data>
+  <data name="TypeChoice" xml:space="preserve"><value>Choice</value></data>
+  <data name="TypeArray" xml:space="preserve"><value>Array</value></data>
+  <data name="TypeObject" xml:space="preserve"><value>Object</value></data>
+  <data name="TypePath" xml:space="preserve"><value>Path</value></data>
+</root>

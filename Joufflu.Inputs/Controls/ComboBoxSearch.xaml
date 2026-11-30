@@ -4,6 +4,7 @@
     xmlns:converters="clr-namespace:Joufflu.Converters;assembly=Joufflu"
     xmlns:fonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
     xmlns:joufflu="clr-namespace:Joufflu;assembly=Joufflu"
+    xmlns:localization="clr-namespace:Joufflu.Inputs.Localization"
     xmlns:local="clr-namespace:Joufflu.Inputs.Controls"
     xmlns:toolkit="clr-namespace:Joufflu.Toolkit;assembly=Joufflu">
 
@@ -63,7 +64,7 @@
                                     VerticalAlignment="Center"
                                     IsHitTestVisible="False"
                                     Opacity="{DynamicResource {x:Static joufflu:Colors.MutedOpacity}}"
-                                    Text="Search ..."
+                                    Text="{localization:InputsText SearchPlaceholder}"
                                     Visibility="Collapsed" />
 
                                 <TextBox

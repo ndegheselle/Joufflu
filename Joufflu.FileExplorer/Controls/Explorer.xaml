@@ -4,6 +4,7 @@
     xmlns:converters="clr-namespace:Joufflu.Converters;assembly=Joufflu"
     xmlns:joufflu="clr-namespace:Joufflu;assembly=Joufflu"
     xmlns:local="clr-namespace:Joufflu.FileExplorer.Controls"
+    xmlns:localization="clr-namespace:Joufflu.FileExplorer.Localization"
     xmlns:toolkit="clr-namespace:Joufflu.Toolkit;assembly=Joufflu">
 
     <ResourceDictionary.MergedDictionaries>
@@ -49,12 +50,12 @@
 
                         <StatusBar Grid.Row="2" FontSize="{DynamicResource {x:Static joufflu:Dimensions.FontSizeSm}}">
                             <StatusBarItem>
-                                <TextBlock Text="{Binding Source.Current.Children.Count, StringFormat={}{0} items}" />
+                                <TextBlock Text="{localization:ExplorerText ItemsCount, Value={Binding Source.Current.Children.Count}}" />
                             </StatusBarItem>
                             <StatusBarItem
                                 HorizontalContentAlignment="Right"
                                 Visibility="{Binding SelectedNodes.Count, ElementName=PART_List, Converter={StaticResource ExplorerSelectionVisibilityConverter}}">
-                                <TextBlock Text="{Binding SelectedNodes.Count, ElementName=PART_List, StringFormat={}{0} selected}" />
+                                <TextBlock Text="{localization:ExplorerText SelectedCount, Value={Binding SelectedNodes.Count, ElementName=PART_List}}" />
                             </StatusBarItem>
                         </StatusBar>
                     </Grid>
