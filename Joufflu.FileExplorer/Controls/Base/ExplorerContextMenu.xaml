@@ -16,6 +16,8 @@
     <DataTemplate x:Key="{base:ContextMenuTemplateKey fileSystem:FileSystemDirectory}">
         <ContextMenu d:DataContext="{d:DesignInstance Type=base:ExplorerMenuContext}">
             <MenuItem
+                base:ExplorerMenu.Id="Rename"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding BeginRenameCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText Rename}"
@@ -26,6 +28,7 @@
             </MenuItem>
             <Separator />
             <MenuItem
+                base:ExplorerMenu.Id="Open"
                 Command="{Binding OpenCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText Open}">
@@ -34,6 +37,7 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="OpenInExplorer"
                 Command="{Binding OpenInExplorerCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText OpenInExplorer}">
@@ -42,6 +46,7 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="CopyPath"
                 Command="{Binding CopyPathCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText CopyPath}">
@@ -51,6 +56,8 @@
             </MenuItem>
             <Separator />
             <MenuItem
+                base:ExplorerMenu.Id="Copy"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding CopyCommand}"
                 Header="{localization:ExplorerText Copy}"
                 InputGestureText="Ctrl+C">
@@ -59,6 +66,8 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="Paste"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding PasteCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText Paste}"
@@ -68,6 +77,8 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="Cut"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding CutCommand}"
                 Header="{localization:ExplorerText Cut}"
                 InputGestureText="Ctrl+X">
@@ -77,6 +88,8 @@
             </MenuItem>
             <Separator />
             <MenuItem
+                base:ExplorerMenu.Id="Delete"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding RemoveCommand}"
                 Header="{localization:ExplorerText Delete}"
                 InputGestureText="{localization:ExplorerText DeleteKey}"
@@ -90,6 +103,8 @@
     <DataTemplate x:Key="{base:ContextMenuTemplateKey fileSystem:FileSystemFile}">
         <ContextMenu d:DataContext="{d:DesignInstance Type=base:ExplorerMenuContext}">
             <MenuItem
+                base:ExplorerMenu.Id="Rename"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding BeginRenameCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText Rename}"
@@ -100,6 +115,7 @@
             </MenuItem>
             <Separator />
             <MenuItem
+                base:ExplorerMenu.Id="Open"
                 Command="{Binding OpenCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText Open}">
@@ -108,14 +124,17 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="OpenWithDefault"
                 Command="{Binding OpenWithDefaultCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText OpenWithDefault}" />
             <MenuItem
+                base:ExplorerMenu.Id="OpenWith"
                 Command="{Binding OpenWithCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText OpenWith}" />
             <MenuItem
+                base:ExplorerMenu.Id="OpenInExplorer"
                 Command="{Binding OpenInExplorerCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText OpenInExplorer}">
@@ -124,6 +143,7 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="CopyPath"
                 Command="{Binding CopyPathCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText CopyPath}">
@@ -133,6 +153,8 @@
             </MenuItem>
             <Separator />
             <MenuItem
+                base:ExplorerMenu.Id="Copy"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding CopyCommand}"
                 Header="{localization:ExplorerText Copy}"
                 InputGestureText="Ctrl+C">
@@ -141,6 +163,8 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="Cut"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding CutCommand}"
                 Header="{localization:ExplorerText Cut}"
                 InputGestureText="Ctrl+X">
@@ -150,6 +174,8 @@
             </MenuItem>
             <Separator />
             <MenuItem
+                base:ExplorerMenu.Id="Delete"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding RemoveCommand}"
                 Header="{localization:ExplorerText Delete}"
                 InputGestureText="{localization:ExplorerText DeleteKey}"
@@ -163,6 +189,8 @@
     <DataTemplate x:Key="{base:ContextMenuTemplateKey sys:Object, Scope=Multiple}">
         <ContextMenu d:DataContext="{d:DesignInstance Type=base:ExplorerMenuContext}">
             <MenuItem
+                base:ExplorerMenu.Id="Copy"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding CopyCommand}"
                 Header="{localization:ExplorerText Copy}"
                 InputGestureText="Ctrl+C">
@@ -171,6 +199,8 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="Cut"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding CutCommand}"
                 Header="{localization:ExplorerText Cut}"
                 InputGestureText="Ctrl+X">
@@ -180,6 +210,8 @@
             </MenuItem>
             <Separator />
             <MenuItem
+                base:ExplorerMenu.Id="Delete"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding RemoveCommand}"
                 Header="{localization:ExplorerText Delete}"
                 InputGestureText="{localization:ExplorerText DeleteKey}"
@@ -193,6 +225,8 @@
     <DataTemplate x:Key="{base:ContextMenuTemplateKey sys:Object, Scope=None}">
         <ContextMenu d:DataContext="{d:DesignInstance Type=base:ExplorerMenuContext}">
             <MenuItem
+                base:ExplorerMenu.Id="NewDirectory"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding CreateDirectoryCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText NewDirectory}">
@@ -201,6 +235,7 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="OpenInExplorer"
                 Command="{Binding OpenInExplorerCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText OpenInExplorer}">
@@ -209,6 +244,8 @@
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
+                base:ExplorerMenu.Id="Paste"
+                base:ExplorerMenu.IsChanging="True"
                 Command="{Binding PasteCommand}"
                 CommandParameter="{Binding Node}"
                 Header="{localization:ExplorerText Paste}"

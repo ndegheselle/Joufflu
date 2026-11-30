@@ -81,6 +81,13 @@ namespace Joufflu.FileExplorer.Controls.Base
         /// </summary>
         public bool IsReadOnly { get; }
 
+        /// <summary>
+        /// The menu the context is for : of a single node, of several, or of the opened folder
+        /// (<see cref="MenuScope.None"/>, opened from the empty space of a control, <see cref="Node"/> being that
+        /// folder).
+        /// </summary>
+        public MenuScope Scope { get; init; } = MenuScope.Single;
+
         public ExplorerMenuContext(IExplorerSource? source, ICommand beginRenameCommand, IReadOnlyList<IExplorerNode> nodes)
             : this(source, beginRenameCommand, nodes, false)
         {
@@ -114,21 +121,14 @@ namespace Joufflu.FileExplorer.Controls.Base
             ];
 
             bool IsChanging(MenuItem item)
-                => changing.Contains(item.Command)
+                => ExplorerMenu.GetIsChanging(item)
+                    || changing.Contains(item.Command)
                     || changingPaths.Contains(BindingOperations.GetBinding(item, MenuItem.CommandProperty)?.Path?.Path);
 
             foreach (MenuItem item in items.OfType<MenuItem>().Where(IsChanging).ToList())
                 items.Remove(item);
 
-            for (int index = items.Count - 1; index >= 0; index--)
-            {
-                if (items[index] is not Separator)
-                    continue;
-
-                bool isAtAnEnd = index == 0 || index == items.Count - 1;
-                if (isAtAnEnd || items[index - 1] is Separator)
-                    items.RemoveAt(index);
-            }
+            ExplorerMenu.TrimSeparators(items);
         }
 
         #region Operations of the source

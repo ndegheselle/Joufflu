@@ -112,10 +112,10 @@ Node visuals are implicit `DataTemplate`s keyed by node type; redeclare one in a
 `CopyCommand`, `CutCommand`, `PasteCommand`, `RemoveCommand`, `CreateDirectoryCommand`,
 `BeginRenameCommand`, plus the disk-only `OpenInExplorerCommand`, `OpenWithDefaultCommand`,
 `OpenWithCommand` (Windows "Open with" dialog),
-`CopyPathCommand`). Lookup goes from the
-most specific type up to `object`; the built-in single-node menus are keyed on
-`FileSystemDirectory`/`FileSystemFile`, so a single node of a custom type shows no menu until
-you key one on its type (multi-selection and empty-area menus are keyed on `object`).
+`CopyPathCommand`). The templates of all the node's types are stacked (see "Adding menu
+items" below); the built-in single-node menus are keyed on `FileSystemDirectory`/`FileSystemFile`,
+so a custom type implementing the interfaces directly has no single-node menu until you key
+one on its type (multi-selection and empty-area menus are keyed on `object`).
 
 ```xml
 <fileExplorer:Explorer Source="{Binding Source}">
@@ -143,3 +143,46 @@ An `ExtraColumns` column is shared by every row: for a cell bound to a property 
 node type has, pick the template by node type with a `DataTemplateSelector` on
 `CellTemplateSelector` (an empty `DataTemplate` for the other rows), so the binding never runs
 on nodes lacking the property.
+
+## Adding menu items and drop handlers
+
+Prefer these to rewriting a whole menu template. Namespaces `Joufflu.FileExplorer.Controls.Base`
+(`base:`) and `Joufflu.FileExplorer.Drop`.
+
+**Stacked menus.** The menu of a node stacks the `ContextMenuTemplateKey` templates of all its
+types, generic → specific: `object`, interfaces (fewer base interfaces first, then name), base
+classes down to the node type. Several nodes: only the types all share. To add items to the file
+menu, derive from `FileSystemFile` (create it in an overridden `FileSystemSource.CreateNode`) and
+key a template holding only the new items:
+
+```xml
+<DataTemplate x:Key="{base:ContextMenuTemplateKey local:ReportFile}">
+    <ContextMenu>  <!-- base:ExplorerMenu.Mode="Replace" to drop the more generic menus -->
+        <MenuItem Header="Send by mail"
+                  base:ExplorerMenu.Placement="After" base:ExplorerMenu.Anchor="OpenWith"
+                  Command="{Binding Source.SendCommand}" CommandParameter="{Binding Node}" />
+    </ContextMenu>
+</DataTemplate>
+```
+
+- A type implementing `IExplorerFile`/`IExplorerDirectory` directly starts from an empty single-node
+  menu (built-ins are keyed on `FileSystemFile`/`FileSystemDirectory`, never on the interfaces);
+  the `object`-keyed multi-selection and empty-area menus always stack under custom ones unless
+  `Mode="Replace"`.
+- Attached on items: `ExplorerMenu.Placement` (`End` default, after a separator; `Start`;
+  `Before`/`After` + `ExplorerMenu.Anchor` id, missing anchor → end), `ExplorerMenu.Id`,
+  `ExplorerMenu.IsChanging` (removed when read only). Built-in ids: `ExplorerMenuItems.Rename`,
+  `Open`, `OpenWithDefault`, `OpenWith`, `OpenInExplorer`, `CopyPath`, `Copy`, `Cut`, `Paste`,
+  `Delete`, `NewDirectory`.
+- Items bind to the `ExplorerMenuContext` (`Node`, `Nodes`, `Source`, `Scope`), never the page's
+  view model (the menu is a popup): put item commands on the node or the source.
+- `ContextMenuBuilding` (routed, bubbles): `e.Menu`, `e.Context`; for removals and per-screen
+  changes, e.g. `ExplorerMenu.Find(e.Menu.Items, ExplorerMenuItems.CopyPath)`. Read-only removal
+  runs after it; an empty menu doesn't open.
+- `DropHandlers` (`ObservableCollection<ExplorerDropHandler>`, first `CanDrop` wins): default
+  `FileDropHandler` (paths; move within a drive, copy across) then `VirtualFilesDropHandler`
+  (Outlook attachments/mails as `.msg`, zip contents; copy only). Override `CanDrop` (cheap,
+  every drag move), `Drop` (read `drop.Data` before the first `await`), optionally `GetEffects`
+  / `GetDefaultEffect`. `ExplorerDrop`: `Data`, `Target`, `Source`, `Effect`, `IsMove`.
+  An `Explorer`'s handlers replace its parts' handlers. `VirtualFiles.Extract(data, folder)`
+  writes the virtual files of a drop to disk.

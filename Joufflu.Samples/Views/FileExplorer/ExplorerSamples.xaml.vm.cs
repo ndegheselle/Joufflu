@@ -17,6 +17,33 @@ public class ExplorerSamplesViewModel : ObservableObject
     public string ReadOnlyCode =>
         "<fileExplorer:Explorer Source=\"{Binding Source}\" IsReadOnly=\"True\" />";
 
+    /// <summary>Source reading the files as <see cref="NamedFile"/>, for the stacked menu sample.</summary>
+    public NamedFilesSource NamedSource { get; }
+
+    public string StackedMenusCode =>
+        """
+        // A file of the disk with a menu of its own
+        public class NamedFile(FileInfo file, IExplorerDirectory? parent) : FileSystemFile(file, parent);
+
+        // The source creates them, and holds the command : the menu items are bound to the menu context
+        public class NamedFilesSource : FileSystemSource
+        {
+            public IRelayCommand<IExplorerNode?> ShowNameCommand { get; }
+
+            protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirectory? parent)
+                => entry is FileInfo file ? new NamedFile(file, parent) : base.CreateNode(entry, parent);
+        }
+
+        <!-- Only the new item : the built-in file items are kept, from the FileSystemFile menu -->
+        <DataTemplate x:Key="{base:ContextMenuTemplateKey local:NamedFile}">
+            <ContextMenu>
+                <MenuItem Header="Show the name"
+                          base:ExplorerMenu.Placement="After" base:ExplorerMenu.Anchor="OpenWith"
+                          Command="{Binding Source.ShowNameCommand}" CommandParameter="{Binding Node}" />
+            </ContextMenu>
+        </DataTemplate>
+        """;
+
     public string CustomNodeTemplateCode =>
         """
         <fileExplorer:Explorer Source="{Binding Source}">
@@ -42,6 +69,8 @@ public class ExplorerSamplesViewModel : ObservableObject
     public ExplorerSamplesViewModel(IToastService toasts)
     {
         Source = new FileSystemSource(Directory.GetCurrentDirectory(), toasts);
+        NamedSource = new NamedFilesSource(Directory.GetCurrentDirectory(), toasts);
+        NamedSource.Open();
         Source.Open();
     }
 }

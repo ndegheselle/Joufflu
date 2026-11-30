@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Joufflu.FileExplorer.Drop;
 using Joufflu.FileExplorer.Nodes;
 using Joufflu.Helpers;
 using Joufflu.Toolkit;
@@ -106,9 +107,9 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
         Unloaded += ExplorerNodesControl_Unloaded;
         // Files dropped anywhere on the control, its template lighting up on DropTarget.IsDragOver
         DropTarget.SetCommand(this, DropFilesCommand);
-        // Moved or copied like the Windows explorer does, the cursor showing which one.
+        // The effects come from the handler taking the drop, the cursor showing which one happens.
         DropTarget.SetEffect(this, DragDropEffects.Copy | DragDropEffects.Move);
-        // Tunneling, so the default effect is set before DropTarget reads it on the bubbling events.
+        // Tunneling, so the effects are set before DropTarget reads them on the bubbling events.
         PreviewDragEnter += ExplorerNodesControl_PreviewDrag;
         PreviewDragOver += ExplorerNodesControl_PreviewDrag;
         PreviewDrop += ExplorerNodesControl_PreviewDrag;
@@ -394,19 +395,16 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
             return;
         }
 
-        var template = FindContextMenuTemplate(target.GetType(), scope);
-
-        if (template?.LoadContent() is not ContextMenu menu)
-        {
-            e.Handled = true;
-            return;
-        }
-
-        var context = new ExplorerMenuContext(Source, BeginRenameCommand, nodes, IsReadOnly);
+        ContextMenu menu = BuildMenu(nodes, scope);
+        var context = new ExplorerMenuContext(Source, BeginRenameCommand, nodes, IsReadOnly) { Scope = scope };
         menu.DataContext = context;
-        // Read only : the items that would change the nodes are left out, rather than shown disabled.
+        RaiseEvent(new ExplorerMenuBuildingEventArgs(ContextMenuBuildingEvent, this, menu, context));
+
+        // Read only : the items that would change the nodes are left out, rather than shown disabled, whoever added
+        // them.
         if (IsReadOnly)
             context.RemoveChangingItems(menu.Items);
+        ExplorerMenu.TrimSeparators(menu.Items);
 
         if (!menu.Items.OfType<MenuItem>().Any())
         {
@@ -435,28 +433,28 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
     }
 
     /// <summary>
-    /// Searches the context menu template of a node type, from the most specific type to <see cref="object"/>.
+    /// The menu of <paramref name="nodes"/> : the templates found for their types stacked from the most generic to the
+    /// most specific, a template in <see cref="ExplorerMenuMode.Replace"/> mode leaving out the more generic ones. An
+    /// empty menu when no type has one.
     /// </summary>
-    private DataTemplate? FindContextMenuTemplate(Type nodeType, MenuScope scope)
+    internal ContextMenu BuildMenu(IReadOnlyList<IExplorerNode> nodes, MenuScope scope)
     {
-        foreach (var type in GetTypeCandidates(nodeType))
+        List<ContextMenu> layers = [];
+        IReadOnlyList<Type> types = ExplorerMenu.GetMenuTypes(nodes);
+
+        // From the most specific type, so that a Replace stops before the more generic ones.
+        for (int index = types.Count - 1; index >= 0; index--)
         {
-            if (TryFindResource(new ContextMenuTemplateKey(type) { Scope = scope }) is DataTemplate template)
-                return template;
+            var key = new ContextMenuTemplateKey(types[index]) { Scope = scope };
+            if (TryFindResource(key) is not DataTemplate template || template.LoadContent() is not ContextMenu layer)
+                continue;
+
+            layers.Insert(0, layer);
+            if (ExplorerMenu.GetMode(layer) == ExplorerMenuMode.Replace)
+                break;
         }
 
-        return null;
-    }
-
-    private static IEnumerable<Type> GetTypeCandidates(Type nodeType)
-    {
-        for (Type? type = nodeType; type != null && type != typeof(object); type = type.BaseType)
-            yield return type;
-
-        foreach (var interfaceType in nodeType.GetInterfaces())
-            yield return interfaceType;
-
-        yield return typeof(object);
+        return ExplorerMenu.Stack(layers);
     }
     #endregion
 
@@ -473,25 +471,26 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
     [RelayCommand(CanExecute = nameof(CanDropFiles))]
     private async Task DropFiles(DropData data)
     {
-        if (Source == null || !TryGetDrop(data, out IExplorerDirectory? target, out IReadOnlyList<string> files))
+        if (!TryGetDrop(data, out ExplorerDrop? drop, out ExplorerDropHandler? handler))
             return;
 
-        await Source.Transfer(files, target, isMove: data.Effect == DragDropEffects.Move);
+        // The handler reads the dragged data before its first await, while the source of the drag still holds it.
+        await handler.Drop(new ExplorerDrop(drop.Data, drop.Target, drop.Source, data.Effect));
     }
 
     private bool CanDropFiles(DropData data) => !IsReadOnly && TryGetDrop(data, out _, out _);
 
     /// <summary>
-    /// With no key held, the Windows explorer moves what is dropped on the drive it comes from and copies it onto
-    /// another drive : the directory under the pointer decides, as it can be on another drive than the opened one.
+    /// The handler taking the drag decides the effects it can land with, and the one with no key held : the file
+    /// handler moves within a drive and copies across drives, the virtual files one only copies.
     /// </summary>
     private void ExplorerNodesControl_PreviewDrag(object sender, DragEventArgs e)
     {
-        var data = new DropData(e.Data, this, e.GetPosition(this));
-        bool isSameVolume = TryGetDrop(data, out IExplorerDirectory? target, out IReadOnlyList<string> files)
-            && ExplorerPaths.AreOnSameVolume(files[0], target.Path);
+        if (!TryGetDrop(new DropData(e.Data, this, e.GetPosition(this)), out ExplorerDrop? drop, out ExplorerDropHandler? handler))
+            return;
 
-        DropTarget.SetDefaultEffect(this, isSameVolume ? DragDropEffects.Move : DragDropEffects.Copy);
+        DropTarget.SetEffect(this, handler.GetEffects(drop));
+        DropTarget.SetDefaultEffect(this, handler.GetDefaultEffect(drop));
     }
 
     /// <summary>
@@ -501,29 +500,34 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
         => (data.Target.InputHitTest(data.Position) as FrameworkElement)?.DataContext as IExplorerDirectory ?? Source?.Current;
 
     /// <summary>
-    /// Target and dropped paths of a drag, false when it has nothing to transfer : the paths already in the target
-    /// directory are left out, so that dragging a node around the folder it is displayed in doesn't copy it next to
-    /// itself.
+    /// The <see cref="ExplorerControl.DropHandlers"/> of the <see cref="Explorer"/> the control is part of, its own
+    /// otherwise.
     /// </summary>
-    private bool TryGetDrop(DropData data, [NotNullWhen(true)] out IExplorerDirectory? target, out IReadOnlyList<string> files)
+    private IEnumerable<ExplorerDropHandler> GetDropHandlers()
+        => MoreVisualTreeHelper.FindParent<Explorer>(this)?.DropHandlers ?? DropHandlers;
+
+    /// <summary>
+    /// The drag as the handlers see it, with no effect yet, and the first handler taking it ; false when none does.
+    /// </summary>
+    private bool TryGetDrop(
+        DropData data,
+        [NotNullWhen(true)] out ExplorerDrop? drop,
+        [NotNullWhen(true)] out ExplorerDropHandler? handler)
     {
-        target = null;
-        files = [];
+        drop = null;
+        handler = null;
 
-        if (data.GetDataPresent(DataFormats.FileDrop) == false)
+        IExplorerDirectory? target = GetDropTarget(data);
+        if (Source == null || target == null)
             return false;
 
-        IExplorerDirectory? directory = GetDropTarget(data);
-        if (directory == null)
-            return false;
-
-        if (data.GetData(DataFormats.FileDrop) is not string[] paths)
-            return false;
-
-        target = directory;
-        files = [.. paths.Where(path => !ExplorerPaths.IsDirectChild(path, directory.Path))];
-        return files.Count > 0;
+        // The raw data, which the COM reading of the virtual files needs.
+        var candidate = new ExplorerDrop(data.Data, target, Source, DragDropEffects.None);
+        handler = GetDropHandlers().FirstOrDefault(h => h.CanDrop(candidate));
+        drop = handler == null ? null : candidate;
+        return handler != null;
     }
+
 
     private void ItemsHost_MouseMove(object sender, MouseEventArgs e)
     {

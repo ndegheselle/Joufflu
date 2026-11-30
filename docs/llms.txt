@@ -84,6 +84,7 @@ Joufflu ships as six NuGet packages that build on each other: `Joufflu` (core st
 - [Tree](https://raw.githubusercontent.com/ndegheselle/Joufflu/main/docs/file-explorer/tree.md): `ExplorerTree` of the loaded hierarchy, folders only by default.
 - [Explorer](https://raw.githubusercontent.com/ndegheselle/Joufflu/main/docs/file-explorer/explorer.md): the complete `Explorer` (control bar, tree, list, status bar), `ExplorerControlBar` on its own, and replacing the node templates.
 - [Sources](https://raw.githubusercontent.com/ndegheselle/Joufflu/main/docs/file-explorer/sources.md): `IExplorerSource`, `FileSystemSource`, the live `FileSystemWatcherSource`, and a source handing over node types of your own with their context menu and columns (a cell template picked by node type).
+- [Menus and drops](https://raw.githubusercontent.com/ndegheselle/Joufflu/main/docs/file-explorer/menus-and-drops.md): menu templates stacked from the most generic node type to the most specific (`ExplorerMenu.Mode`, `Placement`, `Anchor`) and `ContextMenuBuilding` to add, remove or move context menu items; `DropHandlers` (`ExplorerDropHandler`) for what a drop accepts, Outlook attachments and mails included.
 
 ## Comparison
 

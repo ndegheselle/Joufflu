@@ -68,10 +68,14 @@ your own is displayed like the others — see
 
 Both the list and the tree come with:
 
-- **Context menus** — keyed on the node type, so a type of your own gets a menu of its own.
+- **Context menus** — keyed on the node type and [stacked](menus-and-drops.md#stacked-menus)
+  from the most generic type to the most specific, so a type deriving from `FileSystemFile`
+  only declares the items it adds.
 - **Drag and drop** — between the controls, and with the Windows explorer. As in Windows,
   a drop moves the files within a drive and copies them onto another drive; `Ctrl` forces
-  a copy, `Shift` a move, and the cursor shows which one will happen.
+  a copy, `Shift` a move, and the cursor shows which one will happen. Outlook attachments
+  and mails, and files inside a zip, are copied too; other data takes a
+  [drop handler](menus-and-drops.md#drop-handlers).
 - **Shortcuts** — `F2` renames, `Ctrl+C` / `Ctrl+X` / `Ctrl+V` copy, cut and paste, `Delete` removes.
 - **`VisibleNodes`** — the kinds of node shown: `All`, `Files` or `Directories`.
 - **`IsReadOnly`** — browse and open only, see [read only](explorer.md#read-only).

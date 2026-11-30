@@ -1,4 +1,6 @@
+using Joufflu.FileExplorer.Drop;
 using Joufflu.FileExplorer.Nodes;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -45,6 +47,35 @@ public abstract class ExplorerControl : Control
 
     public static bool GetIsReadOnly(DependencyObject element) => (bool)element.GetValue(IsReadOnlyProperty);
     public static void SetIsReadOnly(DependencyObject element, bool value) => element.SetValue(IsReadOnlyProperty, value);
+
+    /// <summary>
+    /// Raised when a context menu is about to open, once the templates of the node types are stacked in it (see
+    /// <see cref="ExplorerMenu"/>) : a handler adds, removes or reorders its items, finding the built-in ones by
+    /// <see cref="ExplorerMenu.IdProperty"/>, for what depends on the screen rather than on the node type. Bubbles, so
+    /// a handler on an <see cref="Explorer"/> sees the menus of its tree and list. A menu left without any item doesn't
+    /// open.
+    /// </summary>
+    public static readonly RoutedEvent ContextMenuBuildingEvent = EventManager.RegisterRoutedEvent(
+        nameof(ContextMenuBuilding),
+        RoutingStrategy.Bubble,
+        typeof(ExplorerMenuBuildingEventHandler),
+        typeof(ExplorerControl));
+
+    /// <inheritdoc cref="ContextMenuBuildingEvent"/>
+    public event ExplorerMenuBuildingEventHandler ContextMenuBuilding
+    {
+        add => AddHandler(ContextMenuBuildingEvent, value);
+        remove => RemoveHandler(ContextMenuBuildingEvent, value);
+    }
+
+    /// <summary>
+    /// What the control accepts dropped on it, asked in order : the first handler accepting a drop handles it. Holds
+    /// <see cref="FileDropHandler"/> (files and directories) then <see cref="VirtualFilesDropHandler"/> (Outlook
+    /// attachments and mails, files inside a zip) by default. The handlers of an <see cref="Explorer"/> replace the
+    /// ones of its tree and list.
+    /// </summary>
+    public ObservableCollection<ExplorerDropHandler> DropHandlers { get; } =
+        [new FileDropHandler(), new VirtualFilesDropHandler()];
 
     /// <summary>
     /// The source whose nodes the control shows, null until one is bound.

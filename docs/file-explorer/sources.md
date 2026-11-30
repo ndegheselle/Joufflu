@@ -172,11 +172,12 @@ node as their `CommandParameter`.
 ```
 
 {: .note }
-> A context menu template is searched from the most specific type of the node up to
-> `object`, and on the scope of the menu (`Single`, `Multiple`, `None` outside of any
-> node). The built-in menus are keyed on `FileSystemDirectory` and `FileSystemFile` for a single
-> node and on `object` for a multi-selection or the empty area, so a single node of a type of
-> your own shows no menu until you key one on its type.
+> The menu of a node stacks the templates of all its types, from `object` to the type
+> itself, on the scope of the menu (`Single`, `Multiple`, `None` outside of any node) — see
+> [stacked menus](menus-and-drops.md#stacked-menus). The built-in menus are keyed on
+> `FileSystemDirectory` and `FileSystemFile` for a single node and on `object` for a
+> multi-selection or the empty area: a type of your own implementing `IExplorerNode` has
+> no single node menu until you key one on its type.
 
 ## A source of something else
 

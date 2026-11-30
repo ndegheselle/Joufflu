@@ -2,7 +2,9 @@
     x:Class="Joufflu.Samples.Views.FileExplorer.ExplorerSamples"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:Joufflu.FileExplorer.Controls.Base;assembly=Joufflu.FileExplorer"
     xmlns:c="clr-namespace:Joufflu.Samples.Controls"
+    xmlns:fonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
     xmlns:icons="clr-namespace:Joufflu.FileExplorer.Icons;assembly=Joufflu.FileExplorer"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fileSystem="clr-namespace:Joufflu.FileExplorer.FileSystem;assembly=Joufflu.FileExplorer"
@@ -32,6 +34,30 @@
                     Height="400"
                     IsReadOnly="True"
                     Source="{Binding Source}" />
+            </c:CodeExample>
+
+            <c:CodeExample
+                Title="Stacked menus"
+                Code="{Binding StackedMenusCode}"
+                Description="The menu of a node stacks the templates of its types, from the most generic to the most specific. NamedFile derives from FileSystemFile : its template only holds Show the name, placed after Open with, and keeps every built-in file item. Right click a file to see it.">
+                <fileExplorer:Explorer Height="400" Source="{Binding NamedSource}">
+                    <fileExplorer:Explorer.Resources>
+                        <DataTemplate x:Key="{base:ContextMenuTemplateKey local:NamedFile}">
+                            <ContextMenu>
+                                <MenuItem
+                                    base:ExplorerMenu.Anchor="OpenWith"
+                                    base:ExplorerMenu.Placement="After"
+                                    Command="{Binding Source.ShowNameCommand}"
+                                    CommandParameter="{Binding Node}"
+                                    Header="Show the name">
+                                    <MenuItem.Icon>
+                                        <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Info}" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                            </ContextMenu>
+                        </DataTemplate>
+                    </fileExplorer:Explorer.Resources>
+                </fileExplorer:Explorer>
             </c:CodeExample>
 
             <c:CodeExample
