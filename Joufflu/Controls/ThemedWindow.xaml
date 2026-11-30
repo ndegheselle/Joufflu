@@ -71,7 +71,6 @@
                             UseLayoutRounding="True">
 
                             <Grid>
-
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition />
@@ -152,7 +151,7 @@
                                             x:Name="PART_CloseButton"
                                             Foreground="{TemplateBinding TitleBarForeground}"
                                             Style="{StaticResource WindowCloseButtonStyle}">
-                                            <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.x}" />
+                                            <fonts:FontIcon FontSize="14" Text="{x:Static fonts:LucideFontIcons.x}" />
                                         </Button>
                                     </StackPanel>
                                 </Grid>

@@ -28,7 +28,7 @@
     xmlns:views="clr-namespace:Joufflu.Samples.Views"
     xmlns:vm="clr-namespace:Joufflu.Samples.ViewModels"
     Width="1100"
-    Height="805"
+    Height="835"
     d:DataContext="{d:DesignInstance Type=vm:ShellViewModel}"
     AllowContentOverTitleBar="True"
     WindowStartupLocation="CenterScreen"
