@@ -4165,7 +4165,7 @@ menu.
 
 Select several nodes as in Windows: `Ctrl` and `Shift` clicks, `Ctrl+A`, or a box drawn
 from the empty space of the list (with `Ctrl` held, the box toggles the nodes it
-touches). A click on the empty space clears the selection.
+touches). A left or right click on the empty space clears the selection.
 
 `SelectedNodes` is read-only: bind it `OneWay`, for a status bar counting the
 selection for instance. `View` gives the sorted and filtered nodes as the list
@@ -4430,7 +4430,8 @@ node the menu was opened on, `Nodes` for the whole selection, `Source`, and the 
 of the items — `OpenCommand`, `CopyCommand`, `CutCommand`, `PasteCommand`,
 `RemoveCommand` and `CreateDirectoryCommand` run on the source, `BeginRenameCommand`
 renames the node in the control the menu was opened in, and `OpenInExplorerCommand`,
-`OpenWithDefaultCommand` and `CopyPathCommand` act on the disk, disabled for a source
+`OpenWithDefaultCommand`, `OpenWithCommand` (the Windows "Open with" dialog) and
+`CopyPathCommand` act on the disk, disabled for a source
 that isn't a `FileSystemSource`. Copy, cut and remove act on `Nodes`; the others take the
 node as their `CommandParameter`.
 

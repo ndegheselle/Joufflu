@@ -110,11 +110,11 @@
             <MenuItem
                 Command="{Binding OpenWithDefaultCommand}"
                 CommandParameter="{Binding Node}"
-                Header="{localization:ExplorerText OpenWithDefault}">
-                <MenuItem.Icon>
-                    <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FileScan}" />
-                </MenuItem.Icon>
-            </MenuItem>
+                Header="{localization:ExplorerText OpenWithDefault}" />
+            <MenuItem
+                Command="{Binding OpenWithCommand}"
+                CommandParameter="{Binding Node}"
+                Header="{localization:ExplorerText OpenWith}" />
             <MenuItem
                 Command="{Binding OpenInExplorerCommand}"
                 CommandParameter="{Binding Node}"

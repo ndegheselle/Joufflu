@@ -127,7 +127,8 @@ node the menu was opened on, `Nodes` for the whole selection, `Source`, and the 
 of the items — `OpenCommand`, `CopyCommand`, `CutCommand`, `PasteCommand`,
 `RemoveCommand` and `CreateDirectoryCommand` run on the source, `BeginRenameCommand`
 renames the node in the control the menu was opened in, and `OpenInExplorerCommand`,
-`OpenWithDefaultCommand` and `CopyPathCommand` act on the disk, disabled for a source
+`OpenWithDefaultCommand`, `OpenWithCommand` (the Windows "Open with" dialog) and
+`CopyPathCommand` act on the disk, disabled for a source
 that isn't a `FileSystemSource`. Copy, cut and remove act on `Nodes`; the others take the
 node as their `CommandParameter`.
 

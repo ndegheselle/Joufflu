@@ -19,7 +19,7 @@ menu.
 
 Select several nodes as in Windows: `Ctrl` and `Shift` clicks, `Ctrl+A`, or a box drawn
 from the empty space of the list (with `Ctrl` held, the box toggles the nodes it
-touches). A click on the empty space clears the selection.
+touches). A left or right click on the empty space clears the selection.
 
 `SelectedNodes` is read-only: bind it `OneWay`, for a status bar counting the
 selection for instance. `View` gives the sorted and filtered nodes as the list

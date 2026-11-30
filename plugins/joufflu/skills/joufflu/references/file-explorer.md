@@ -111,6 +111,7 @@ Node visuals are implicit `DataTemplate`s keyed by node type; redeclare one in a
 `ExplorerMenuContext` (`Source`, `Node`, `Nodes`, and the item commands `OpenCommand`,
 `CopyCommand`, `CutCommand`, `PasteCommand`, `RemoveCommand`, `CreateDirectoryCommand`,
 `BeginRenameCommand`, plus the disk-only `OpenInExplorerCommand`, `OpenWithDefaultCommand`,
+`OpenWithCommand` (Windows "Open with" dialog),
 `CopyPathCommand`). Lookup goes from the
 most specific type up to `object`; the built-in single-node menus are keyed on
 `FileSystemDirectory`/`FileSystemFile`, so a single node of a custom type shows no menu until

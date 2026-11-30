@@ -84,6 +84,21 @@ namespace Joufflu.FileExplorer.FileSystem
         }
 
         /// <summary>
+        /// Shows the "Open with" dialog of Windows for a file, which opens it with the application chosen there.
+        /// </summary>
+        public void OpenWith(IExplorerFile file)
+        {
+            try
+            {
+                ShellOpenWith.Show(file.Path);
+            }
+            catch (Exception exception)
+            {
+                toasts?.Error(exception.Message);
+            }
+        }
+
+        /// <summary>
         /// Open a directory : its children, and <paramref name="depth"/> levels of sub directories, are read off the
         /// UI thread, then shown and the directory made the <see cref="Current"/> one.
         /// </summary>

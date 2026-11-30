@@ -10,13 +10,13 @@
     <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}">
         <Setter Property="Foreground" Value="{DynamicResource {x:Static joufflu:Brushes.DisplayBorder0Brush}}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Height" Value="3" />
-        <Setter Property="Padding" Value="8,1" />
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Margin" Value="{DynamicResource {x:Static joufflu:Dimensions.DisplayPaddingSm}}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Separator}">
                     <Border Background="{TemplateBinding Background}">
-                        <Border Background="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}" />
+                        <Border Margin="{TemplateBinding Padding}" Background="{TemplateBinding Foreground}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -24,7 +24,10 @@
     </Style>
 
     <DataTemplate x:Key="MenuItemCheckMarkTemplate">
-        <Viewbox Stretch="Uniform" Width="11" Height="11">
+        <Viewbox
+            Width="11"
+            Height="11"
+            Stretch="Uniform">
             <Path
                 Data="M 1 3 L 4 6 L 10 0"
                 Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"
@@ -42,6 +45,8 @@
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="{DynamicResource {x:Static joufflu:Dimensions.ActionThickness}}" />
         <Setter Property="Padding" Value="{DynamicResource {x:Static joufflu:Dimensions.ActionPaddingMd}}" />
+        <!--  At least a control's height, so a row lines up with the buttons and inputs of the same size  -->
+        <Setter Property="MinHeight" Value="{DynamicResource {x:Static joufflu:Dimensions.HeightMd}}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
@@ -51,8 +56,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            Tag="{DynamicResource {x:Static joufflu:Dimensions.ActionRadius}}"
-                            Panel.ZIndex="0">
+                            Tag="{DynamicResource {x:Static joufflu:Dimensions.ActionRadius}}">
                             <Border.CornerRadius>
                                 <MultiBinding Converter="{StaticResource MaxCornerRadiusConverter}">
                                     <Binding Path="Tag" RelativeSource="{RelativeSource Self}" />
@@ -60,126 +64,145 @@
                                     <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}" />
                                 </MultiBinding>
                             </Border.CornerRadius>
+                            <Grid VerticalAlignment="Center" Panel.ZIndex="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition
+                                        x:Name="CheckMarkColumn"
+                                        Width="Auto"
+                                        SharedSizeGroup="CheckMarkColumn" />
+                                    <ColumnDefinition x:Name="IconColumn" Width="22" />
+                                    <ColumnDefinition
+                                        x:Name="HeaderColumn"
+                                        Width="*"
+                                        MinWidth="130" />
+                                    <ColumnDefinition
+                                        x:Name="InputGestureColumn"
+                                        Width="Auto"
+                                        SharedSizeGroup="InputGestureColumn" />
+                                    <ColumnDefinition
+                                        x:Name="ArrowColumn"
+                                        Width="Auto"
+                                        SharedSizeGroup="ArrowColumn" />
+                                </Grid.ColumnDefinitions>
+
+                                <ContentPresenter
+                                    x:Name="IconPresenter"
+                                    Grid.Column="1"
+                                    toolkit:Derive.Margin="{DynamicResource {x:Static joufflu:Dimensions.DisplayPaddingSm}}"
+                                    toolkit:Derive.MarginFactor="1,0,0,0"
+                                    Content="{TemplateBinding Icon}"
+                                    TextElement.Foreground="{TemplateBinding Foreground}" />
+
+                                <ContentPresenter
+                                    x:Name="ItemHeader"
+                                    Grid.Column="2"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding Header}"
+                                    ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                    RecognizesAccessKey="True"
+                                    TextElement.Foreground="{TemplateBinding Foreground}" />
+
+                                <TextBlock
+                                    x:Name="InputGesturePresenter"
+                                    Grid.Column="3"
+                                    TextAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    toolkit:Derive.Margin="{DynamicResource {x:Static joufflu:Dimensions.DisplayPaddingSm}}"
+                                    toolkit:Derive.MarginFactor="0,0,1,0"
+                                    Foreground="{TemplateBinding Foreground}"
+                                    Text="{TemplateBinding InputGestureText}" />
+
+                                <Viewbox
+                                    x:Name="ArrowPresenter"
+                                    Grid.Column="4"
+                                    Width="10"
+                                    Height="10"
+                                    Margin="4,4,0,4"
+                                    Stretch="Uniform"
+                                    Visibility="Collapsed">
+                                    <Path
+                                        Data="M 0 0 L 5 5 L 10 0"
+                                        RenderTransformOrigin="0.5,0.5"
+                                        Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType=MenuItem}}"
+                                        StrokeEndLineCap="Round"
+                                        StrokeLineJoin="Round"
+                                        StrokeStartLineCap="Round"
+                                        StrokeThickness="1.5">
+                                        <Path.RenderTransform>
+                                            <RotateTransform Angle="-90" />
+                                        </Path.RenderTransform>
+                                    </Path>
+                                </Viewbox>
+                            </Grid>
+
                         </Border>
-
-                        <Grid Panel.ZIndex="1" Margin="{TemplateBinding Padding}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" SharedSizeGroup="CheckMarkColumn" x:Name="CheckMarkColumn" />
-                                <ColumnDefinition Width="22" x:Name="IconColumn" />
-                                <ColumnDefinition Width="*" MinWidth="130" x:Name="HeaderColumn" />
-                                <ColumnDefinition Width="Auto" SharedSizeGroup="InputGestureColumn" x:Name="InputGestureColumn" />
-                                <ColumnDefinition Width="Auto" SharedSizeGroup="ArrowColumn" x:Name="ArrowColumn" />
-                            </Grid.ColumnDefinitions>
-
-                            <ContentPresenter
-                                x:Name="IconPresenter"
-                                Grid.Column="1"
-                                Content="{TemplateBinding Icon}"
-                                TextElement.Foreground="{TemplateBinding Foreground}"
-                                Margin="0,0,4,0" />
-
-                            <ContentPresenter
-                                x:Name="ItemHeader"
-                                Grid.Column="2"
-                                Content="{TemplateBinding Header}"
-                                ContentTemplate="{TemplateBinding HeaderTemplate}"
-                                TextElement.Foreground="{TemplateBinding Foreground}"
-                                RecognizesAccessKey="True"
-                                VerticalAlignment="Center"
-                                HorizontalAlignment="Stretch"
-                                Margin="4,0" />
-
-                            <TextBlock
-                                x:Name="InputGesturePresenter"
-                                Grid.Column="3"
-                                Text="{TemplateBinding InputGestureText}"
-                                Foreground="{TemplateBinding Foreground}"
-                                VerticalAlignment="Center"
-                                HorizontalAlignment="Stretch"
-                                Margin="4,0" />
-
-                            <Viewbox
-                                x:Name="ArrowPresenter"
-                                Grid.Column="4"
-                                Visibility="Collapsed"
-                                Stretch="Uniform"
-                                Width="10"
-                                Height="10"
-                                Margin="4,4,0,4">
-                                <Path
-                                    Data="M 0 0 L 5 5 L 10 0"
-                                    Stroke="{Binding Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType=MenuItem}}"
-                                    StrokeThickness="1.5"
-                                    StrokeLineJoin="Round"
-                                    StrokeStartLineCap="Round"
-                                    StrokeEndLineCap="Round"
-                                    RenderTransformOrigin="0.5,0.5">
-                                    <Path.RenderTransform>
-                                        <RotateTransform Angle="-90" />
-                                    </Path.RenderTransform>
-                                </Path>
-                            </Viewbox>
-                        </Grid>
-
                         <Popup
                             x:Name="SubMenuPopup"
-                            Focusable="False"
-                            Placement="Right"
                             AllowsTransparency="True"
+                            Focusable="False"
                             IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                            Placement="Right"
                             PopupAnimation="{DynamicResource {x:Static SystemParameters.MenuPopupAnimationKey}}">
 
                             <Border
                                 x:Name="SubMenuPopupBorder"
-                                BorderBrush="{DynamicResource {x:Static joufflu:Brushes.DisplayBorder0Brush}}"
-                                BorderThickness="{DynamicResource {x:Static joufflu:Dimensions.DisplayThickness}}"
-                                Background="{DynamicResource {x:Static joufflu:Brushes.DisplayBase0Brush}}"
                                 Margin="0,0,8,8"
                                 Padding="{DynamicResource {x:Static joufflu:Dimensions.DisplayPaddingSm}}"
+                                Background="{DynamicResource {x:Static joufflu:Brushes.DisplayBase0Brush}}"
+                                BorderBrush="{DynamicResource {x:Static joufflu:Brushes.DisplayBorder0Brush}}"
+                                BorderThickness="{DynamicResource {x:Static joufflu:Dimensions.DisplayThickness}}"
                                 CornerRadius="{DynamicResource {x:Static joufflu:Dimensions.DisplayRadius}}">
                                 <StackPanel
+                                    Grid.IsSharedSizeScope="True"
                                     IsItemsHost="True"
-                                    KeyboardNavigation.DirectionalNavigation="Cycle"
-                                    Grid.IsSharedSizeScope="True" />
+                                    KeyboardNavigation.DirectionalNavigation="Cycle" />
                             </Border>
                         </Popup>
                     </Grid>
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="HasItems" Value="True">
-                            <Setter Property="Visibility" Value="Visible" TargetName="ArrowPresenter" />
+                            <Setter TargetName="ArrowPresenter" Property="Visibility" Value="Visible" />
                         </Trigger>
 
                         <Trigger Property="Role" Value="TopLevelHeader">
-                            <Setter Property="Placement" TargetName="SubMenuPopup" Value="Bottom" />
-                            <Setter Property="Visibility" Value="Collapsed" TargetName="IconPresenter" />
-                            <Setter Property="Visibility" Value="Collapsed" TargetName="ArrowPresenter" />
-                            <Setter Property="Width" Value="0" TargetName="IconColumn" />
-                            <Setter Property="MinWidth" Value="0" TargetName="HeaderColumn" />
-                            <Setter Property="Width" Value="0" TargetName="InputGestureColumn" />
+                            <Setter TargetName="SubMenuPopup" Property="Placement" Value="Bottom" />
+                            <Setter TargetName="IconPresenter" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ArrowPresenter" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="IconColumn" Property="Width" Value="0" />
+                            <Setter TargetName="HeaderColumn" Property="MinWidth" Value="0" />
+                            <Setter TargetName="InputGestureColumn" Property="Width" Value="0" />
                             <!--  A menu bar entry is compact, whatever the size (a template trigger beats the style's size triggers)  -->
                             <Setter Property="Padding" Value="{DynamicResource {x:Static joufflu:Dimensions.ActionPaddingXs}}" />
+                            <Setter Property="MinHeight" Value="{DynamicResource {x:Static joufflu:Dimensions.HeightXs}}" />
                         </Trigger>
 
                         <!--  A menu bar entry without a submenu: as compact, rather than the 22 + 130 px columns of a drop-down row  -->
                         <Trigger Property="Role" Value="TopLevelItem">
-                            <Setter Property="Visibility" Value="Collapsed" TargetName="IconPresenter" />
-                            <Setter Property="Visibility" Value="Collapsed" TargetName="ArrowPresenter" />
-                            <Setter Property="Width" Value="0" TargetName="IconColumn" />
-                            <Setter Property="MinWidth" Value="0" TargetName="HeaderColumn" />
-                            <Setter Property="Width" Value="0" TargetName="InputGestureColumn" />
+                            <Setter TargetName="IconPresenter" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ArrowPresenter" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="IconColumn" Property="Width" Value="0" />
+                            <Setter TargetName="HeaderColumn" Property="MinWidth" Value="0" />
+                            <Setter TargetName="InputGestureColumn" Property="Width" Value="0" />
                             <Setter Property="Padding" Value="{DynamicResource {x:Static joufflu:Dimensions.ActionPaddingXs}}" />
+                            <Setter Property="MinHeight" Value="{DynamicResource {x:Static joufflu:Dimensions.HeightXs}}" />
                         </Trigger>
 
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Content" TargetName="IconPresenter" Value="{x:Null}" />
-                            <Setter Property="ContentTemplate" TargetName="IconPresenter" Value="{StaticResource MenuItemCheckMarkTemplate}" />
+                            <Setter TargetName="IconPresenter" Property="Content" Value="{x:Null}" />
+                            <Setter TargetName="IconPresenter" Property="ContentTemplate" Value="{StaticResource MenuItemCheckMarkTemplate}" />
                         </Trigger>
 
-                        <Trigger Property="HasDropShadow" SourceName="SubMenuPopup" Value="True">
-                            <Setter Property="Effect" TargetName="SubMenuPopupBorder">
+                        <Trigger SourceName="SubMenuPopup" Property="HasDropShadow" Value="True">
+                            <Setter TargetName="SubMenuPopupBorder" Property="Effect">
                                 <Setter.Value>
-                                    <DropShadowEffect BlurRadius="8" Direction="315" Opacity="0.3" ShadowDepth="2" />
+                                    <DropShadowEffect
+                                        BlurRadius="8"
+                                        Direction="315"
+                                        Opacity="0.3"
+                                        ShadowDepth="2" />
                                 </Setter.Value>
                             </Setter>
                         </Trigger>
@@ -200,12 +223,15 @@
             <!--  Size variants (md is the default, no trigger needed)  -->
             <Trigger Property="toolkit:Sizing.Size" Value="xs">
                 <Setter Property="Padding" Value="{DynamicResource {x:Static joufflu:Dimensions.ActionPaddingXs}}" />
+                <Setter Property="MinHeight" Value="{DynamicResource {x:Static joufflu:Dimensions.HeightXs}}" />
             </Trigger>
             <Trigger Property="toolkit:Sizing.Size" Value="sm">
                 <Setter Property="Padding" Value="{DynamicResource {x:Static joufflu:Dimensions.ActionPaddingSm}}" />
+                <Setter Property="MinHeight" Value="{DynamicResource {x:Static joufflu:Dimensions.HeightSm}}" />
             </Trigger>
             <Trigger Property="toolkit:Sizing.Size" Value="lg">
                 <Setter Property="Padding" Value="{DynamicResource {x:Static joufflu:Dimensions.ActionPaddingLg}}" />
+                <Setter Property="MinHeight" Value="{DynamicResource {x:Static joufflu:Dimensions.HeightLg}}" />
             </Trigger>
         </Style.Triggers>
     </Style>

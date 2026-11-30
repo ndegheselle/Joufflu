@@ -194,6 +194,13 @@ namespace Joufflu.FileExplorer.Controls.Base
         }
 
         [RelayCommand(CanExecute = nameof(IsOnDisk))]
+        private void OpenWith(IExplorerFile? file)
+        {
+            if (file != null)
+                DiskSource?.OpenWith(file);
+        }
+
+        [RelayCommand(CanExecute = nameof(IsOnDisk))]
         private void CopyPath(IExplorerNode? node)
         {
             if (node != null)

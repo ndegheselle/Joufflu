@@ -30,7 +30,7 @@ public class ReadOnlyMenuTests
     {
         ContextMenu menu = OpenMenu(typeof(FileSystemFile), isReadOnly: true);
 
-        Assert.That(Describe(menu), Is.EqualTo(new[] { "Open", "Open with default software", "Open in explorer", "Copy path" }));
+        Assert.That(Describe(menu), Is.EqualTo(new[] { "Open", "Open with default software", "Open with...", "Open in explorer", "Copy path" }));
     }
 
     [Test]

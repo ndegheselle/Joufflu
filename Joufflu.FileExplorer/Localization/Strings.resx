@@ -14,6 +14,7 @@
   <data name="Rename" xml:space="preserve"><value>Rename</value></data>
   <data name="Open" xml:space="preserve"><value>Open</value></data>
   <data name="OpenWithDefault" xml:space="preserve"><value>Open with default software</value></data>
+  <data name="OpenWith" xml:space="preserve"><value>Open with...</value></data>
   <data name="OpenInExplorer" xml:space="preserve"><value>Open in explorer</value></data>
   <data name="CopyPath" xml:space="preserve"><value>Copy path</value></data>
   <data name="Copy" xml:space="preserve"><value>Copy</value></data>

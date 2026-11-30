@@ -26,6 +26,7 @@ internal sealed class BoxSelection
     {
         _list = list;
         _list.PreviewMouseLeftButtonDown += List_PreviewMouseLeftButtonDown;
+        _list.PreviewMouseRightButtonDown += List_PreviewMouseRightButtonDown;
         _list.MouseMove += List_MouseMove;
         _list.MouseLeftButtonUp += List_MouseLeftButtonUp;
         _list.LostMouseCapture += List_LostMouseCapture;
@@ -35,6 +36,7 @@ internal sealed class BoxSelection
     {
         End();
         _list.PreviewMouseLeftButtonDown -= List_PreviewMouseLeftButtonDown;
+        _list.PreviewMouseRightButtonDown -= List_PreviewMouseRightButtonDown;
         _list.MouseMove -= List_MouseMove;
         _list.MouseLeftButtonUp -= List_MouseLeftButtonUp;
         _list.LostMouseCapture -= List_LostMouseCapture;
@@ -60,9 +62,23 @@ internal sealed class BoxSelection
         _start = e.GetPosition(_list);
         _isToggling = Keyboard.Modifiers.HasFlag(ModifierKeys.Control);
         _initialSelection = [.. _list.SelectedItems.Cast<object>()];
+        // Pressing on the empty space clears the selection right away, as in Windows, unless Ctrl adds to it.
+        if (!_isToggling)
+            _list.UnselectAll();
+
         _list.Focus();
         _list.CaptureMouse();
         e.Handled = true;
+    }
+
+    /// <summary>
+    /// A right click on the empty space clears the selection too, unless Ctrl is held : the menu that opens is the one
+    /// of the folder, not of the nodes. Left unhandled, so that menu still opens.
+    /// </summary>
+    private void List_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (IsOnEmptySpace(e.OriginalSource as DependencyObject) && !Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
+            _list.UnselectAll();
     }
 
     private void List_MouseMove(object sender, MouseEventArgs e)
@@ -83,10 +99,6 @@ internal sealed class BoxSelection
     {
         if (_start == null)
             return;
-
-        // A click without a box : the empty space was clicked, which clears the selection unless Ctrl is held.
-        if (_adorner == null && !_isToggling)
-            _list.UnselectAll();
 
         End();
         e.Handled = true;

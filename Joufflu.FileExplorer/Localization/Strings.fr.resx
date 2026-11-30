@@ -9,6 +9,7 @@
   <data name="Rename" xml:space="preserve"><value>Renommer</value></data>
   <data name="Open" xml:space="preserve"><value>Ouvrir</value></data>
   <data name="OpenWithDefault" xml:space="preserve"><value>Ouvrir avec le logiciel par défaut</value></data>
+  <data name="OpenWith" xml:space="preserve"><value>Ouvrir avec...</value></data>
   <data name="OpenInExplorer" xml:space="preserve"><value>Ouvrir dans l'explorateur</value></data>
   <data name="CopyPath" xml:space="preserve"><value>Copier le chemin</value></data>
   <data name="Copy" xml:space="preserve"><value>Copier</value></data>
