@@ -29,6 +29,21 @@ breadcrumb, each folder reopened by a click, and a button up to the parent folde
 <fileExplorer:ExplorerControlBar Source="{Binding Source}" />
 ```
 
+## Read only
+
+`IsReadOnly="True"` keeps browsing and opening, and turns off everything that changes
+the files or carries them elsewhere: rename, copy, cut, paste, delete, new folder,
+dropping and dragging out. Their menu items are removed (in your own menus too, when
+they run the `ExplorerMenuContext` commands) and their shortcuts do nothing. "Copy
+path" stays, it only copies text.
+
+```xml
+<fileExplorer:Explorer Source="{Binding Source}" IsReadOnly="True" />
+```
+
+It is inherited: set on an `Explorer`, it applies to its tree and list. Set it on an
+`ExplorerList` or an `ExplorerTree` alone to protect only that one.
+
 ## Custom node template
 
 The node visuals are implicit templates keyed by node type: redeclaring one in the

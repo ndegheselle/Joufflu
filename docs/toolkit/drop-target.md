@@ -104,6 +104,41 @@ effect for is rejected, so a `Move` target only accepts drags that can be moved.
         toolkit:DropTarget.Effect="Move" />
 ```
 
+Give several effects and the keys held pick one, the way the Windows explorer does:
+
+| Keys held | Effect |
+|---|---|
+| None | `DefaultEffect`, else `Move`, else `Copy`, else `Link` |
+| `Ctrl` | `Copy` |
+| `Shift` | `Move` |
+| `Ctrl+Shift` or `Alt` | `Link` |
+
+A key asking for an effect the target or the source doesn't allow falls back to the
+"no key" order. The command reads the chosen effect from `DropData.Effect`:
+
+```xml
+<Border toolkit:DropTarget.Command="{Binding DropFilesCommand}"
+        toolkit:DropTarget.Effect="Copy, Move" />
+```
+
+```csharp
+[RelayCommand]
+private void DropFiles(DropData drop)
+{
+    bool isMove = drop.Effect == DragDropEffects.Move;
+    // ...
+}
+```
+
+`DropTarget.DefaultEffect` is the effect used when no key is held (`None` by default,
+for the order above). Set it from `PreviewDragOver` when it depends on what is
+dragged — the file explorer moves within a drive and copies across drives this way:
+
+```csharp
+element.PreviewDragOver += (_, e) => DropTarget.SetDefaultEffect(element,
+    IsSameDrive(e.Data) ? DragDropEffects.Move : DragDropEffects.Copy);
+```
+
 ## DragSource.Data
 
 `DragSource.Data` is the counterpart of `DropTarget.Command`: it makes **any** element

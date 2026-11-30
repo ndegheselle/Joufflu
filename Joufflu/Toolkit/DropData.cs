@@ -27,11 +27,23 @@ public sealed class DropData : IDataObject
     /// <summary>Position of the pointer, relative to <see cref="Target"/>.</summary>
     public Point Position { get; }
 
+    /// <summary>
+    /// Effect the drop happens with, picked out of <see cref="DropTarget.EffectProperty"/> by the keys held :
+    /// a command accepting both <c>Copy</c> and <c>Move</c> reads it to know which one to do.
+    /// </summary>
+    public DragDropEffects Effect { get; }
+
     public DropData(IDataObject data, UIElement target, Point position)
+        : this(data, target, position, DragDropEffects.None)
+    {
+    }
+
+    public DropData(IDataObject data, UIElement target, Point position, DragDropEffects effect)
     {
         Data = data;
         Target = target;
         Position = position;
+        Effect = effect;
     }
 
     #region Dragged data

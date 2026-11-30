@@ -1,4 +1,6 @@
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Markup;
 using CommunityToolkit.Mvvm.Input;
@@ -73,11 +75,60 @@ namespace Joufflu.FileExplorer.Controls.Base
         /// </summary>
         public IExplorerNode? Node => Nodes.Count == 1 ? Nodes[0] : null;
 
+        /// <summary>
+        /// The control the menu was opened in is read only (see <see cref="ExplorerControl.IsReadOnly"/>) : the
+        /// commands changing the nodes can't execute.
+        /// </summary>
+        public bool IsReadOnly { get; }
+
         public ExplorerMenuContext(IExplorerSource? source, ICommand beginRenameCommand, IReadOnlyList<IExplorerNode> nodes)
+            : this(source, beginRenameCommand, nodes, false)
+        {
+        }
+
+        public ExplorerMenuContext(
+            IExplorerSource? source,
+            ICommand beginRenameCommand,
+            IReadOnlyList<IExplorerNode> nodes,
+            bool isReadOnly)
         {
             BeginRenameCommand = beginRenameCommand;
             Source = source;
             Nodes = nodes;
+            IsReadOnly = isReadOnly;
+        }
+
+        /// <summary>
+        /// Removes the items running a command that changes the nodes (rename, copy, cut, paste, delete, new
+        /// directory), from a menu of ours or of the app alike, then the separators left at an end or doubled.
+        /// </summary>
+        internal void RemoveChangingItems(ItemCollection items)
+        {
+            ICommand[] changing = [BeginRenameCommand, CopyCommand, CutCommand, PasteCommand, RemoveCommand, CreateDirectoryCommand];
+            // A menu just loaded from its template hasn't resolved its bindings yet : the items bound to this context
+            // are recognized by the path of their binding, the others by the command they were given.
+            string[] changingPaths =
+            [
+                nameof(BeginRenameCommand), nameof(CopyCommand), nameof(CutCommand),
+                nameof(PasteCommand), nameof(RemoveCommand), nameof(CreateDirectoryCommand),
+            ];
+
+            bool IsChanging(MenuItem item)
+                => changing.Contains(item.Command)
+                    || changingPaths.Contains(BindingOperations.GetBinding(item, MenuItem.CommandProperty)?.Path?.Path);
+
+            foreach (MenuItem item in items.OfType<MenuItem>().Where(IsChanging).ToList())
+                items.Remove(item);
+
+            for (int index = items.Count - 1; index >= 0; index--)
+            {
+                if (items[index] is not Separator)
+                    continue;
+
+                bool isAtAnEnd = index == 0 || index == items.Count - 1;
+                if (isAtAnEnd || items[index - 1] is Separator)
+                    items.RemoveAt(index);
+            }
         }
 
         #region Operations of the source
@@ -89,16 +140,18 @@ namespace Joufflu.FileExplorer.Controls.Base
                 await Source.Open(node);
         }
 
+        private bool CanChange() => !IsReadOnly;
+
         /// <summary>Copies the nodes the menu was opened on.</summary>
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanChange))]
         private void Copy() => Source?.Copy(Nodes);
 
         /// <summary>Cuts the nodes the menu was opened on.</summary>
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanChange))]
         private void Cut() => Source?.Cut(Nodes);
 
         /// <summary>Removes the nodes the menu was opened on.</summary>
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanChange))]
         private async Task Remove()
         {
             if (Source != null)
@@ -112,9 +165,9 @@ namespace Joufflu.FileExplorer.Controls.Base
                 await Source.Paste(target);
         }
 
-        private bool CanPaste() => Source?.CanPaste() == true;
+        private bool CanPaste() => !IsReadOnly && Source?.CanPaste() == true;
 
-        [RelayCommand]
+        [RelayCommand(CanExecute = nameof(CanChange))]
         private void CreateDirectory(IExplorerDirectory? parent) => Source?.CreateDirectory(parent);
 
         #endregion

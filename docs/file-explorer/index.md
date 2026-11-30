@@ -69,9 +69,12 @@ your own is displayed like the others — see
 Both the list and the tree come with:
 
 - **Context menus** — keyed on the node type, so a type of your own gets a menu of its own.
-- **Drag and drop** — between the controls, and with the Windows explorer.
+- **Drag and drop** — between the controls, and with the Windows explorer. As in Windows,
+  a drop moves the files within a drive and copies them onto another drive; `Ctrl` forces
+  a copy, `Shift` a move, and the cursor shows which one will happen.
 - **Shortcuts** — `F2` renames, `Ctrl+C` / `Ctrl+X` / `Ctrl+V` copy, cut and paste, `Delete` removes.
 - **`VisibleNodes`** — the kinds of node shown: `All`, `Files` or `Directories`.
+- **`IsReadOnly`** — browse and open only, see [read only](explorer.md#read-only).
 
 ## Language
 

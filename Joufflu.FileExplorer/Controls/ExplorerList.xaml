@@ -19,6 +19,12 @@
                         x:Name="PART_ItemsHost"
                         DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}"
                         ItemsSource="{Binding View}">
+                        <ListView.ItemContainerStyle>
+                            <!--  Rows as wide as their columns : the space on their right is left empty to start a box selection from.  -->
+                            <Style BasedOn="{StaticResource {x:Type ListViewItem}}" TargetType="{x:Type ListViewItem}">
+                                <Setter Property="HorizontalAlignment" Value="Left" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
                         <ListView.View>
                             <GridView>
                                 <GridViewColumn CellTemplate="{StaticResource ExplorerNodeTemplate}" Header="{localization:ExplorerText ColumnName}" />

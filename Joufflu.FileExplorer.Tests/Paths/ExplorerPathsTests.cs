@@ -17,6 +17,24 @@ public class ExplorerPathsTests
     }
 
     [Test]
+    public void Paths_of_one_drive_are_on_the_same_volume_whatever_the_case()
+    {
+        Assert.That(ExplorerPaths.AreOnSameVolume(@"C:\Data\Report.txt", @"c:\Other"), Is.True);
+    }
+
+    [Test]
+    public void Paths_of_two_drives_are_on_different_volumes()
+    {
+        Assert.That(ExplorerPaths.AreOnSameVolume(@"C:\Data\Report.txt", @"D:\Data"), Is.False);
+    }
+
+    [Test]
+    public void Paths_of_two_network_shares_are_on_different_volumes()
+    {
+        Assert.That(ExplorerPaths.AreOnSameVolume(@"\\server\one\file.txt", @"\\server\two"), Is.False);
+    }
+
+    [Test]
     public void A_directory_is_its_own_ancestor()
     {
         Assert.That(ExplorerPaths.IsSameOrAncestor(@"C:\Data", @"C:\Data"), Is.True);

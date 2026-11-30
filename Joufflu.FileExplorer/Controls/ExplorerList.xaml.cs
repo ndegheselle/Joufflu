@@ -48,6 +48,9 @@ public class ExplorerList : ExplorerNodesControl
 
     private readonly IComparer comparer = ExplorerNodeComparer.Default;
 
+    /// <summary>Selection by drawing a box from the empty space of the list.</summary>
+    private BoxSelection? boxSelection;
+
     static ExplorerList()
     {
         DefaultStyleKeyProperty.OverrideMetadata(
@@ -82,11 +85,16 @@ public class ExplorerList : ExplorerNodesControl
     {
         if (ItemsHost is ListView oldList)
             oldList.SelectionChanged -= OnListSelectionChanged;
+        boxSelection?.Detach();
+        boxSelection = null;
 
         base.OnApplyTemplate();
 
         if (ItemsHost is ListView newList)
+        {
             newList.SelectionChanged += OnListSelectionChanged;
+            boxSelection = new BoxSelection(newList);
+        }
 
         // A template of its own for each control, so its columns can be added to without touching the other lists.
         gridView = (ItemsHost as ListView)?.View as GridView;

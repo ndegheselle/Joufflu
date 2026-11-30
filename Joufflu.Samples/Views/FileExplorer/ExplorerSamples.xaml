@@ -25,6 +25,16 @@
             </c:CodeExample>
 
             <c:CodeExample
+                Title="Read only"
+                Code="{Binding ReadOnlyCode}"
+                Description="IsReadOnly keeps browsing and opening, and turns off rename, copy, cut, paste, delete, new folder, dropping and dragging out : right click a node to see what its menu keeps, the shortcuts do nothing. It is inherited, so the tree and the list of the explorer are read only too.">
+                <fileExplorer:Explorer
+                    Height="400"
+                    IsReadOnly="True"
+                    Source="{Binding Source}" />
+            </c:CodeExample>
+
+            <c:CodeExample
                 Title="Custom node template"
                 Code="{Binding CustomNodeTemplateCode}"
                 Description="The node visuals are implicit templates keyed by node type : redeclaring one in the resources of a control replaces it there only. Here ExplorerIconConverter trades the font icons for the icons the system associates with each file type.">

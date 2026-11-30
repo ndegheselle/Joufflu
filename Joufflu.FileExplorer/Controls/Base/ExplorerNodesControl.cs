@@ -106,6 +106,12 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
         Unloaded += ExplorerNodesControl_Unloaded;
         // Files dropped anywhere on the control, its template lighting up on DropTarget.IsDragOver
         DropTarget.SetCommand(this, DropFilesCommand);
+        // Moved or copied like the Windows explorer does, the cursor showing which one.
+        DropTarget.SetEffect(this, DragDropEffects.Copy | DragDropEffects.Move);
+        // Tunneling, so the default effect is set before DropTarget reads it on the bubbling events.
+        PreviewDragEnter += ExplorerNodesControl_PreviewDrag;
+        PreviewDragOver += ExplorerNodesControl_PreviewDrag;
+        PreviewDrop += ExplorerNodesControl_PreviewDrag;
     }
 
     public override void OnApplyTemplate()
@@ -271,7 +277,7 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
     /// name in place of that node until <see cref="EndRename"/> ends it.
     /// </summary>
     [RelayCommand]
-    private void BeginRename(IExplorerNode? node) => RenamedNode = node;
+    private void BeginRename(IExplorerNode? node) => RenamedNode = IsReadOnly ? null : node;
 
     /// <summary>
     /// Ends the edition, <paramref name="rename"/> being null when it has been given up : the control closes its
@@ -293,7 +299,8 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
 
     /// <summary>
     /// Runs the shortcuts of the node operations, the ones the context menu displays as its input gestures : F2
-    /// renames, Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes and Delete removes.
+    /// renames, Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes and Delete removes. None of them runs when
+    /// <see cref="ExplorerControl.IsReadOnly"/>.
     /// </summary>
     protected override void OnKeyDown(KeyEventArgs e)
     {
@@ -301,7 +308,7 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
 
         // An already handled key has been acted on by the host (the navigation keys of a list for instance), and the
         // keys typed in a name being edited belong to that edition.
-        if (e.Handled || Source == null || IsInRenameBox(e.OriginalSource))
+        if (e.Handled || Source == null || IsReadOnly || IsInRenameBox(e.OriginalSource))
             return;
 
         // Paste goes to the current directory, whatever is selected
@@ -395,8 +402,19 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
             return;
         }
 
+        var context = new ExplorerMenuContext(Source, BeginRenameCommand, nodes, IsReadOnly);
+        menu.DataContext = context;
+        // Read only : the items that would change the nodes are left out, rather than shown disabled.
+        if (IsReadOnly)
+            context.RemoveChangingItems(menu.Items);
+
+        if (!menu.Items.OfType<MenuItem>().Any())
+        {
+            e.Handled = true;
+            return;
+        }
+
         var element = (FrameworkElement)sender;
-        menu.DataContext = new ExplorerMenuContext(Source, BeginRenameCommand, nodes);
         element.ContextMenu = menu;
     }
     #endregion
@@ -458,10 +476,23 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
         if (Source == null || !TryGetDrop(data, out IExplorerDirectory? target, out IReadOnlyList<string> files))
             return;
 
-        await Source.Transfer(files, target, isMove: false);
+        await Source.Transfer(files, target, isMove: data.Effect == DragDropEffects.Move);
     }
 
-    private bool CanDropFiles(DropData data) => TryGetDrop(data, out _, out _);
+    private bool CanDropFiles(DropData data) => !IsReadOnly && TryGetDrop(data, out _, out _);
+
+    /// <summary>
+    /// With no key held, the Windows explorer moves what is dropped on the drive it comes from and copies it onto
+    /// another drive : the directory under the pointer decides, as it can be on another drive than the opened one.
+    /// </summary>
+    private void ExplorerNodesControl_PreviewDrag(object sender, DragEventArgs e)
+    {
+        var data = new DropData(e.Data, this, e.GetPosition(this));
+        bool isSameVolume = TryGetDrop(data, out IExplorerDirectory? target, out IReadOnlyList<string> files)
+            && ExplorerPaths.AreOnSameVolume(files[0], target.Path);
+
+        DropTarget.SetDefaultEffect(this, isSameVolume ? DragDropEffects.Move : DragDropEffects.Copy);
+    }
 
     /// <summary>
     /// Directory a drop would land in : the one under the pointer, or the opened one anywhere else.
@@ -496,6 +527,10 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
 
     private void ItemsHost_MouseMove(object sender, MouseEventArgs e)
     {
+        // Dragging out copies or moves the nodes elsewhere.
+        if (IsReadOnly)
+            return;
+
         if (_isCanceled || e.LeftButton != MouseButtonState.Pressed)
             return;
 

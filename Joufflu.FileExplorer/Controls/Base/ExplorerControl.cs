@@ -22,7 +22,29 @@ public abstract class ExplorerControl : Control
                 e.OldValue as IExplorerSource,
                 e.NewValue as IExplorerSource)));
 
+    // Attached : WPF only carries an inherited value across the elements in between (the Grid of the Explorer
+    // template) for an attached property, a plain one stopping at the first element that doesn't own it.
+    public static readonly DependencyProperty IsReadOnlyProperty = DependencyProperty.RegisterAttached(
+        nameof(IsReadOnly),
+        typeof(bool),
+        typeof(ExplorerControl),
+        new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits));
+
     #endregion
+
+    /// <summary>
+    /// Only browsing and opening the nodes, false by default : renaming, copying, cutting, pasting, deleting,
+    /// creating a directory, dropping and dragging out are turned off, their menu items and shortcuts with them.
+    /// Inherited, so setting it on an <see cref="Explorer"/> makes its tree and list read only too.
+    /// </summary>
+    public bool IsReadOnly
+    {
+        get => (bool)GetValue(IsReadOnlyProperty);
+        set => SetValue(IsReadOnlyProperty, value);
+    }
+
+    public static bool GetIsReadOnly(DependencyObject element) => (bool)element.GetValue(IsReadOnlyProperty);
+    public static void SetIsReadOnly(DependencyObject element, bool value) => element.SetValue(IsReadOnlyProperty, value);
 
     /// <summary>
     /// The source whose nodes the control shows, null until one is bound.

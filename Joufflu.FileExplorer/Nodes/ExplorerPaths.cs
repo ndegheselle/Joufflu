@@ -45,6 +45,24 @@ internal static class ExplorerPaths
     }
 
     /// <summary>
+    /// Whether two paths are on the same drive (or network share), where the Windows explorer moves what is dropped
+    /// rather than copying it.
+    /// </summary>
+    public static bool AreOnSameVolume(string left, string right)
+    {
+        try
+        {
+            string? leftRoot = Path.GetPathRoot(Path.GetFullPath(left));
+            string? rightRoot = Path.GetPathRoot(Path.GetFullPath(right));
+            return !string.IsNullOrEmpty(leftRoot) && AreEqual(leftRoot, rightRoot ?? "");
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
     /// <paramref name="path"/> moved from under <paramref name="oldAncestor"/> to under
     /// <paramref name="newAncestor"/>, for a directory renamed or moved along with what it holds.
     /// </summary>

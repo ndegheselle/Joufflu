@@ -29,11 +29,17 @@ folder for all).
 | Control | Shows |
 |---|---|
 | `Explorer` | Everything: control bar (breadcrumb), tree, list, status bar. Has `ExtraColumns` (passed to its list) |
-| `ExplorerList` | Nodes of the opened folder (folders first, natural order, size column). `SelectedNodes` read-only (bind `OneWay`), `View` = sorted/filtered nodes, `ExtraColumns` |
+| `ExplorerList` | Nodes of the opened folder (folders first, natural order, size column). Multi-selection: Ctrl/Shift click, Ctrl+A, box drawn from empty space (Ctrl toggles). `SelectedNodes` read-only (bind `OneWay`), `View` = sorted/filtered nodes, `ExtraColumns` |
 | `ExplorerTree` | Loaded hierarchy; folders only by default. Select opens, double-click expands |
 | `ExplorerControlBar` | Breadcrumb/navigation bar alone |
 
 `VisibleNodes`: `All`, `Files`, `Directories` (tree default `Directories`, list default `All`).
+
+`IsReadOnly` (all controls, inherited from `Explorer` to its tree and list): browse and open
+only. Rename, copy, cut, paste, delete, new folder, drop and drag out are off; their
+shortcuts do nothing and their menu items are removed, in custom menus too when bound to
+the `ExplorerMenuContext` commands (`ExplorerMenuContext.IsReadOnly` tells a custom menu).
+"Copy path" stays.
 
 ```xml
 <fileExplorer:Explorer Source="{Binding Source}" />
@@ -46,7 +52,8 @@ folder for all).
 ```
 
 Built in: per-node-type context menus, drag and drop (between controls and with Windows
-Explorer), shortcuts `F2` rename, `Ctrl+C`/`Ctrl+X`/`Ctrl+V`, `Delete`.
+Explorer; like Windows, a drop moves within a drive and copies across drives, `Ctrl` forces
+a copy, `Shift` a move), shortcuts `F2` rename, `Ctrl+C`/`Ctrl+X`/`Ctrl+V`, `Delete`.
 
 ## Sources
 

@@ -17,7 +17,6 @@ generating your own. `ThemeManager` lives in the `Joufflu.Themes` namespace,
 - **Design tokens** — the reference of every `Colors`, `Brushes` and `Dimensions` key a theme is made of, and the role each one plays in the control styles.
 - **Customize theme** — the live theme editor and preset themes.
 - **Localization** — the language of the controls (`LocalizationManager` in `Joufflu.Localization`), and adding a language or rewording a text from your app.
-- **Localization** — the language of the controls (`LocalizationManager`), and adding a language or rewording a text from your app.
 
 Snippets use the `joufflu` XML namespace for the design-system keys, plus `nav`
 and `feedback` for the application shell containers:

@@ -14,6 +14,9 @@ public class ExplorerSamplesViewModel : ObservableObject
     public string ExplorerCode =>
         "<fileExplorer:Explorer Source=\"{Binding Source}\" />";
 
+    public string ReadOnlyCode =>
+        "<fileExplorer:Explorer Source=\"{Binding Source}\" IsReadOnly=\"True\" />";
+
     public string CustomNodeTemplateCode =>
         """
         <fileExplorer:Explorer Source="{Binding Source}">

@@ -125,7 +125,11 @@ private static bool CanDropFiles(IDataObject? data)
 - The parameter is actually a `DropData` (which is an `IDataObject`): `drop.Target` (the
   element holding the command) and `drop.Position` (relative to `Target`) tell where it landed.
 - `DropTarget.IsDragOver` (inherited) is true only while **accepted** data hovers.
-- `DropTarget.Effect`: effect reported to the source (`Copy` default, `Move`, …).
+- `DropTarget.Effect`: effect reported to the source (`Copy` default, `Move`, …). Several
+  (`Effect="Copy, Move"`) are picked by the keys held, like the Windows explorer: `Ctrl`
+  copies, `Shift` moves, `Ctrl+Shift`/`Alt` links, no key uses `DropTarget.DefaultEffect`
+  (default `None`: moves, else copies, else links; set it from `PreviewDragOver` when it
+  depends on the data). The command reads the chosen one from `drop.Effect`.
 
 ### Drag source
 
