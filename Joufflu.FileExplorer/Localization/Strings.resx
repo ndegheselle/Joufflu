@@ -25,6 +25,8 @@
   <data name="NewDirectory" xml:space="preserve"><value>New directory</value></data>
 
   <!-- Control bar, list and status bar -->
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Forward" xml:space="preserve"><value>Forward</value></data>
   <data name="ParentFolder" xml:space="preserve"><value>Parent folder</value></data>
   <data name="ColumnName" xml:space="preserve"><value>Name</value></data>
   <data name="ColumnModifiedAt" xml:space="preserve"><value>Modified at</value></data>

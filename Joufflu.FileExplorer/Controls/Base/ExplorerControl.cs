@@ -3,6 +3,7 @@ using Joufflu.FileExplorer.Nodes;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace Joufflu.FileExplorer.Controls.Base;
 
@@ -20,9 +21,14 @@ public abstract class ExplorerControl : Control
         typeof(ExplorerControl),
         new PropertyMetadata(
             null,
-            (d, e) => ((ExplorerControl)d).OnSourceChanged(
-                e.OldValue as IExplorerSource,
-                e.NewValue as IExplorerSource)));
+            (d, e) =>
+            {
+                // Created as soon as a control shows the source, so that the history starts with its first navigation.
+                if (e.NewValue is IExplorerSource source)
+                    ExplorerHistory.For(source);
+
+                ((ExplorerControl)d).OnSourceChanged(e.OldValue as IExplorerSource, e.NewValue as IExplorerSource);
+            }));
 
     // Attached : WPF only carries an inherited value across the elements in between (the Grid of the Explorer
     // template) for an attached property, a plain one stopping at the first element that doesn't own it.
@@ -90,4 +96,61 @@ public abstract class ExplorerControl : Control
     /// The control is given another source ; a derived control overrides it to track the directory it opens.
     /// </summary>
     protected virtual void OnSourceChanged(IExplorerSource? previous, IExplorerSource? source) { }
+
+    #region Navigation history
+
+    /// <summary>Reopens the directory opened before the current one, see <see cref="ExplorerHistory"/>.</summary>
+    internal Task GoBack() => Source == null ? Task.CompletedTask : ExplorerHistory.For(Source).Back();
+
+    /// <summary>Reopens the directory left by going back, see <see cref="ExplorerHistory"/>.</summary>
+    internal Task GoForward() => Source == null ? Task.CompletedTask : ExplorerHistory.For(Source).Forward();
+
+    /// <summary>Alt+Left goes back and Alt+Right forward, as in the Windows explorer. Read only controls too.</summary>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+
+        // With Alt held, the key is reported as a system key.
+        if (e.Handled || Keyboard.Modifiers != ModifierKeys.Alt || e.Key != Key.System)
+            return;
+
+        if (e.SystemKey == Key.Left)
+        {
+            Observe(GoBack());
+            e.Handled = true;
+        }
+        else if (e.SystemKey == Key.Right)
+        {
+            Observe(GoForward());
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>The back and forward buttons on the side of a mouse go back and forward.</summary>
+    protected override void OnMouseDown(MouseButtonEventArgs e)
+    {
+        base.OnMouseDown(e);
+
+        if (e.Handled)
+            return;
+
+        if (e.ChangedButton == MouseButton.XButton1)
+        {
+            Observe(GoBack());
+            e.Handled = true;
+        }
+        else if (e.ChangedButton == MouseButton.XButton2)
+        {
+            Observe(GoForward());
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>
+    /// Waits for a navigation nothing else waits for, so that an error of the source reaches the dispatcher rather
+    /// than being lost with the task.
+    /// </summary>
+    private static async void Observe(Task operation) => await operation;
+
+    #endregion
 }

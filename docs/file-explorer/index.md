@@ -77,6 +77,9 @@ Both the list and the tree come with:
   and mails, and files inside a zip, are copied too; other data takes a
   [drop handler](menus-and-drops.md#drop-handlers).
 - **Shortcuts** — `F2` renames, `Ctrl+C` / `Ctrl+X` / `Ctrl+V` copy, cut and paste, `Delete` removes.
+- **History** — `Alt+Left` / `Alt+Right` and the side buttons of the mouse go back and forward
+  through the opened folders, as the buttons of the control bar do. The history belongs to the
+  source: every control sharing it goes back the same way. A folder gone since is skipped.
 - **`VisibleNodes`** — the kinds of node shown: `All`, `Files` or `Directories`.
 - **`IsReadOnly`** — browse and open only, see [read only](explorer.md#read-only).
 

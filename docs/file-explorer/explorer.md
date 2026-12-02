@@ -22,7 +22,8 @@ The parts share the `Source` of the explorer, which is what keeps them in sync.
 [extra columns](list.md#extra-columns).
 
 Each part is a control of its own, to lay out differently: `ExplorerControlBar` (the
-breadcrumb, each folder reopened by a click, and a button up to the parent folder),
+breadcrumb, each folder reopened by a click, back and forward buttons, a button up to the
+parent folder and one copying the path of the opened folder),
 [`ExplorerTree`](tree.md) and [`ExplorerList`](list.md), bound to the same source.
 
 ```xml

@@ -23,11 +23,32 @@
                         DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
+
+                        <!--  Through the history of the source, disabled by their command when there is nowhere to go.  -->
+                        <Button
+                            toolkit:Sizing.IsSquare="True"
+                            Command="{Binding BackCommand}"
+                            Style="{StaticResource GhostButton}"
+                            ToolTip="{localization:ExplorerText Back}">
+                            <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ArrowLeft}" />
+                        </Button>
+                        <Button
+                            Grid.Column="1"
+                            toolkit:Sizing.IsSquare="True"
+                            Command="{Binding ForwardCommand}"
+                            Style="{StaticResource GhostButton}"
+                            ToolTip="{localization:ExplorerText Forward}">
+                            <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.ArrowRight}" />
+                        </Button>
 
                         <!--  Opening the parent of the opened directory, nothing to go up to at the root.  -->
                         <Button
+                            Grid.Column="2"
                             toolkit:Sizing.IsSquare="True"
                             Command="{Binding OpenCommand}"
                             CommandParameter="{Binding Source.Current.Parent}"
@@ -47,7 +68,7 @@
                         <!--  Scrolls rather than wraps, so that the bar keeps the height of a single row.  -->
                         <ScrollViewer
                             x:Name="PART_Breadcrumb"
-                            Grid.Column="1"
+                            Grid.Column="3"
                             HorizontalScrollBarVisibility="Auto"
                             VerticalScrollBarVisibility="Disabled">
                             <ItemsControl ItemsSource="{Binding Source.Current.DirectoryTree}">
@@ -81,6 +102,25 @@
                                 </ItemsControl.ItemsPanel>
                             </ItemsControl>
                         </ScrollViewer>
+
+                        <!--  Copying the path of the opened directory, as the address bar of the Windows explorer lets you do.  -->
+                        <Button
+                            Grid.Column="4"
+                            toolkit:Sizing.IsSquare="True"
+                            Command="{Binding CopyPathCommand}"
+                            CommandParameter="{Binding Source.Current}"
+                            ToolTip="{localization:ExplorerText CopyPath}">
+                            <Button.Style>
+                                <Style BasedOn="{StaticResource GhostButton}" TargetType="{x:Type Button}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Source.Current}" Value="{x:Null}">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Copy}" />
+                        </Button>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

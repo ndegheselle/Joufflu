@@ -31,7 +31,7 @@ folder for all).
 | `Explorer` | Everything: control bar (breadcrumb), tree, list, status bar. Has `ExtraColumns` (passed to its list) |
 | `ExplorerList` | Nodes of the opened folder (folders first, natural order, size column). Multi-selection: Ctrl/Shift click, Ctrl+A, box drawn from empty space (Ctrl toggles). `SelectedNodes` read-only (bind `OneWay`), `View` = sorted/filtered nodes, `ExtraColumns` |
 | `ExplorerTree` | Loaded hierarchy; folders only by default. Select opens, double-click expands |
-| `ExplorerControlBar` | Breadcrumb/navigation bar alone |
+| `ExplorerControlBar` | Breadcrumb/navigation bar alone: back, forward, parent folder buttons, breadcrumb, copy path of the opened folder button (also in read only). `BackCommand`, `ForwardCommand` for a custom template |
 
 `VisibleNodes`: `All`, `Files`, `Directories` (tree default `Directories`, list default `All`).
 
@@ -53,7 +53,9 @@ the `ExplorerMenuContext` commands (`ExplorerMenuContext.IsReadOnly` tells a cus
 
 Built in: per-node-type context menus, drag and drop (between controls and with Windows
 Explorer; like Windows, a drop moves within a drive and copies across drives, `Ctrl` forces
-a copy, `Shift` a move), shortcuts `F2` rename, `Ctrl+C`/`Ctrl+X`/`Ctrl+V`, `Delete`.
+a copy, `Shift` a move), shortcuts `F2` rename, `Ctrl+C`/`Ctrl+X`/`Ctrl+V`, `Delete`. Navigation history per source
+(shared by the controls on it): `Alt+Left`/`Alt+Right`, mouse side buttons, bar buttons; folders
+gone since are skipped.
 
 ## Sources
 
