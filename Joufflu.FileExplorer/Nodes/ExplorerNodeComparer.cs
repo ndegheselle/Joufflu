@@ -26,10 +26,13 @@ public partial class ExplorerNodeComparer : IComparer<IExplorerNode>, IComparer
         if (typeComparison != 0)
             return typeComparison;
 
-        return StrCmpLogical(x.Name, y.Name);
+        return CompareNames(x.Name, y.Name);
     }
 
     public int Compare(object? x, object? y) => Compare(x as IExplorerNode, y as IExplorerNode);
+
+    /// <summary>Natural comparison of names, the one of the Windows explorer : "file2" before "file10".</summary>
+    internal static int CompareNames(string x, string y) => StrCmpLogical(x, y);
 
     private static bool IsDirectory(IExplorerNode node) => node is IExplorerDirectory;
 }

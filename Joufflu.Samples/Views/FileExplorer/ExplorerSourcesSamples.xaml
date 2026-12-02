@@ -106,8 +106,11 @@
                         </DataTemplate>
                     </fileExplorer:Explorer.Resources>
                     <fileExplorer:Explorer.ExtraColumns>
-                        <!--  The column is shared by every row : its template is chosen by node type, so IsPinned is only bound where it exists.  -->
-                        <GridViewColumn CellTemplateSelector="{StaticResource PinnedCellSelector}" Header="Pinned" />
+                        <!--  The column is shared by every row : its template is chosen by node type, so IsPinned is only bound where it exists. Sorted on IsPinned by a click on its header.  -->
+                        <GridViewColumn
+                            base:ExplorerColumn.SortMember="IsPinned"
+                            CellTemplateSelector="{StaticResource PinnedCellSelector}"
+                            Header="Pinned" />
                     </fileExplorer:Explorer.ExtraColumns>
                 </fileExplorer:Explorer>
             </c:CodeExample>

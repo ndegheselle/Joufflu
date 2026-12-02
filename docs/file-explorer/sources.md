@@ -164,8 +164,8 @@ node as their `CommandParameter`.
     </fileExplorer:Explorer.Resources>
     <fileExplorer:Explorer.ExtraColumns>
         <!-- The column is shared by every row : its template is chosen by node type,
-             so IsPinned is only bound on the rows that have it -->
-        <GridViewColumn Header="Pinned" Width="70"
+             so IsPinned is only bound on the rows that have it ; its header sorts on IsPinned -->
+        <GridViewColumn Header="Pinned" Width="70" base:ExplorerColumn.SortMember="IsPinned"
                         CellTemplateSelector="{StaticResource PinnedCellSelector}" />
     </fileExplorer:Explorer.ExtraColumns>
 </fileExplorer:Explorer>

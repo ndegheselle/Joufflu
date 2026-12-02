@@ -6,6 +6,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 
 namespace Joufflu.FileExplorer.Controls;
@@ -23,6 +24,24 @@ public class ExplorerList : ExplorerNodesControl
         typeof(ExplorerList),
         new FrameworkPropertyMetadata(null));
     public static readonly DependencyProperty ViewProperty = ViewPropertyKey.DependencyProperty;
+
+    public static readonly DependencyProperty SortMemberProperty = DependencyProperty.Register(
+        nameof(SortMember),
+        typeof(string),
+        typeof(ExplorerList),
+        new FrameworkPropertyMetadata(
+            ExplorerSortComparer.NameMember,
+            FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
+            (d, _) => ((ExplorerList)d).ApplySort()));
+
+    public static readonly DependencyProperty SortDirectionProperty = DependencyProperty.Register(
+        nameof(SortDirection),
+        typeof(ListSortDirection),
+        typeof(ExplorerList),
+        new FrameworkPropertyMetadata(
+            ListSortDirection.Ascending,
+            FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
+            (d, _) => ((ExplorerList)d).ApplySort()));
 
     #endregion
 
@@ -42,11 +61,30 @@ public class ExplorerList : ExplorerNodesControl
     /// </summary>
     public ObservableCollection<GridViewColumn> ExtraColumns { get; } = [];
 
+    /// <summary>
+    /// Property of the nodes the list is sorted on, <c>Name</c> by default : the <see cref="ExplorerColumn.SortMemberProperty"/>
+    /// of the column whose header was clicked. Kept when another directory is opened. Directories always come before
+    /// the files in ascending order, and the nodes without the property after the ones having it.
+    /// </summary>
+    public string SortMember
+    {
+        get => (string)GetValue(SortMemberProperty);
+        set => SetValue(SortMemberProperty, value);
+    }
+
+    /// <summary>
+    /// Direction of the sort, ascending by default. Descending reverses the whole order, directories included, as the
+    /// Windows explorer does.
+    /// </summary>
+    public ListSortDirection SortDirection
+    {
+        get => (ListSortDirection)GetValue(SortDirectionProperty);
+        set => SetValue(SortDirectionProperty, value);
+    }
+
     /// <summary>Columns of the template, kept ahead of the <see cref="ExtraColumns"/>.</summary>
     private GridView? gridView;
     private int templateColumnCount;
-
-    private readonly IComparer comparer = ExplorerNodeComparer.Default;
 
     /// <summary>Selection by drawing a box from the empty space of the list.</summary>
     private BoxSelection? boxSelection;
@@ -72,7 +110,7 @@ public class ExplorerList : ExplorerNodesControl
             ? null
             : new ListCollectionView(Source.Current.Children)
             {
-                CustomSort = comparer,
+                CustomSort = new ExplorerSortComparer(SortMember, SortDirection),
                 Filter = FilterNode,
                 IsLiveSorting = false,
                 IsLiveFiltering = false
@@ -84,7 +122,10 @@ public class ExplorerList : ExplorerNodesControl
     public override void OnApplyTemplate()
     {
         if (ItemsHost is ListView oldList)
+        {
             oldList.SelectionChanged -= OnListSelectionChanged;
+            oldList.RemoveHandler(ButtonBase.ClickEvent, (RoutedEventHandler)OnHeaderClick);
+        }
         boxSelection?.Detach();
         boxSelection = null;
 
@@ -93,6 +134,7 @@ public class ExplorerList : ExplorerNodesControl
         if (ItemsHost is ListView newList)
         {
             newList.SelectionChanged += OnListSelectionChanged;
+            newList.AddHandler(ButtonBase.ClickEvent, (RoutedEventHandler)OnHeaderClick);
             boxSelection = new BoxSelection(newList);
         }
 
@@ -115,7 +157,63 @@ public class ExplorerList : ExplorerNodesControl
 
         foreach (var column in ExtraColumns)
             gridView.Columns.Add(column);
+
+        ShowSortedColumn();
     }
+
+    #region Sort
+
+    /// <summary>
+    /// A click on the header of a sortable column sorts on it, ascending ; a click on the header of the column already
+    /// sorted on reverses the order.
+    /// </summary>
+    private void OnHeaderClick(object sender, RoutedEventArgs e)
+    {
+        // The header filling the space after the last column has no column.
+        if (e.OriginalSource is not GridViewColumnHeader { Column: GridViewColumn column })
+            return;
+
+        string? member = ExplorerColumn.GetSortMember(column);
+        if (string.IsNullOrEmpty(member))
+            return;
+
+        if (member == SortMember)
+        {
+            SortDirection = SortDirection == ListSortDirection.Ascending
+                ? ListSortDirection.Descending
+                : ListSortDirection.Ascending;
+        }
+        else
+        {
+            // Set first, so that the sort is only applied once, with both.
+            SetCurrentValue(SortDirectionProperty, ListSortDirection.Ascending);
+            SortMember = member;
+        }
+        e.Handled = true;
+    }
+
+    /// <summary>Sorts the displayed nodes on <see cref="SortMember"/>, and shows it on the headers.</summary>
+    private void ApplySort()
+    {
+        if (View is ListCollectionView view)
+            view.CustomSort = new ExplorerSortComparer(SortMember, SortDirection);
+        ShowSortedColumn();
+    }
+
+    /// <summary>Gives the column sorted on its direction, and none to the others, for their header to show it.</summary>
+    private void ShowSortedColumn()
+    {
+        if (gridView == null)
+            return;
+
+        foreach (GridViewColumn column in gridView.Columns)
+        {
+            ListSortDirection? direction = ExplorerColumn.GetSortMember(column) == SortMember ? SortDirection : null;
+            ExplorerColumn.SetSortDirection(column, direction);
+        }
+    }
+
+    #endregion
 
     private void OnListSelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateSelectedNodes();
 

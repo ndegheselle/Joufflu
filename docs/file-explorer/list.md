@@ -10,7 +10,7 @@ nav_order: 1
 ## ExplorerList
 
 Lists the nodes of the opened folder, directories first then by natural name order,
-with each file's size. Double click a folder to open it, right click a node for its
+with each file's size; a click on a header [sorts](#sorting) on its column. Double click a folder to open it, right click a node for its
 menu.
 
 ```xml
@@ -47,6 +47,29 @@ carries: here the path every node has, and a cell template reading the parent fo
 ```
 
 `Explorer` has an `ExtraColumns` of its own, handed over to its list.
+
+## Sorting
+
+A click on a column header sorts the list on it, a second click reverses the order; an
+arrow shows the sorted column. As in Windows, directories come first in ascending order
+and the whole list, directories included, is reversed in descending order. Equal values
+are ordered by name, and the nodes without a value (a folder in the size column) come
+after the others.
+
+The built-in columns sort on `Name`, `ModifiedAt` and `Size`. An extra column sorts once
+it names the property of the nodes it sorts on, a dotted path being allowed; a column
+without one isn't sortable.
+
+```xml
+<GridViewColumn Header="Author" DisplayMemberBinding="{Binding Author}"
+                base:ExplorerColumn.SortMember="Author" />
+```
+
+`SortMember` (`Name` by default) and `SortDirection` (`Ascending`) give the sort of the
+list, kept when another folder is opened: bind them to start from another order or to
+remember it. A column with a `HeaderTemplate` of its own shows no arrow: the arrow is in
+the default header template, `ExplorerColumn.SortDirection` of the column telling a
+template of yours.
 
 ## Filtering the nodes
 

@@ -29,7 +29,7 @@ folder for all).
 | Control | Shows |
 |---|---|
 | `Explorer` | Everything: control bar (breadcrumb), tree, list, status bar. Has `ExtraColumns` (passed to its list) |
-| `ExplorerList` | Nodes of the opened folder (folders first, natural order, size column). Multi-selection: Ctrl/Shift click, Ctrl+A, box drawn from empty space (Ctrl toggles). `SelectedNodes` read-only (bind `OneWay`), `View` = sorted/filtered nodes, `ExtraColumns` |
+| `ExplorerList` | Nodes of the opened folder (folders first, natural order, size column). Multi-selection: Ctrl/Shift click, Ctrl+A, box drawn from empty space (Ctrl toggles). `SelectedNodes` read-only (bind `OneWay`), `View` = sorted/filtered nodes, `ExtraColumns`. Header click sorts (again: reverses), like Windows: directories first ascending, all reversed descending, ties by name, missing values last. `SortMember` (default `Name`), `SortDirection` (bindable); built-in columns `Name`/`ModifiedAt`/`Size`; an extra column sorts with `base:ExplorerColumn.SortMember="Prop"` (dotted path ok), else not sortable; `ExplorerColumn.SortDirection` (read-only) for a custom `HeaderTemplate` |
 | `ExplorerTree` | Loaded hierarchy; folders only by default. Select opens, double-click expands |
 | `ExplorerControlBar` | Breadcrumb/navigation bar alone: back, forward, parent folder buttons, breadcrumb, copy path of the opened folder button (also in read only). `BackCommand`, `ForwardCommand` for a custom template |
 
