@@ -15,6 +15,7 @@ public static class ExplorerMenuItems
     public const string Open = "Open";
     public const string OpenWithDefault = "OpenWithDefault";
     public const string OpenWith = "OpenWith";
+    public const string Extract = "Extract";
     public const string OpenInExplorer = "OpenInExplorer";
     public const string CopyPath = "CopyPath";
     public const string Copy = "Copy";

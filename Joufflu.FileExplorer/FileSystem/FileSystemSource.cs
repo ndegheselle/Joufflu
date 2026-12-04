@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Security;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -236,9 +237,12 @@ namespace Joufflu.FileExplorer.FileSystem
         /// overrides it to display nodes of its own.
         /// </summary>
         protected virtual IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirectory? parent)
-            => entry is DirectoryInfo directory
-                ? new FileSystemDirectory(directory, parent)
-                : new FileSystemFile((FileInfo)entry, parent);
+            => entry switch
+            {
+                DirectoryInfo directory => new FileSystemDirectory(directory, parent),
+                FileInfo file when FileSystemArchive.IsArchive(file) => new FileSystemArchive(file, parent),
+                _ => new FileSystemFile((FileInfo)entry, parent)
+            };
 
         /// <summary>
         /// Opens a file with the application Windows associates with it. A derived source overrides it to open some
@@ -438,6 +442,51 @@ namespace Joufflu.FileExplorer.FileSystem
 
             Refresh(removed.Select(node => node.Parent));
             return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// Extracts a zip into a new directory next to it, named after it ("Report.zip" into "Report", numbered when
+        /// the name is taken). Read off the UI thread. A failure (a corrupt archive, an entry pointing outside of the
+        /// directory, a file denied) is reported as a toast, and the directory being filled is deleted.
+        /// </summary>
+        public async Task Extract(IExplorerFile archive)
+        {
+            string archivePath = archive.Path;
+            string? parentPath = Path.GetDirectoryName(archivePath);
+            if (parentPath == null)
+                return;
+
+            string baseName = Path.GetFileNameWithoutExtension(archivePath);
+            string name = ExplorerPaths.NewDirectoryName(baseName, candidate => Exists(Path.Combine(parentPath, candidate)));
+            string destination = Path.Combine(parentPath, name);
+
+            try
+            {
+                // A large archive would freeze the window if extracted on the UI thread.
+                await Task.Run(() => ZipFile.ExtractToDirectory(archivePath, destination));
+                toasts?.Info(ExplorerTexts.Format(ExplorerTexts.Extracted, name));
+            }
+            catch (Exception exception) when (exception is InvalidDataException || IsReadError(exception))
+            {
+                toasts?.Error(exception.Message);
+                TryDelete(destination);
+            }
+
+            Refresh([archive.Parent ?? FindDirectory(parentPath)]);
+        }
+
+        /// <summary>Deletes a directory left half filled, nothing being reported when it can't be.</summary>
+        private static void TryDelete(string directory)
+        {
+            try
+            {
+                if (Directory.Exists(directory))
+                    Directory.Delete(directory, recursive: true);
+            }
+            catch (Exception exception) when (IsReadError(exception))
+            {
+                // Left on the disk : the error of the extraction has been reported already.
+            }
         }
 
         /// <summary>

@@ -111,13 +111,16 @@ namespace Joufflu.FileExplorer.Controls.Base
         /// </summary>
         internal void RemoveChangingItems(ItemCollection items)
         {
-            ICommand[] changing = [BeginRenameCommand, CopyCommand, CutCommand, PasteCommand, RemoveCommand, CreateDirectoryCommand];
+            ICommand[] changing =
+            [
+                BeginRenameCommand, CopyCommand, CutCommand, PasteCommand, RemoveCommand, CreateDirectoryCommand, ExtractCommand,
+            ];
             // A menu just loaded from its template hasn't resolved its bindings yet : the items bound to this context
             // are recognized by the path of their binding, the others by the command they were given.
             string[] changingPaths =
             [
                 nameof(BeginRenameCommand), nameof(CopyCommand), nameof(CutCommand),
-                nameof(PasteCommand), nameof(RemoveCommand), nameof(CreateDirectoryCommand),
+                nameof(PasteCommand), nameof(RemoveCommand), nameof(CreateDirectoryCommand), nameof(ExtractCommand),
             ];
 
             bool IsChanging(MenuItem item)
@@ -199,6 +202,16 @@ namespace Joufflu.FileExplorer.Controls.Base
             if (file != null)
                 DiskSource?.OpenWith(file);
         }
+
+        /// <summary>Extracts an archive next to it, see <see cref="FileSystemSource.Extract"/>.</summary>
+        [RelayCommand(CanExecute = nameof(CanExtract))]
+        private async Task Extract(IExplorerFile? archive)
+        {
+            if (archive != null && DiskSource != null)
+                await DiskSource.Extract(archive);
+        }
+
+        private bool CanExtract(IExplorerFile? archive) => IsOnDisk() && CanChange() && archive is FileSystemArchive;
 
         [RelayCommand(CanExecute = nameof(IsOnDisk))]
         private void CopyPath(IExplorerNode? node)

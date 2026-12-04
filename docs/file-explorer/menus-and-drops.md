@@ -39,6 +39,14 @@ protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirec
 </DataTemplate>
 ```
 
+The library does it too: `FileSystemSource` reads a `.zip` as a `FileSystemArchive`, a
+`FileSystemFile` whose menu only holds "Extract here", placed after `OpenWith`.
+
+{: .warning }
+> A `CreateNode` returning a type of yours for every file turns the zips into that type too,
+> and they lose "Extract here": leave them to `base.CreateNode`
+> (`FileSystemArchive.IsArchive(file)`), or derive your type from `FileSystemArchive`.
+
 A node type implementing `IExplorerFile` or `IExplorerDirectory` directly starts from an
 empty menu: the built-in single node menus are keyed on `FileSystemFile` and
 `FileSystemDirectory`, never on the interfaces.
@@ -63,7 +71,7 @@ items of the more generic menus:
 | `Before`, `After` | Next to the item whose id is `ExplorerMenu.Anchor`; at the end when the menu doesn't have it |
 
 The built-in items have the ids of `ExplorerMenuItems`: `Rename`, `Open`,
-`OpenWithDefault`, `OpenWith`, `OpenInExplorer`, `CopyPath`, `Copy`, `Cut`, `Paste`,
+`OpenWithDefault`, `OpenWith`, `Extract`, `OpenInExplorer`, `CopyPath`, `Copy`, `Cut`, `Paste`,
 `Delete` and `NewDirectory`. Give your items an `ExplorerMenu.Id` for a more specific type
 to place its own next to them, and `ExplorerMenu.IsChanging="True"` when they change the
 files: a [read only](explorer.md#read-only) control leaves them out.

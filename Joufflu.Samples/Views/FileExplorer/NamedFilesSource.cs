@@ -24,5 +24,6 @@ public class NamedFilesSource : FileSystemSource
     public IRelayCommand<IExplorerNode?> ShowNameCommand { get; }
 
     protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirectory? parent)
-        => entry is FileInfo file ? new NamedFile(file, parent) : base.CreateNode(entry, parent);
+        // Zips are left to the base, which reads them as FileSystemArchive : they keep "Extract here".
+        => entry is FileInfo file && !FileSystemArchive.IsArchive(file) ? new NamedFile(file, parent) : base.CreateNode(entry, parent);
 }

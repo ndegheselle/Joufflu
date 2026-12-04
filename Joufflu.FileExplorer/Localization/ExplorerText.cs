@@ -40,6 +40,7 @@ internal static class ExplorerTexts
     public const string ElementsCopied = nameof(ElementsCopied);
     public const string ElementsCut = nameof(ElementsCut);
     public const string PathCopied = nameof(PathCopied);
+    public const string Extracted = nameof(Extracted);
     public const string InvalidName = nameof(InvalidName);
     public const string OperationFailed = nameof(OperationFailed);
     public const string NewFolderName = nameof(NewFolderName);

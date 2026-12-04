@@ -87,7 +87,10 @@ calls `ApplyDirectory` on the UI thread for the directory and each sub directory
 `IExplorerNode`: `Name`, `Path`, `ModifiedAt`, `Parent` (`IExplorerDirectory?`).
 `IExplorerDirectory` adds `Children` and `DirectoryTree` (itself and its ancestors, for the
 breadcrumb); `IExplorerFile` adds `Size`. Disk implementations:
-`FileSystemFile`, `FileSystemDirectory`.
+`FileSystemFile`, `FileSystemDirectory`, and `FileSystemArchive : FileSystemFile` for `.zip`
+(`FileSystemArchive.IsArchive(FileInfo)`; archive icon; its menu template adds only "Extract here" after
+`OpenWith`). `FileSystemSource.Extract(IExplorerFile)` is public. A `CreateNode` override returning its own
+type for every file must leave zips to `base.CreateNode` (or derive from `FileSystemArchive`) to keep it.
 
 Custom (virtual) nodes: implement `IExplorerNode` (or the file/directory interfaces) and add
 them from an overridden `ApplyDirectory`:
@@ -113,7 +116,7 @@ Node visuals are implicit `DataTemplate`s keyed by node type; redeclare one in a
 `ExplorerMenuContext` (`Source`, `Node`, `Nodes`, and the item commands `OpenCommand`,
 `CopyCommand`, `CutCommand`, `PasteCommand`, `RemoveCommand`, `CreateDirectoryCommand`,
 `BeginRenameCommand`, plus the disk-only `OpenInExplorerCommand`, `OpenWithDefaultCommand`,
-`OpenWithCommand` (Windows "Open with" dialog),
+`OpenWithCommand` (Windows "Open with" dialog), `ExtractCommand` (zip into a folder named after it, next to it; toasts; half-filled folder deleted on error),
 `CopyPathCommand`). The templates of all the node's types are stacked (see "Adding menu
 items" below); the built-in single-node menus are keyed on `FileSystemDirectory`/`FileSystemFile`,
 so a custom type implementing the interfaces directly has no single-node menu until you key
@@ -174,7 +177,7 @@ key a template holding only the new items:
 - Attached on items: `ExplorerMenu.Placement` (`End` default, after a separator; `Start`;
   `Before`/`After` + `ExplorerMenu.Anchor` id, missing anchor → end), `ExplorerMenu.Id`,
   `ExplorerMenu.IsChanging` (removed when read only). Built-in ids: `ExplorerMenuItems.Rename`,
-  `Open`, `OpenWithDefault`, `OpenWith`, `OpenInExplorer`, `CopyPath`, `Copy`, `Cut`, `Paste`,
+  `Open`, `OpenWithDefault`, `OpenWith`, `Extract`, `OpenInExplorer`, `CopyPath`, `Copy`, `Cut`, `Paste`,
   `Delete`, `NewDirectory`.
 - Items bind to the `ExplorerMenuContext` (`Node`, `Nodes`, `Source`, `Scope`), never the page's
   view model (the menu is a popup): put item commands on the node or the source.

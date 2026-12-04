@@ -22,6 +22,18 @@ namespace Joufflu.FileExplorer.FileSystem
         }
     }
 
+    /// <summary>
+    /// A zip file : a file whose menu adds "Extract here", and whose visual shows an archive. Created by
+    /// <see cref="FileSystemSource"/> for the files with a <c>.zip</c> extension.
+    /// </summary>
+    public class FileSystemArchive : FileSystemFile
+    {
+        public FileSystemArchive(FileInfo fi, IExplorerDirectory? parent) : base(fi, parent) { }
+
+        /// <summary>Whether a file is read as an archive : a <c>.zip</c> extension, case ignored.</summary>
+        public static bool IsArchive(FileInfo file) => string.Equals(file.Extension, ".zip", StringComparison.OrdinalIgnoreCase);
+    }
+
     public class FileSystemDirectory : IExplorerDirectory
     {
         public string Path { get; set; }

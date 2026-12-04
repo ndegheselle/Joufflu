@@ -60,7 +60,8 @@ your own displays whatever you hand over — see [sources](sources.md).
 A source hands over `IExplorerNode`s: a `Name`, a `Path`, a `ModifiedAt` and the
 `Parent` directory. `IExplorerDirectory` adds its `Children` and its `DirectoryTree` (itself and its ancestors, for
 the breadcrumb), `IExplorerFile` a `Size`.
-`FileSystemFile` and `FileSystemDirectory` implement them for the disk, and a type of
+`FileSystemFile` and `FileSystemDirectory` implement them for the disk, a `.zip` being a
+`FileSystemArchive` (a file with an archive icon and "Extract here" in its menu), and a type of
 your own is displayed like the others — see
 [virtual nodes](sources.md#virtual-nodes).
 

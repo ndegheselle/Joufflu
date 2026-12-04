@@ -4124,7 +4124,8 @@ your own displays whatever you hand over — see [sources](sources.md).
 A source hands over `IExplorerNode`s: a `Name`, a `Path`, a `ModifiedAt` and the
 `Parent` directory. `IExplorerDirectory` adds its `Children` and its `DirectoryTree` (itself and its ancestors, for
 the breadcrumb), `IExplorerFile` a `Size`.
-`FileSystemFile` and `FileSystemDirectory` implement them for the disk, and a type of
+`FileSystemFile` and `FileSystemDirectory` implement them for the disk, a `.zip` being a
+`FileSystemArchive` (a file with an archive icon and "Extract here" in its menu), and a type of
 your own is displayed like the others — see
 [virtual nodes](sources.md#virtual-nodes).
 
@@ -4461,7 +4462,8 @@ node the menu was opened on, `Nodes` for the whole selection, `Source`, and the 
 of the items — `OpenCommand`, `CopyCommand`, `CutCommand`, `PasteCommand`,
 `RemoveCommand` and `CreateDirectoryCommand` run on the source, `BeginRenameCommand`
 renames the node in the control the menu was opened in, and `OpenInExplorerCommand`,
-`OpenWithDefaultCommand`, `OpenWithCommand` (the Windows "Open with" dialog) and
+`OpenWithDefaultCommand`, `OpenWithCommand` (the Windows "Open with" dialog), `ExtractCommand`
+(extracts a `FileSystemArchive` into a folder named after it, next to it) and
 `CopyPathCommand` act on the disk, disabled for a source
 that isn't a `FileSystemSource`. Copy, cut and remove act on `Nodes`; the others take the
 node as their `CommandParameter`.
@@ -4509,7 +4511,7 @@ node as their `CommandParameter`.
 > The menu of a node stacks the templates of all its types, from `object` to the type
 > itself, on the scope of the menu (`Single`, `Multiple`, `None` outside of any node) — see
 > [stacked menus](menus-and-drops.md#stacked-menus). The built-in menus are keyed on
-> `FileSystemDirectory` and `FileSystemFile` for a single node and on `object` for a
+> `FileSystemDirectory` and `FileSystemFile` (plus "Extract here" on `FileSystemArchive`) for a single node and on `object` for a
 > multi-selection or the empty area: a type of your own implementing `IExplorerNode` has
 > no single node menu until you key one on its type.
 
@@ -4565,6 +4567,14 @@ protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirec
 </DataTemplate>
 ```
 
+The library does it too: `FileSystemSource` reads a `.zip` as a `FileSystemArchive`, a
+`FileSystemFile` whose menu only holds "Extract here", placed after `OpenWith`.
+
+{: .warning }
+> A `CreateNode` returning a type of yours for every file turns the zips into that type too,
+> and they lose "Extract here": leave them to `base.CreateNode`
+> (`FileSystemArchive.IsArchive(file)`), or derive your type from `FileSystemArchive`.
+
 A node type implementing `IExplorerFile` or `IExplorerDirectory` directly starts from an
 empty menu: the built-in single node menus are keyed on `FileSystemFile` and
 `FileSystemDirectory`, never on the interfaces.
@@ -4589,7 +4599,7 @@ items of the more generic menus:
 | `Before`, `After` | Next to the item whose id is `ExplorerMenu.Anchor`; at the end when the menu doesn't have it |
 
 The built-in items have the ids of `ExplorerMenuItems`: `Rename`, `Open`,
-`OpenWithDefault`, `OpenWith`, `OpenInExplorer`, `CopyPath`, `Copy`, `Cut`, `Paste`,
+`OpenWithDefault`, `OpenWith`, `Extract`, `OpenInExplorer`, `CopyPath`, `Copy`, `Cut`, `Paste`,
 `Delete` and `NewDirectory`. Give your items an `ExplorerMenu.Id` for a more specific type
 to place its own next to them, and `ExplorerMenu.IsChanging="True"` when they change the
 files: a [read only](explorer.md#read-only) control leaves them out.

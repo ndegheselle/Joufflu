@@ -19,6 +19,12 @@
             <TextBlock Text="{Binding Name}" />
         </StackPanel>
     </DataTemplate>
+    <DataTemplate DataType="{x:Type fileSystem:FileSystemArchive}">
+        <StackPanel toolkit:Spacing.Gap="4" Orientation="Horizontal">
+            <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FileArchive}" />
+            <TextBlock Text="{Binding Name}" />
+        </StackPanel>
+    </DataTemplate>
     <DataTemplate DataType="{x:Type fileSystem:FileSystemDirectory}">
         <StackPanel toolkit:Spacing.Gap="4" Orientation="Horizontal">
             <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Folder}" />

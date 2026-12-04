@@ -127,7 +127,8 @@ node the menu was opened on, `Nodes` for the whole selection, `Source`, and the 
 of the items — `OpenCommand`, `CopyCommand`, `CutCommand`, `PasteCommand`,
 `RemoveCommand` and `CreateDirectoryCommand` run on the source, `BeginRenameCommand`
 renames the node in the control the menu was opened in, and `OpenInExplorerCommand`,
-`OpenWithDefaultCommand`, `OpenWithCommand` (the Windows "Open with" dialog) and
+`OpenWithDefaultCommand`, `OpenWithCommand` (the Windows "Open with" dialog), `ExtractCommand`
+(extracts a `FileSystemArchive` into a folder named after it, next to it) and
 `CopyPathCommand` act on the disk, disabled for a source
 that isn't a `FileSystemSource`. Copy, cut and remove act on `Nodes`; the others take the
 node as their `CommandParameter`.
@@ -175,7 +176,7 @@ node as their `CommandParameter`.
 > The menu of a node stacks the templates of all its types, from `object` to the type
 > itself, on the scope of the menu (`Single`, `Multiple`, `None` outside of any node) — see
 > [stacked menus](menus-and-drops.md#stacked-menus). The built-in menus are keyed on
-> `FileSystemDirectory` and `FileSystemFile` for a single node and on `object` for a
+> `FileSystemDirectory` and `FileSystemFile` (plus "Extract here" on `FileSystemArchive`) for a single node and on `object` for a
 > multi-selection or the empty area: a type of your own implementing `IExplorerNode` has
 > no single node menu until you key one on its type.
 

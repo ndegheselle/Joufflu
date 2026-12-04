@@ -9,6 +9,7 @@
   <data name="Rename" xml:space="preserve"><value>Renommer</value></data>
   <data name="Open" xml:space="preserve"><value>Ouvrir</value></data>
   <data name="OpenWithDefault" xml:space="preserve"><value>Ouvrir avec le logiciel par défaut</value></data>
+  <data name="ExtractHere" xml:space="preserve"><value>Extraire ici</value></data>
   <data name="OpenWith" xml:space="preserve"><value>Ouvrir avec...</value></data>
   <data name="OpenInExplorer" xml:space="preserve"><value>Ouvrir dans l'explorateur</value></data>
   <data name="CopyPath" xml:space="preserve"><value>Copier le chemin</value></data>
@@ -38,6 +39,7 @@
   <data name="ElementsCopied" xml:space="preserve"><value>{0} élément(s) copié(s).</value></data>
   <data name="ElementsCut" xml:space="preserve"><value>{0} élément(s) coupé(s).</value></data>
   <data name="PathCopied" xml:space="preserve"><value>Chemin copié dans le presse-papiers.</value></data>
+  <data name="Extracted" xml:space="preserve"><value>Extrait dans {0}.</value></data>
   <data name="InvalidName" xml:space="preserve"><value>Un nom ne peut pas contenir les caractères suivants : {0}</value></data>
   <data name="OperationFailed" xml:space="preserve"><value>L'opération a échoué (0x{0:X}).</value></data>
 

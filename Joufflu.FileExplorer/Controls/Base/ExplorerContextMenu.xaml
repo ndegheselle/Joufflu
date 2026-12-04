@@ -100,6 +100,23 @@
             </MenuItem>
         </ContextMenu>
     </DataTemplate>
+    <!--  Stacked on the menu of FileSystemFile, which it derives from : only the item it adds.  -->
+    <DataTemplate x:Key="{base:ContextMenuTemplateKey fileSystem:FileSystemArchive}">
+        <ContextMenu d:DataContext="{d:DesignInstance Type=base:ExplorerMenuContext}">
+            <MenuItem
+                base:ExplorerMenu.Anchor="OpenWith"
+                base:ExplorerMenu.Id="Extract"
+                base:ExplorerMenu.IsChanging="True"
+                base:ExplorerMenu.Placement="After"
+                Command="{Binding ExtractCommand}"
+                CommandParameter="{Binding Node}"
+                Header="{localization:ExplorerText ExtractHere}">
+                <MenuItem.Icon>
+                    <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.FileArchive}" />
+                </MenuItem.Icon>
+            </MenuItem>
+        </ContextMenu>
+    </DataTemplate>
     <DataTemplate x:Key="{base:ContextMenuTemplateKey fileSystem:FileSystemFile}">
         <ContextMenu d:DataContext="{d:DesignInstance Type=base:ExplorerMenuContext}">
             <MenuItem
