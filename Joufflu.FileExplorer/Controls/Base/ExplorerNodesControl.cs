@@ -283,6 +283,7 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
     /// <summary>
     /// Ends the edition, <paramref name="rename"/> being null when it has been given up : the control closes its
     /// editable name in either case, and only hands a validated one over to the <see cref="ExplorerControl.Source"/>.
+    /// A validated rename with a <see cref="ExplorerNodeRename.Next"/> node (Tab) goes on with the edition of that one.
     /// </summary>
     [RelayCommand]
     private void EndRename(ExplorerNodeRename? rename)
@@ -292,7 +293,19 @@ public abstract partial class ExplorerNodesControl : ExplorerControl
             return;
 
         Source?.Rename(rename.Node, rename.Name);
+
+        if (rename.Next == null || IsReadOnly)
+            return;
+
+        RevealNode(rename.Next);
+        RenamedNode = rename.Next;
     }
+
+    /// <summary>
+    /// Brings a node into view before its name is edited, as the next one after a Tab : nothing by default, a derived
+    /// control overrides it to select and scroll to the node.
+    /// </summary>
+    protected virtual void RevealNode(IExplorerNode node) { }
 
     #endregion
 

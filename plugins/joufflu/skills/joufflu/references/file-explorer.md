@@ -53,7 +53,7 @@ the `ExplorerMenuContext` commands (`ExplorerMenuContext.IsReadOnly` tells a cus
 
 Built in: per-node-type context menus, drag and drop (between controls and with Windows
 Explorer; like Windows, a drop moves within a drive and copies across drives, `Ctrl` forces
-a copy, `Shift` a move), shortcuts `F2` rename, `Ctrl+C`/`Ctrl+X`/`Ctrl+V`, `Delete`. Navigation history per source
+a copy, `Shift` a move), shortcuts `F2` rename (in the box, `Tab`/`Shift+Tab` validate then rename the next/previous node in display order, `ExplorerNodeRename.Next`; the list selects and scrolls to it, protected virtual `RevealNode` for a custom control), `Ctrl+C`/`Ctrl+X`/`Ctrl+V`, `Delete`. Navigation history per source
 (shared by the controls on it): `Alt+Left`/`Alt+Right`, mouse side buttons, bar buttons; folders
 gone since are skipped.
 

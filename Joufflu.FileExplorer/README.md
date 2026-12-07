@@ -25,7 +25,7 @@ folder anywhere opens it for the others.
 Copying, moving, renaming and deleting are handed over to the Windows shell, so they
 come with its progress window, its "replace or skip" prompt and its recycle bin. Nodes
 are dragged and dropped between controls and with the Windows explorer, and the usual
-shortcuts work: `F2` renames, `Ctrl+C` / `Ctrl+X` / `Ctrl+V` copy, cut and paste,
+shortcuts work: `F2` renames (`Tab` validates and renames the next node), `Ctrl+C` / `Ctrl+X` / `Ctrl+V` copy, cut and paste,
 `Delete` removes.
 
 ## Getting started

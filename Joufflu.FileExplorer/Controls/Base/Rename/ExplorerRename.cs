@@ -11,7 +11,8 @@ namespace Joufflu.FileExplorer.Controls.Base.Rename
     /// <summary>
     /// Turns a <see cref="TextBox"/> into the editable name of the node being renamed : it takes the focus as it is
     /// displayed, with the name selected the way the Windows explorer does, Enter and the loss of the focus validate
-    /// what has been typed and Escape gives it up.
+    /// what has been typed and Escape gives it up. Tab validates it too and goes on with the next node displayed
+    /// (Shift+Tab the previous one), as the Windows explorer does.
     /// </summary>
     /// <remarks>
     /// An attached behaviour rather than a control of its own : the box is a plain <see cref="TextBox"/>, so it keeps
@@ -76,6 +77,9 @@ namespace Joufflu.FileExplorer.Controls.Base.Rename
                 case Key.Enter:
                     End(box, validate: true);
                     break;
+                case Key.Tab:
+                    End(box, validate: true, step: Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? -1 : 1);
+                    break;
                 case Key.Escape:
                     End(box, validate: false);
                     break;
@@ -95,9 +99,14 @@ namespace Joufflu.FileExplorer.Controls.Base.Rename
         /// Ends the edition : the command is run with the typed name when <paramref name="validate"/> is true, and
         /// with null when the edition has been given up.
         /// </summary>
-        private static void End(TextBox box, bool validate)
+        /// <param name="step">
+        /// 1 to go on with the node displayed after this one, -1 with the one before it, 0 to end the edition.
+        /// </param>
+        private static void End(TextBox box, bool validate, int step = 0)
         {
             ICommand? command = GetCommand(box);
+            // Found before the command runs : the rename may move the node in a sorted list.
+            IExplorerNode? next = step == 0 ? null : FindAdjacentNode(box, step);
 
             // Detached first : the command makes the box disappear, which moves the focus and would end the edition a
             // second time.
@@ -105,11 +114,35 @@ namespace Joufflu.FileExplorer.Controls.Base.Rename
             RestoreFocus(box);
 
             ExplorerNodeRename? rename = validate && box.DataContext is IExplorerNode node
-                ? new ExplorerNodeRename(node, box.Text)
+                ? new ExplorerNodeRename(node, box.Text) { Next = next }
                 : null;
 
             if (command?.CanExecute(rename) == true)
                 command.Execute(rename);
+        }
+
+        /// <summary>
+        /// Node displayed <paramref name="step"/> items away from the one of the box, among the items of the same
+        /// items control (the list, or the siblings in a tree), in the order they are displayed. Null when there is
+        /// none.
+        /// </summary>
+        private static IExplorerNode? FindAdjacentNode(TextBox box, int step)
+        {
+            for (DependencyObject? element = box; element != null; element = MoreVisualTreeHelper.GetParent(element))
+            {
+                if (ItemsControl.ItemsControlFromItemContainer(element) is not ItemsControl owner)
+                    continue;
+
+                // The items in their displayed order, sorted and filtered, as many as there are realized or not.
+                int index = owner.Items.IndexOf(owner.ItemContainerGenerator.ItemFromContainer(element));
+                int adjacent = index + step;
+                if (index < 0 || adjacent < 0 || adjacent >= owner.Items.Count)
+                    return null;
+
+                return owner.Items[adjacent] as IExplorerNode;
+            }
+
+            return null;
         }
 
         private static void Detach(TextBox box)

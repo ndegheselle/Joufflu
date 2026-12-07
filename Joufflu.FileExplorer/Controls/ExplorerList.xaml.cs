@@ -224,6 +224,18 @@ public class ExplorerList : ExplorerNodesControl
         // Self or parent : a click on the blank part of a row reports the row itself.
         => MoreVisualTreeHelper.FindSelfOrParent(source, typeof(ListViewItem)) as ListViewItem;
 
+    /// <summary>
+    /// Selects the node alone and scrolls to it, so that its row is realized and displays the editable name.
+    /// </summary>
+    protected override void RevealNode(IExplorerNode node)
+    {
+        if (ItemsHost is not ListView list)
+            return;
+
+        list.SelectedItem = node;
+        list.ScrollIntoView(node);
+    }
+
     /// <summary>A column header has no node behind it, so no menu.</summary>
     protected override bool IsMenuIgnored(DependencyObject? source)
         => MoreVisualTreeHelper.FindParent<GridViewColumnHeader>(source) != null;

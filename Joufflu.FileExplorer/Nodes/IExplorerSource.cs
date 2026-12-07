@@ -62,4 +62,11 @@ public interface IExplorerSource : INotifyPropertyChanged
 /// being renamed is the business of the control the name is typed in, see
 /// <see cref="Controls.Base.ExplorerNodesControl.RenamedNode"/>.
 /// </remarks>
-public record ExplorerNodeRename(IExplorerNode Node, string Name);
+public record ExplorerNodeRename(IExplorerNode Node, string Name)
+{
+    /// <summary>
+    /// Node whose name is edited next, once this one is renamed : the one after it (Tab) or before it (Shift+Tab) in
+    /// the order the control displays them. Null to end the edition.
+    /// </summary>
+    public IExplorerNode? Next { get; init; }
+}
