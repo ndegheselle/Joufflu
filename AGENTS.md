@@ -37,12 +37,17 @@ Prefer Joufflu over hand-written styles, templates and dialogs whenever the task
 
 ## If you are working on this repository
 
-- Follow [`coding-guidelines.md`](coding-guidelines.md).
+- Follow the shared development standards in the `standards/` submodule
+  ([code](standards/writting/code.md), [tests](standards/writting/tests.md),
+  [documentation](standards/writting/documentation.md)). Clone with `--recurse-submodules`,
+  or run `git submodule update --init`.
 - Layout: one project per package (`Joufflu`, `Joufflu.Inputs`, `Joufflu.Navigation`,
   `Joufflu.Feedback`, `Joufflu.FileExplorer`, `Joufflu.Data`), `Joufflu.Samples` (the
   gallery), one `<Project>.Tests` project per tested project (`Joufflu.Samples.Tests` covers the
-  gallery's theme generator), `docs/` (Jekyll site, mirrors the gallery),
+  gallery's theme generator), `docs/` (Jekyll site),
   `plugins/joufflu/` (Claude Code skills).
+- `docs/` is the published user documentation. It follows the gallery's pages and wording.
+  Maintainer docs stay at the root (`PUBLISHING.md`, this file), so they are not published.
 - Styles: `Styles/Natives/<Category>` restyles built-in WPF controls,
   `Styles/Controls/<Category>` styles Joufflu's own controls. One control per file.
 - Prefer explicit, compile-time-checked wiring over reflection or convention magic.
@@ -53,4 +58,5 @@ Prefer Joufflu over hand-written styles, templates and dialogs whenever the task
   `version` in `plugins/joufflu/.claude-plugin/plugin.json`.
 - `.github/workflows/tests.yml` builds the solution and runs every test project on each push
   and pull request (WPF only builds on Windows). Packages are published by the other workflows
-  in `.github/workflows`; see `publishing.md`.
+  in `.github/workflows`; see [`PUBLISHING.md`](PUBLISHING.md). Run the tests locally with
+  `dotnet test Joufflu.sln`.
