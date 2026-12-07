@@ -21,17 +21,18 @@
             <fonts:FontIcon
                 x:Name="SortArrow"
                 VerticalAlignment="Center"
+                base:ExplorerColumn.TrackSortDirection="True"
                 Text="{x:Static fonts:LucideFontIcons.ChevronUp}"
                 Visibility="Collapsed" />
         </StackPanel>
         <DataTemplate.Triggers>
-            <DataTrigger Binding="{Binding Column.(base:ExplorerColumn.SortDirection), RelativeSource={RelativeSource AncestorType={x:Type GridViewColumnHeader}}}" Value="Ascending">
+            <Trigger SourceName="SortArrow" Property="base:ExplorerColumn.HeaderSortDirection" Value="Ascending">
                 <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
-            </DataTrigger>
-            <DataTrigger Binding="{Binding Column.(base:ExplorerColumn.SortDirection), RelativeSource={RelativeSource AncestorType={x:Type GridViewColumnHeader}}}" Value="Descending">
+            </Trigger>
+            <Trigger SourceName="SortArrow" Property="base:ExplorerColumn.HeaderSortDirection" Value="Descending">
                 <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
                 <Setter TargetName="SortArrow" Property="Text" Value="{x:Static fonts:LucideFontIcons.ChevronDown}" />
-            </DataTrigger>
+            </Trigger>
         </DataTemplate.Triggers>
     </DataTemplate>
 

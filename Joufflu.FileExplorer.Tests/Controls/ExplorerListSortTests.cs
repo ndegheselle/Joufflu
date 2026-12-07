@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Joufflu.Assets.Fonts;
 using Joufflu.FileExplorer.Controls;
 using Joufflu.FileExplorer.Controls.Base;
 using Joufflu.FileExplorer.FileSystem;
@@ -78,6 +79,13 @@ public class ExplorerListSortTests
         header.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, header));
     }
 
+    /// <summary>The arrow in the header of <paramref name="column"/>.</summary>
+    private FontIcon Arrow(GridViewColumn column)
+    {
+        GridViewColumnHeader header = Headers.Single(item => item.Column == column);
+        return Descendants(header).OfType<FontIcon>().Single(icon => icon.Name == "SortArrow");
+    }
+
     private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
@@ -107,6 +115,33 @@ public class ExplorerListSortTests
 
         Assert.That(Names, Is.EqualTo(new[] { "b.txt", "a.txt", "Sub" }));
         Assert.That(_list.SortDirection, Is.EqualTo(ListSortDirection.Descending));
+    }
+
+    [Test]
+    public void The_sorted_column_shows_an_arrow()
+    {
+        Assert.That(Arrow(Column("Name")).Visibility, Is.EqualTo(Visibility.Visible));
+        Assert.That(Arrow(Column("Name")).Text, Is.EqualTo(LucideFontIcons.ChevronUp));
+        Assert.That(Arrow(Column("Size")).Visibility, Is.EqualTo(Visibility.Collapsed));
+    }
+
+    [Test]
+    public void The_arrow_points_down_when_the_order_is_reversed()
+    {
+        Click(Column("Name"));
+        Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+
+        Assert.That(Arrow(Column("Name")).Text, Is.EqualTo(LucideFontIcons.ChevronDown));
+    }
+
+    [Test]
+    public void The_arrow_moves_to_the_column_sorted_on()
+    {
+        Click(Column("Size"));
+        Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+
+        Assert.That(Arrow(Column("Size")).Visibility, Is.EqualTo(Visibility.Visible));
+        Assert.That(Arrow(Column("Name")).Visibility, Is.EqualTo(Visibility.Collapsed));
     }
 
     [Test]
