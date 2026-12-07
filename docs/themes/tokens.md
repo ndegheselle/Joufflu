@@ -64,7 +64,7 @@ is right in a light and in a dark theme and no theme defines them.
 
 | Brush | Used for |
 |---|---|
-| `XBase` | The background. |
+| `XBase0` | The background. |
 | `XBorder0` | The base mixed 10% toward `Foreground`: the border, and the parts that sit on the base (a header, a track, a tag). |
 | `XBorder1` | The border mixed 10% toward `Foreground`: a border that must stand out from a `XBorder0` background (the border of a `CardSecondary`), and the border of an interacted control. |
 | `XInteraction` | The base mixed 10% toward `Foreground`: the background of an interacted control. |
@@ -87,7 +87,15 @@ their `Border0`, `Border1` and `Interaction` brushes following:
 ```
 
 `ColorFallback` is public: a library of your own can declare an optional colour the same way (see
-`Joufflu/Styles/Brushes.xaml`).
+`Joufflu/Styles/Brushes.xaml`). So is `ColorShade`, which derives the three other brushes: it mixes
+`Color` toward `Toward` by `Amount` (0 to 1) and exposes the mix as `Result`.
+
+```xml
+<joufflu:ColorShade x:Key="HoverShade" Amount="0.1"
+    Color="{DynamicResource {x:Static joufflu:Colors.PrimaryColor}}"
+    Toward="{DynamicResource {x:Static joufflu:Colors.PrimaryForegroundColor}}" />
+<SolidColorBrush Color="{Binding Result, Source={StaticResource HoverShade}}" />
+```
 
 ### Text
 
@@ -161,7 +169,7 @@ Distances between things rather than inside them.
 |---|---|---|
 | `Spacing` | `Thickness` | Standard gap between sibling elements and page padding (`12`). Feed it to [`Spacing.Gap`](../toolkit/spacing.md). |
 | `TitleBarHeight` | `double` | Height of the custom window title bar (`30`). |
-| `TitleBarHeightOffset` | `Thickness` | `Top` only, used as a margin to push content below an overlapping title bar. |
+| `TitleBarHeightOffset` | `Thickness` | `Top` only, used as a margin to push content below an overlapping title bar. It is built from `TitleBarHeight` once, at load: when you override `TitleBarHeight`, override it too. |
 
 ### Control heights
 

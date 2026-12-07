@@ -8,7 +8,7 @@ using DataObject = Joufflu.Data.Model.DataObject;
 namespace Joufflu.Data.Controls;
 
 /// <summary>
-/// What <see cref="DataFill"/> and <see cref="DataEdit"/> share: the node they show and what its
+/// What <see cref="DataFill"/>, <see cref="DataForm"/> and <see cref="DataEdit"/> share: the node they show and what its
 /// fields can be forced to.
 /// <para>
 /// Only the content binds to the control itself: the control keeps its host's DataContext, so

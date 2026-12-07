@@ -6,28 +6,30 @@
     <!--
         A high contrast "Debug" palette: every token gets its own loud, unrelated colour so you can tell
         at a glance which token paints which part of a control. Not meant to look good.
-        Legend: Foreground white | Stroke magenta | Background black, Middleground navy |
-        Primary orange, Secondary purple,
-        Success lime, Info blue, Warning yellow, Danger red (each: base, Content = text on it; the hover is derived from the base).
+        Legend: Foreground white | Base0 yellow, Base1 magenta, Base2 cyan |
+        Primary red, Secondary blue, Success green, Info blue, Warning yellow, Danger red
+        (each: the fill, and XForeground = text on it; the hover is derived from the fill).
+        No category base is set, so Display, Input and Action fall back to Base0/1/2 and their borders
+        and interaction brushes are derived from those.
     -->
 
     <!--  Foreground  -->
     <Color x:Key="{x:Static joufflu:Colors.ForegroundColor}">#FFFFFFFF</Color>
 
-    <!--  Background  -->
+    <!--  Global bases  -->
     <Color x:Key="{x:Static joufflu:Colors.Base0Color}">Yellow</Color>
     <Color x:Key="{x:Static joufflu:Colors.Base1Color}">Magenta</Color>
     <Color x:Key="{x:Static joufflu:Colors.Base2Color}">Cyan</Color>
 
-    <!--  Primary: orange, black content  -->
+    <!--  Primary: red, black content  -->
     <Color x:Key="{x:Static joufflu:Colors.PrimaryColor}">Red</Color>
     <Color x:Key="{x:Static joufflu:Colors.PrimaryForegroundColor}">#FF000000</Color>
 
-    <!--  Secondary: purple, white content  -->
+    <!--  Secondary: blue, white content  -->
     <Color x:Key="{x:Static joufflu:Colors.SecondaryColor}">Blue</Color>
     <Color x:Key="{x:Static joufflu:Colors.SecondaryForegroundColor}">#FFFFFFFF</Color>
 
-    <!--  Success: lime, black content  -->
+    <!--  Success: green, black content  -->
     <Color x:Key="{x:Static joufflu:Colors.SuccessColor}">Green</Color>
     <Color x:Key="{x:Static joufflu:Colors.SuccessForegroundColor}">#FF000000</Color>
 

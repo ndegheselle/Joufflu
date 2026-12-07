@@ -18,7 +18,7 @@ control belongs to, then follow its rules. A control derived from a native one
 | **Action** | Runs something: a button, a toggle, an item of a display | `ActionBase0/Border0/Border1/InteractionBrush`, `ActionRadius`, `ActionThickness`, `ActionPaddingXs`…`Lg`, `HeightXs`…`Lg` | On hover the border turns `ActionBorder1Brush` and the background `ActionInteractionBrush`; moved down when pressed, no focus border |
 
 In every category, disabled is `DisabledOpacity`, selected and checked are the primary,
-and sizes follow `Sizing.Size`. [Design tokens](../themes/tokens.html) lists each key with
+and sizes follow `Sizing.Size`. [Design tokens](../themes/tokens.md) lists each key with
 its role and fallback.
 
 ## Example: an input

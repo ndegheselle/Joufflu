@@ -157,7 +157,9 @@ Use the brush in UI; the colour is for gradients and animations.
 
 The controls never read the global bases: they read a category, so a custom control picks the
 category it belongs to. The category base is its only colour, and optional; a theme that leaves it
-out gets the global one through a `ColorFallback` (public, in `Joufflu`). A theme overrides one category alone:
+out gets the global one through a `ColorFallback` (public, in `Joufflu`). The derived brushes come from a
+`ColorShade` (public too): it mixes `Color` toward `Toward` by `Amount` (0 to 1) into `Result`, so an app can
+derive its own shades the same way (`Color="{Binding Result, Source={StaticResource MyShade}}"`). A theme overrides one category alone:
 `<Color x:Key="{x:Static joufflu:Colors.InputBase0Color}">#FFFFFF</Color>`.
 
 State rules, the same for every control: an interaction turns the border to `XBorder1Brush` and the

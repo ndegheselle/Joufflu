@@ -530,6 +530,12 @@
                             </nav:NavigationItem.Icon>
                             Sources
                         </nav:NavigationItem>
+                        <nav:NavigationItem TargetType="{x:Type fileExplorer:ExplorerMenusSamplesViewModel}">
+                            <nav:NavigationItem.Icon>
+                                <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Menu}" />
+                            </nav:NavigationItem.Icon>
+                            Menus and drops
+                        </nav:NavigationItem>
                     </nav:NavigationGroup>
                 </nav:NavigationMenu>
 

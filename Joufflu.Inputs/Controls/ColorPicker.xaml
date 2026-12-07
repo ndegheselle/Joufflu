@@ -264,7 +264,7 @@
                                             Value="{Binding Alpha, Mode=TwoWay}" />
                                     </Grid>
 
-                                    <!--  Swatch + hex + opacity readout  -->
+                                    <!--  Hex and opacity (%) values  -->
                                     <Grid toolkit:Spacing.Gap="4">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />

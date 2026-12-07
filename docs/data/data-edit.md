@@ -2,7 +2,7 @@
 title: Data edit
 parent: Data
 grand_parent: Joufflu controls
-nav_order: 2
+nav_order: 3
 ---
 
 # Data edit
@@ -12,12 +12,16 @@ nav_order: 2
 `DataEdit` builds a node freely: add properties and array items of any type, rename keys,
 set values, remove rows.
 
+```csharp
+public DataObject Node { get; set; } = new("");
+```
+
 ```xml
 <data:DataEdit Node="{Binding Node}" />
 ```
 
 ```csharp
-public DataObject Node { get; set; } = new("");
+Json = Node.ToToken()?.ToString();
 ```
 
 - New properties are named `key`, `key 1`, `key 2`…; a duplicate key is flagged on its text box.

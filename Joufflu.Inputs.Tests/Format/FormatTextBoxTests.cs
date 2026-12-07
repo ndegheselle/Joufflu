@@ -4,7 +4,8 @@ using Joufflu.Inputs.Controls.Format;
 namespace Joufflu.Inputs.Tests.Format;
 
 /// <summary>
-/// The format the samples use: three unpadded, non-nullable numbers rendered "0h 0m 0s".
+/// Most tests use a duration format: three unpadded, non-nullable numbers rendered "0h 0m 0s"
+/// (see <c>HoursMinutesSeconds</c>).
 /// </summary>
 [Apartment(ApartmentState.STA)]
 public class FormatTextBoxTests

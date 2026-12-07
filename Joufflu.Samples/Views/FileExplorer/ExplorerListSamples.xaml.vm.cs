@@ -33,6 +33,16 @@ public class ExplorerListSamplesViewModel : ObservableObject
         </fileExplorer:ExplorerList>
         """;
 
+    public string ExplorerListSortingCode =>
+        """
+        <fileExplorer:ExplorerList Source="{Binding Source}">
+            <fileExplorer:ExplorerList.ExtraColumns>
+                <GridViewColumn Header="Full path" Width="260" DisplayMemberBinding="{Binding Path}"
+                                base:ExplorerColumn.SortMember="Path" />
+            </fileExplorer:ExplorerList.ExtraColumns>
+        </fileExplorer:ExplorerList>
+        """;
+
     public string ExplorerListFilterCode =>
         "<fileExplorer:ExplorerList Source=\"{Binding Source}\" VisibleNodes=\"Files\" />";
 

@@ -107,7 +107,7 @@ namespace Joufflu.FileExplorer.Controls.Base
 
         /// <summary>
         /// Removes the items running a command that changes the nodes (rename, copy, cut, paste, delete, new
-        /// directory), from a menu of ours or of the app alike, then the separators left at an end or doubled.
+        /// directory, extract) or marked <see cref="ExplorerMenu.IsChangingProperty"/>, from a menu of ours or of the app alike, then the separators left at an end or doubled.
         /// </summary>
         internal void RemoveChangingItems(ItemCollection items)
         {

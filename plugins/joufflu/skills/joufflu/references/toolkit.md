@@ -37,7 +37,7 @@ gap after it, so it keeps one trailing gap on its right and bottom edges.
 
 Every native `ToolTip` is themed: its style places it on a side of the element with a small gap
 (not at the mouse), centred by default, and flips it at screen edges. Set it the usual way.
-`Tooltip` was named `ThemedTooltip`; its `Placement` takes a `PopupSide` (was `TooltipPlacement`, same values).
+Its `Placement` takes a `PopupSide`.
 
 ```xml
 <Button Content="Save" ToolTip="Save your changes" toolkit:Tooltip.Placement="Top" />

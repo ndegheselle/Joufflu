@@ -91,6 +91,38 @@ Navigator.Navigate(typeof(HomeViewModel));
 Navigator.Navigate(new HomeViewModel());
 ```
 
+## A navigator of your own
+
+The menu's `Navigator` property takes an `INavigator`, so `Navigator` is only the
+default. A custom one implements four members:
+
+- `Navigate(Type?)`: called when an item is clicked, with its `TargetType`.
+- `Navigate(object?)`: shows a page instance.
+- `CurrentPage`: read when the menu is attached, to select the matching item.
+- `Navigated`: raise it after each change of page, with the new page. The menu
+  listens to it to keep the selected item in sync.
+
+```csharp
+public class LoggingNavigator : INavigator
+{
+    public object? CurrentPage { get; private set; }
+
+    public event EventHandler<object?>? Navigated;
+
+    public void Navigate(Type? type) => Navigate(type == null ? null : Activator.CreateInstance(type));
+
+    public void Navigate(object? page)
+    {
+        CurrentPage = page;
+        Debug.WriteLine($"Shown {page?.GetType().Name}");
+        Navigated?.Invoke(this, page);
+    }
+}
+```
+
+Only `Navigator` calls the `IPage` methods below: a custom navigator calls them
+itself if its pages need them.
+
 ## Page lifecycle
 
 A page doesn't have to implement anything. One that wants to know when it is shown

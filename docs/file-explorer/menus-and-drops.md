@@ -22,11 +22,17 @@ generic to the most specific. To add items to the file menu, derive a node type 
 `FileSystemFile` and give it a template holding only the new items:
 
 ```csharp
+// A file of the disk with a menu of its own
 public class ReportFile(FileInfo file, IExplorerDirectory? parent) : FileSystemFile(file, parent);
 
-// The source creates them
-protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirectory? parent)
-    => entry is FileInfo file && file.Extension == ".pdf" ? new ReportFile(file, parent) : base.CreateNode(entry, parent);
+// The source creates them, and holds the command: the menu items are bound to the menu context
+public class ReportFilesSource : FileSystemSource
+{
+    public IRelayCommand<IExplorerNode?> SendCommand { get; }
+
+    protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirectory? parent)
+        => entry is FileInfo file && file.Extension == ".pdf" ? new ReportFile(file, parent) : base.CreateNode(entry, parent);
+}
 ```
 
 ```xml

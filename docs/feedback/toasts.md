@@ -49,6 +49,9 @@ toasts.Error("Failed.");
 toasts.Show(new ToastOptions { Message = "Sticky", Duration = TimeSpan.Zero });
 ```
 
+A toast's `ToastType` is `Info`, `Success`, `Warning`, `Danger` or `Loading`. There is
+no `Error` type: `Error()` shows a `Danger` toast.
+
 A `Duration` of `TimeSpan.Zero` makes a toast sticky: it stays until the user
 closes it.
 

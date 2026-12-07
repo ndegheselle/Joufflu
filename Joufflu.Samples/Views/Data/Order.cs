@@ -26,7 +26,7 @@ public class Order
     public required string Customer { get; set; }
     [Required]
     public DateTime PlacedOn { get; set; }
-    [Description("Whatever")]
+    [Description("How the order reaches the customer.")]
     public EnumDelivery Delivery { get; set; }
     public bool? IsPaid { get; set; }
     public List<OrderLine> Lines { get; set; } = [];

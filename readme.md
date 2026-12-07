@@ -18,7 +18,7 @@ Its objective is to provide:
 [![Joufflu.Navigation on NuGet](https://img.shields.io/nuget/v/Joufflu.Navigation?label=Joufflu.Navigation&logo=nuget)](https://www.nuget.org/packages/Joufflu.Navigation)
 [![Joufflu.FileExplorer on NuGet](https://img.shields.io/nuget/v/Joufflu.FileExplorer?label=Joufflu.FileExplorer&logo=nuget)](https://www.nuget.org/packages/Joufflu.FileExplorer)
 [![Joufflu.Data on NuGet](https://img.shields.io/nuget/v/Joufflu.Data?label=Joufflu.Data&logo=nuget)](https://www.nuget.org/packages/Joufflu.Data)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE.txt)
 
 ![preview](./images/preview-mix.png)
 
@@ -32,7 +32,7 @@ Controls, in modular packages:
 - 🧩 **Ready-to-use inputs** - numeric, decimal and timespan pickers, searchable and tag combo boxes, file and colour pickers, inline-editable text, dropdowns.
 - 🧭 **Navigation & overlays** - a navigation menu, a view-model-first page container, awaitable modal dialogs and a paging selector.
 - 🗂️ **A file explorer** - breadcrumb, folder tree and file list sharing a source, with shell-backed file operations and nodes of your own.
-- 🧾 **JSON data trees** - fill a value in against a JSON Schema, or build one from scratch.
+- 🧾 **JSON data** - fill a value in against a JSON Schema as a tree or a form, build one from scratch, or show one read only.
 
 Not sure if Joufflu is your fit? See [Joufflu vs other WPF UI libraries](https://ndegheselle.github.io/Joufflu/comparison.html)
 and the copy-paste [recipes](https://ndegheselle.github.io/Joufflu/recipes.html).
@@ -69,7 +69,7 @@ existing views (see [`plugins/joufflu`](./plugins/joufflu/README.md)):
 | **Feedback** (`Joufflu.Feedback`) | `Badge`, `Spinner`, `Toasts` and their `ToastContainer` |
 | **Inputs** (`Joufflu.Inputs`) | `NumericUpDown`, `DecimalUpDown`, `TimeSpanPicker`, `FormatTextBox`, `Search`, `ComboBoxSearch`, `ComboBoxTags`, `TextEditable`, `FilePicker`, `ColorPicker`, `Dropdown` |
 | **Navigation** (`Joufflu.Navigation`) | `NavigationMenu`, `Paging`, `OverlayContainer` and awaitable modal overlays shown by an `Overlayer` |
-| **Data** (`Joufflu.Data`) | `DataFill` filling a value in against a JSON Schema, `DataEdit` building one from scratch, `DataDisplay` showing one read only |
+| **Data** (`Joufflu.Data`) | `DataFill` filling a value in against a JSON Schema as a tree, `DataForm` as a form, `DataEdit` building one from scratch, `DataDisplay` showing one read only |
 | **File explorer** (`Joufflu.FileExplorer`) | `ExplorerList`, `ExplorerTree`, `Explorer`, `ExplorerControlBar` and their `IExplorerSource` |
 
 The last five are the optional Joufflu control packages, all built on the core
@@ -124,12 +124,18 @@ dictionary (merged **after** the Joufflu resources):
 Run the gallery and open **Customize theme** (palette button in the title bar) to tweak these interactively and
 generate a ready-to-merge dictionary.
 
-## Running the samples
+## Contributing
 
 - Targets `net10.0-windows`: needs the .NET 10 SDK, or Visual Studio 2026 with the
   *.NET Desktop development* workload.
+- Clone with the shared standards submodule:
+  `git clone --recurse-submodules https://github.com/ndegheselle/Joufflu.git`
 - Open `Joufflu.sln` and start the `Joufflu.Samples` project to explore
   every control, theme and toolkit helper interactively.
+- Run the tests with `dotnet test Joufflu.sln`.
+- [`AGENTS.md`](./AGENTS.md): repository layout and conventions, and the
+  [`standards`](./standards/readme.md) the code, tests and docs follow.
+- [`PUBLISHING.md`](./PUBLISHING.md): publishing the docs and the NuGet packages.
 
 ## Acknowledgments
 

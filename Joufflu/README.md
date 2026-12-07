@@ -9,7 +9,7 @@ Every control reads its colours through `DynamicResource`, so the whole UI re-th
 live between Light and Dark — no restart, no flicker.
 
 [![Joufflu on NuGet](https://img.shields.io/nuget/v/Joufflu?label=Joufflu&logo=nuget)](https://www.nuget.org/packages/Joufflu)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/ndegheselle/Joufflu/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/ndegheselle/Joufflu/blob/main/LICENSE.txt)
 
 ![preview](https://raw.githubusercontent.com/ndegheselle/Joufflu/main/images/preview-mix.png)
 

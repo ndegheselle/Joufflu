@@ -13,9 +13,9 @@ brushes, dimensions and layout helpers. Every control reads its colours through
 `DynamicResource`, so the whole UI re-themes live between Light and Dark — no
 restart, no flicker.
 
-These pages mirror the controls in the **`Joufflu.Samples`** gallery app — same
-titles, descriptions and code snippets. Each control page lists example markup you
-can paste into your views.
+These pages follow the **`Joufflu.Samples`** gallery app: one page per gallery page,
+with the same examples. Some pages go further than the gallery, with extra sections
+and reference tables. Each control page lists example markup you can paste into your views.
 
 {: .note }
 > **Using an LLM agent?** Point it at the machine-readable
@@ -32,7 +32,7 @@ can paste into your views.
 - 🧩 **Ready-to-use inputs** — numeric, decimal and timespan pickers, searchable and tag combo boxes, file and colour pickers, inline-editable text, dropdowns.
 - 🧭 **Navigation & overlays** — a navigation menu, a view-model-first page container, awaitable modal dialogs and a paging selector.
 - 🗂️ **A file explorer** — breadcrumb, folder tree and file list sharing a source, with shell-backed file operations and nodes of your own.
-- 🧾 **JSON data trees** — fill a value in against a JSON Schema, or build one from scratch.
+- 🧾 **JSON data** — fill a value in against a JSON Schema as a tree or a form, build one from scratch, or show one read only.
 - 🪟 **Custom-chrome window & natives** — a themed application shell plus restyled built-in WPF controls that match out of the box.
 - 📦 **Modular packages** — take just the core styles, or add inputs and navigation only where you need them.
 
@@ -50,7 +50,7 @@ can paste into your views.
 | [Themes](themes/index.md) | The application shell (`ThemedWindow`), `ThemeManager`, the design tokens and the live theme customizer |
 | [Native controls](natives/index.md) | Text sizes and muted text, `FontIcon` and `Chevron`, the `Card` styles, buttons and toggle buttons (solid, soft & outline variants) |
 | [Toolkit](toolkit/index.md) | Sizing, spacing, derived dimensions, tooltips, animation, drag and drop, shared width, creating a custom control |
-| [Joufflu controls](controls/index.md) | The optional packages: [Feedback](feedback/index.md) (`Badge`, `Spinner`, toasts), [Inputs](inputs/index.md) (numeric, search, combo boxes, pickers, `Dropdown`…), [Navigation](navigation/index.md) (`NavigationMenu`, overlays, `Paging`), [Data](data/index.md) (`DataFill`, `DataEdit`, `DataDisplay`) and [File explorer](file-explorer/index.md) |
+| [Joufflu controls](controls/index.md) | The optional packages: [Feedback](feedback/index.md) (`Badge`, `Spinner`, toasts), [Inputs](inputs/index.md) (numeric, search, combo boxes, pickers, `Dropdown`…), [Navigation](navigation/index.md) (`NavigationMenu`, overlays, `Paging`), [Data](data/index.md) (`DataFill`, `DataForm`, `DataEdit`, `DataDisplay`) and [File explorer](file-explorer/index.md) |
 
 ## Getting started
 

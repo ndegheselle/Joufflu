@@ -16,9 +16,9 @@ brushes, dimensions and layout helpers. Every control reads its colours through
 `DynamicResource`, so the whole UI re-themes live between Light and Dark — no
 restart, no flicker.
 
-These pages mirror the controls in the **`Joufflu.Samples`** gallery app — same
-titles, descriptions and code snippets. Each control page lists example markup you
-can paste into your views.
+These pages follow the **`Joufflu.Samples`** gallery app: one page per gallery page,
+with the same examples. Some pages go further than the gallery, with extra sections
+and reference tables. Each control page lists example markup you can paste into your views.
 
 {: .note }
 > **Using an LLM agent?** Point it at the machine-readable
@@ -35,7 +35,7 @@ can paste into your views.
 - 🧩 **Ready-to-use inputs** — numeric, decimal and timespan pickers, searchable and tag combo boxes, file and colour pickers, inline-editable text, dropdowns.
 - 🧭 **Navigation & overlays** — a navigation menu, a view-model-first page container, awaitable modal dialogs and a paging selector.
 - 🗂️ **A file explorer** — breadcrumb, folder tree and file list sharing a source, with shell-backed file operations and nodes of your own.
-- 🧾 **JSON data trees** — fill a value in against a JSON Schema, or build one from scratch.
+- 🧾 **JSON data** — fill a value in against a JSON Schema as a tree or a form, build one from scratch, or show one read only.
 - 🪟 **Custom-chrome window & natives** — a themed application shell plus restyled built-in WPF controls that match out of the box.
 - 📦 **Modular packages** — take just the core styles, or add inputs and navigation only where you need them.
 
@@ -53,7 +53,7 @@ can paste into your views.
 | [Themes](themes/index.md) | The application shell (`ThemedWindow`), `ThemeManager`, the design tokens and the live theme customizer |
 | [Native controls](natives/index.md) | Text sizes and muted text, `FontIcon` and `Chevron`, the `Card` styles, buttons and toggle buttons (solid, soft & outline variants) |
 | [Toolkit](toolkit/index.md) | Sizing, spacing, derived dimensions, tooltips, animation, drag and drop, shared width, creating a custom control |
-| [Joufflu controls](controls/index.md) | The optional packages: [Feedback](feedback/index.md) (`Badge`, `Spinner`, toasts), [Inputs](inputs/index.md) (numeric, search, combo boxes, pickers, `Dropdown`…), [Navigation](navigation/index.md) (`NavigationMenu`, overlays, `Paging`), [Data](data/index.md) (`DataFill`, `DataEdit`, `DataDisplay`) and [File explorer](file-explorer/index.md) |
+| [Joufflu controls](controls/index.md) | The optional packages: [Feedback](feedback/index.md) (`Badge`, `Spinner`, toasts), [Inputs](inputs/index.md) (numeric, search, combo boxes, pickers, `Dropdown`…), [Navigation](navigation/index.md) (`NavigationMenu`, overlays, `Paging`), [Data](data/index.md) (`DataFill`, `DataForm`, `DataEdit`, `DataDisplay`) and [File explorer](file-explorer/index.md) |
 
 ## Getting started
 
@@ -109,7 +109,8 @@ To explore everything interactively, run the **`Joufflu.Samples`** project.
 Builds a small MVVM app on `Joufflu.Navigation`: a collapsible side menu that
 switches pages, a shared shell view model owning the navigation services, an
 example page, and a modal overlay plus a toast raised from it. The result
-matches the wiring the **`Joufflu.Samples`** gallery uses.
+is close to the wiring the **`Joufflu.Samples`** gallery uses (the gallery builds
+each page the first time it is shown).
 
 {: .note }
 > Assumes the packages are installed and `App.xaml` merges the Joufflu resource
@@ -1075,7 +1076,7 @@ is right in a light and in a dark theme and no theme defines them.
 
 | Brush | Used for |
 |---|---|
-| `XBase` | The background. |
+| `XBase0` | The background. |
 | `XBorder0` | The base mixed 10% toward `Foreground`: the border, and the parts that sit on the base (a header, a track, a tag). |
 | `XBorder1` | The border mixed 10% toward `Foreground`: a border that must stand out from a `XBorder0` background (the border of a `CardSecondary`), and the border of an interacted control. |
 | `XInteraction` | The base mixed 10% toward `Foreground`: the background of an interacted control. |
@@ -1098,7 +1099,15 @@ their `Border0`, `Border1` and `Interaction` brushes following:
 ```
 
 `ColorFallback` is public: a library of your own can declare an optional colour the same way (see
-`Joufflu/Styles/Brushes.xaml`).
+`Joufflu/Styles/Brushes.xaml`). So is `ColorShade`, which derives the three other brushes: it mixes
+`Color` toward `Toward` by `Amount` (0 to 1) and exposes the mix as `Result`.
+
+```xml
+<joufflu:ColorShade x:Key="HoverShade" Amount="0.1"
+    Color="{DynamicResource {x:Static joufflu:Colors.PrimaryColor}}"
+    Toward="{DynamicResource {x:Static joufflu:Colors.PrimaryForegroundColor}}" />
+<SolidColorBrush Color="{Binding Result, Source={StaticResource HoverShade}}" />
+```
 
 ### Text
 
@@ -1172,7 +1181,7 @@ Distances between things rather than inside them.
 |---|---|---|
 | `Spacing` | `Thickness` | Standard gap between sibling elements and page padding (`12`). Feed it to [`Spacing.Gap`](../toolkit/spacing.md). |
 | `TitleBarHeight` | `double` | Height of the custom window title bar (`30`). |
-| `TitleBarHeightOffset` | `Thickness` | `Top` only, used as a margin to push content below an overlapping title bar. |
+| `TitleBarHeightOffset` | `Thickness` | `Top` only, used as a margin to push content below an overlapping title bar. It is built from `TitleBarHeight` once, at load: when you override `TitleBarHeight`, override it too. |
 
 ### Control heights
 
@@ -1899,12 +1908,12 @@ from:
 
 `Derive.BorderThickness`, `Derive.CornerRadius` and `Derive.Margin` build the
 value on the element instead, from a real `DynamicResource`. A scalar edited at
-runtime — by the [theme customizer](../themes/customize-theme.html), for instance — flows
+runtime — by the [theme customizer](../themes/customize-theme.md), for instance — flows
 straight through, and no derived resource key has to be declared or re-pushed by
 hand.
 
 Point it at the key of the category the element belongs to (`DisplayThickness`,
-`DisplayRadius`, `InputRadius`, `ActionRadius`…, see [Design tokens](../themes/tokens.html)), so the
+`DisplayRadius`, `InputRadius`, `ActionRadius`…, see [Design tokens](../themes/tokens.md)), so the
 part follows the rest of the control when a theme reshapes that category. The global `Thickness` and
 `Radius` are for an app's own layout.
 
@@ -2061,10 +2070,6 @@ tooltip wraps: `320` by default.
 > sets that property itself. A `ToolTip` set from a
 > trigger composes as usual — the [navigation menu](../navigation/navigation-menu.md)
 > gives each item a right-placed tooltip only while the menu is collapsed.
-
-{: .note }
-> `Tooltip` was named `ThemedTooltip` before. Its `Placement` takes a `PopupSide`, which
-> replaces `TooltipPlacement` with the same values.
 
 ## PopupPlacement
 
@@ -2485,7 +2490,7 @@ control belongs to, then follow its rules. A control derived from a native one
 | **Action** | Runs something: a button, a toggle, an item of a display | `ActionBase0/Border0/Border1/InteractionBrush`, `ActionRadius`, `ActionThickness`, `ActionPaddingXs`…`Lg`, `HeightXs`…`Lg` | On hover the border turns `ActionBorder1Brush` and the background `ActionInteractionBrush`; moved down when pressed, no focus border |
 
 In every category, disabled is `DisabledOpacity`, selected and checked are the primary,
-and sizes follow `Sizing.Size`. [Design tokens](../themes/tokens.html) lists each key with
+and sizes follow `Sizing.Size`. [Design tokens](../themes/tokens.md) lists each key with
 its role and fallback.
 
 ## Example: an input
@@ -2705,8 +2710,8 @@ tokens, so they follow the theme like the natives do.
 | [Feedback](../feedback/index.md) | `Joufflu.Feedback` | `Badge`, `Spinner`, toasts |
 | [Inputs](../inputs/index.md) | `Joufflu.Inputs` | `NumericUpDown`, `DecimalUpDown`, `TimeSpanPicker`, `FormatTextBox`, `Search`, `ComboBoxSearch`, `ComboBoxTags`, `TextEditable`, `FilePicker`, `ColorPicker`, `Dropdown` |
 | [Navigation](../navigation/index.md) | `Joufflu.Navigation` | `NavigationMenu`, overlays (modal dialogs), `Paging` |
-| [Data](../data/index.md) | `Joufflu.Data` | `DataFill`, `DataEdit`, `DataDisplay` |
-| [File explorer](../file-explorer/index.md) | `Joufflu.FileExplorer` | `ExplorerList`, `ExplorerTree`, `Explorer` and their sources |
+| [Data](../data/index.md) | `Joufflu.Data` | `DataFill`, `DataForm`, `DataEdit`, `DataDisplay` |
+| [File explorer](../file-explorer/index.md) | `Joufflu.FileExplorer` | `ExplorerList`, `ExplorerTree`, `Explorer`, `ExplorerControlBar` and their sources |
 
 ---
 
@@ -2835,6 +2840,9 @@ toasts.Warning("Careful.");
 toasts.Error("Failed.");
 toasts.Show(new ToastOptions { Message = "Sticky", Duration = TimeSpan.Zero });
 ```
+
+A toast's `ToastType` is `Info`, `Success`, `Warning`, `Danger` or `Loading`. There is
+no `Error` type: `Error()` shows a `Danger` toast.
 
 A `Duration` of `TimeSpan.Zero` makes a toast sticky: it stays until the user
 closes it.
@@ -3277,9 +3285,8 @@ When the popup does not fit on the screen, it flips to the opposite side.
 ```
 
 {: .note }
-> `Dropdown.Placement` and its `DropdownPlacement` corners are gone: `BottomRight` is
-> now `Side="Bottom"` with `Alignment="End"`, `TopLeft` is `Side="Top"`. A tooltip on the
-> same button keeps its own `Tooltip.Placement`, so the two popups are placed apart.
+> A tooltip on the same button keeps its own `Tooltip.Placement`, so the two popups are
+> placed apart.
 
 ## Button style
 
@@ -3481,6 +3488,38 @@ instance directly:
 Navigator.Navigate(typeof(HomeViewModel));
 Navigator.Navigate(new HomeViewModel());
 ```
+
+## A navigator of your own
+
+The menu's `Navigator` property takes an `INavigator`, so `Navigator` is only the
+default. A custom one implements four members:
+
+- `Navigate(Type?)`: called when an item is clicked, with its `TargetType`.
+- `Navigate(object?)`: shows a page instance.
+- `CurrentPage`: read when the menu is attached, to select the matching item.
+- `Navigated`: raise it after each change of page, with the new page. The menu
+  listens to it to keep the selected item in sync.
+
+```csharp
+public class LoggingNavigator : INavigator
+{
+    public object? CurrentPage { get; private set; }
+
+    public event EventHandler<object?>? Navigated;
+
+    public void Navigate(Type? type) => Navigate(type == null ? null : Activator.CreateInstance(type));
+
+    public void Navigate(object? page)
+    {
+        CurrentPage = page;
+        Debug.WriteLine($"Shown {page?.GetType().Name}");
+        Navigated?.Invoke(this, page);
+    }
+}
+```
+
+Only `Navigator` calls the `IPage` methods below: a custom navigator calls them
+itself if its pages need them.
 
 ## Page lifecycle
 
@@ -3747,9 +3786,13 @@ using DataObject = Joufflu.Data.Model.DataObject; // System.Windows has one too
 
 ## Nodes
 
-The controls take a `Node`: `DataFill` and `DataEdit` edit a `DataObject` root in place,
-`DataDisplay` only shows it, and takes any node or a `JToken`
-([Data display](data-display.md#show-a-node)).
+The controls take a `Node`: `DataFill`, `DataForm` and `DataEdit` edit a `DataObject` root in
+place, `DataDisplay` only shows it, and takes any node or a `JToken`
+([Data display](data-display.md#show-a-jtoken)).
+
+The editors take a `JToken` bound to `Node` too, read as `ToDataNode()` does
+([From JSON](#from-json)). A token that is not an object becomes the only property of an empty
+root, under the key `value`.
 
 | Node | Holds |
 |---|---|
@@ -3787,7 +3830,8 @@ New values start at `null` when nullable, else at the type's default (`""`, `0`,
 today, the first option).
 
 {: .note }
-> Not supported: arrays with a list of item schemas, or with no `items` schema. A schema with no type (`{}`) becomes a value filled in as free text.
+> Not supported: arrays with a list of item schemas, or with no `items` schema. A schema with no type (`{}`) becomes a value filled in as free text, starting at `null`; its
+> `Type` is `Object`, which stands for any JSON value. `ToJsonSchema()` writes it back with no type.
 
 ## To a schema
 
@@ -3801,6 +3845,8 @@ string json = schema.ToJson();
 
 Keys, `Description`, `IsNullable`, `IsRequired`, the enum `Options` and the `x-input` /
 `x-file-filter` of a [form input](data-form.md) are kept; values are not.
+The `Title` and the rules (`minimum`, `maximum`, `minLength`, `maxLength`, `pattern`) are not
+written either, so a form built from the result has no labels or checks of its own.
 
 ## From JSON
 
@@ -3874,8 +3920,17 @@ pattern writes back to it.
 `DataFill` edits the values of a node [built from a schema](index.md#from-a-schema): keys
 and shape are fixed, only values and array items change.
 
+```csharp
+var schema = JsonSchema.FromType<Order>();
+Node = (DataObject)schema.ToDataNode();
+```
+
 ```xml
 <data:DataFill Node="{Binding Node}" ManualValues="{Binding ManualValues}" />
+```
+
+```csharp
+Json = Node?.ToToken()?.ToString();
 ```
 
 - A property's `description` shows as an info tooltip.
@@ -3899,8 +3954,17 @@ To reset, build a new node from the schema.
 [`DataFill`](data-fill.md), but as a form rather than a tree: a labelled field per property,
 objects as groups of fields, arrays as lists of items.
 
+```csharp
+var schema = JsonSchema.FromType<Shipment>();
+Node = (DataObject)schema.ToDataNode();
+```
+
 ```xml
 <data:DataForm Node="{Binding Node}" ManualValues="{Binding ManualValues}" />
+```
+
+```csharp
+Json = Node?.ToToken()?.ToString();
 ```
 
 Each field reads what the schema says of it:
@@ -3978,12 +4042,16 @@ node.Load(JObject.Parse("""{ "Recipients": ["alice@example.com", "bob@example.co
 `DataEdit` builds a node freely: add properties and array items of any type, rename keys,
 set values, remove rows.
 
+```csharp
+public DataObject Node { get; set; } = new("");
+```
+
 ```xml
 <data:DataEdit Node="{Binding Node}" />
 ```
 
 ```csharp
-public DataObject Node { get; set; } = new("");
+Json = Node.ToToken()?.ToString();
 ```
 
 - New properties are named `key`, `key 1`, `key 2`…; a duplicate key is flagged on its text box.
@@ -4164,8 +4232,8 @@ a text without changing the package — see [localization](../themes/localizatio
 ## ExplorerList
 
 Lists the nodes of the opened folder, directories first then by natural name order,
-with each file's size; a click on a header [sorts](#sorting) on its column. Double click a folder to open it, right click a node for its
-menu.
+with each file's size. A click on a header [sorts](#sorting) on its column. Double click
+a folder to open it, right click a node for its menu.
 
 ```xml
 <fileExplorer:ExplorerList Source="{Binding Source}" />
@@ -4212,18 +4280,46 @@ after the others.
 
 The built-in columns sort on `Name`, `ModifiedAt` and `Size`. An extra column sorts once
 it names the property of the nodes it sorts on, a dotted path being allowed; a column
-without one isn't sortable.
+without one isn't sortable. Here the full path column sorts on `Path`.
 
 ```xml
-<GridViewColumn Header="Author" DisplayMemberBinding="{Binding Author}"
-                base:ExplorerColumn.SortMember="Author" />
+xmlns:base="clr-namespace:Joufflu.FileExplorer.Controls.Base;assembly=Joufflu.FileExplorer"
+```
+
+```xml
+<fileExplorer:ExplorerList Source="{Binding Source}">
+    <fileExplorer:ExplorerList.ExtraColumns>
+        <GridViewColumn Header="Full path" Width="260" DisplayMemberBinding="{Binding Path}"
+                        base:ExplorerColumn.SortMember="Path" />
+    </fileExplorer:ExplorerList.ExtraColumns>
+</fileExplorer:ExplorerList>
 ```
 
 `SortMember` (`Name` by default) and `SortDirection` (`Ascending`) give the sort of the
 list, kept when another folder is opened: bind them to start from another order or to
 remember it. A column with a `HeaderTemplate` of its own shows no arrow: the arrow is in
-the default header template, `ExplorerColumn.SortDirection` of the column telling a
-template of yours.
+the default header template. In a template of yours, set
+`base:ExplorerColumn.TrackSortDirection="True"` on an element: its
+`ExplorerColumn.HeaderSortDirection` then follows the sort of the column of its header
+(`null` when it isn't sorted on), for a trigger to show it.
+
+```xml
+<DataTemplate x:Key="MyHeaderTemplate">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Text="{Binding}" />
+        <TextBlock x:Name="Arrow" Text="▲" Visibility="Collapsed"
+                   base:ExplorerColumn.TrackSortDirection="True" />
+    </StackPanel>
+    <DataTemplate.Triggers>
+        <Trigger SourceName="Arrow" Property="base:ExplorerColumn.HeaderSortDirection" Value="Ascending">
+            <Setter TargetName="Arrow" Property="Visibility" Value="Visible" />
+        </Trigger>
+    </DataTemplate.Triggers>
+</DataTemplate>
+```
+
+Don't bind `Column.(base:ExplorerColumn.SortDirection)` from the header instead: that
+path is resolved at run time, where it fails silently.
 
 ## Filtering the nodes
 
@@ -4292,7 +4388,7 @@ parent folder and one copying the path of the opened folder),
 
 `IsReadOnly="True"` keeps browsing and opening, and turns off everything that changes
 the files or carries them elsewhere: rename, copy, cut, paste, delete, new folder,
-dropping and dragging out. Their menu items are removed (in your own menus too, when
+"Extract here", dropping and dragging out. Their menu items are removed (in your own menus too, when
 they run the `ExplorerMenuContext` commands) and their shortcuts do nothing. "Copy
 path" stays, it only copies text.
 
@@ -4550,11 +4646,17 @@ generic to the most specific. To add items to the file menu, derive a node type 
 `FileSystemFile` and give it a template holding only the new items:
 
 ```csharp
+// A file of the disk with a menu of its own
 public class ReportFile(FileInfo file, IExplorerDirectory? parent) : FileSystemFile(file, parent);
 
-// The source creates them
-protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirectory? parent)
-    => entry is FileInfo file && file.Extension == ".pdf" ? new ReportFile(file, parent) : base.CreateNode(entry, parent);
+// The source creates them, and holds the command: the menu items are bound to the menu context
+public class ReportFilesSource : FileSystemSource
+{
+    public IRelayCommand<IExplorerNode?> SendCommand { get; }
+
+    protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirectory? parent)
+        => entry is FileInfo file && file.Extension == ".pdf" ? new ReportFile(file, parent) : base.CreateNode(entry, parent);
+}
 ```
 
 ```xml

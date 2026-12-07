@@ -12,8 +12,17 @@ nav_order: 1
 `DataFill` edits the values of a node [built from a schema](index.md#from-a-schema): keys
 and shape are fixed, only values and array items change.
 
+```csharp
+var schema = JsonSchema.FromType<Order>();
+Node = (DataObject)schema.ToDataNode();
+```
+
 ```xml
 <data:DataFill Node="{Binding Node}" ManualValues="{Binding ManualValues}" />
+```
+
+```csharp
+Json = Node?.ToToken()?.ToString();
 ```
 
 - A property's `description` shows as an info tooltip.

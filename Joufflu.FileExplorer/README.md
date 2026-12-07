@@ -6,16 +6,16 @@ A themed explorer of a folder tree â€” control bar, folder tree and file list â€
 by a source you can replace or extend with nodes of your own.
 
 [![Joufflu.FileExplorer on NuGet](https://img.shields.io/nuget/v/Joufflu.FileExplorer?label=Joufflu.FileExplorer&logo=nuget)](https://www.nuget.org/packages/Joufflu.FileExplorer)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/ndegheselle/Joufflu/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/ndegheselle/Joufflu/blob/main/LICENSE.txt)
 
 ## What's inside
 
 | Piece | Purpose |
 |---|---|
 | `Explorer` | Everything together: control bar, tree, list and a status bar counting the items and the selected ones. |
-| `ExplorerList` | The nodes of the opened folder, with their date and size. Adds columns of your own through `ExtraColumns`. |
+| `ExplorerList` | The nodes of the opened folder, with their date and size. A click on a header sorts on its column. Adds columns of your own through `ExtraColumns`. |
 | `ExplorerTree` | The loaded hierarchy, folders only by default. |
-| `ExplorerControlBar` | Breadcrumb of the opened path, each folder reopened by a click, plus a button going up. |
+| `ExplorerControlBar` | Breadcrumb of the opened path, each folder reopened by a click, with back, forward, parent folder and copy path buttons. |
 | `IExplorerSource` | What the controls display and navigate through. `FileSystemSource` reads a folder of this machine, `FileSystemWatcherSource` keeps up with the changes made to it. |
 | `IExplorerNode` | A node of a source: `FileSystemFile`, `FileSystemDirectory`, or a type of your own. |
 
@@ -25,8 +25,17 @@ folder anywhere opens it for the others.
 Copying, moving, renaming and deleting are handed over to the Windows shell, so they
 come with its progress window, its "replace or skip" prompt and its recycle bin. Nodes
 are dragged and dropped between controls and with the Windows explorer, and the usual
-shortcuts work: `F2` renames (`Tab` validates and renames the next node), `Ctrl+C` / `Ctrl+X` / `Ctrl+V` copy, cut and paste,
-`Delete` removes.
+shortcuts work: `F2` renames (`Tab` validates and renames the next node, `Shift+Tab` the
+previous one), `Ctrl+C` / `Ctrl+X` / `Ctrl+V` copy, cut and paste, `Delete` removes. Select
+several nodes with `Ctrl` and `Shift` clicks, `Ctrl+A`, or a box drawn from the empty space.
+
+- **History**: `Alt+Left` / `Alt+Right`, the mouse side buttons and the bar buttons go back
+  and forward through the opened folders.
+- **Zip files**: "Extract here" extracts a `.zip` into a folder next to it.
+- **Read only**: `IsReadOnly="True"` keeps browsing and opening, and turns off everything
+  that changes the files.
+- **Menus and drops**: add items to the built-in context menus with a template per node type,
+  or change them in `ContextMenuBuilding`. `DropHandlers` decides what a control accepts.
 
 ## Getting started
 

@@ -8,7 +8,8 @@ nav_order: 2
 Builds a small MVVM app on `Joufflu.Navigation`: a collapsible side menu that
 switches pages, a shared shell view model owning the navigation services, an
 example page, and a modal overlay plus a toast raised from it. The result
-matches the wiring the **`Joufflu.Samples`** gallery uses.
+is close to the wiring the **`Joufflu.Samples`** gallery uses (the gallery builds
+each page the first time it is shown).
 
 {: .note }
 > Assumes the packages are installed and `App.xaml` merges the Joufflu resource

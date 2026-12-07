@@ -208,13 +208,15 @@ public class ShellViewModel : ObservableObject, IDisposable
             () => new());
 
         // File explorer (Joufflu.FileExplorer library)
-        Register<ExplorerListSamplesViewModel, ExplorerListSamples>("File explorer / List", "The content of a folder as a list, with extra columns and a filter.",
+        Register<ExplorerListSamplesViewModel, ExplorerListSamples>("File explorer / List", "The content of a folder as a list, with extra columns, sorting and a filter.",
             () => new(Toasts));
         Register<ExplorerTreeSamplesViewModel, ExplorerTreeSamples>("File explorer / Tree", "The folder hierarchy as a tree.",
             () => new(Toasts));
         Register<ExplorerSamplesViewModel, ExplorerSamples>("File explorer / Explorer", "The complete explorer: control bar, tree, list and status bar.",
             () => new(Toasts));
         Register<ExplorerSourcesSamplesViewModel, ExplorerSourcesSamples>("File explorer / Sources", "Feed the explorer from the file system, a live watcher or nodes of your own.",
+            () => new(Toasts));
+        Register<ExplorerMenusSamplesViewModel, ExplorerMenusSamples>("File explorer / Menus and drops", "Add items to the context menus and choose what the controls accept dropped on them.",
             () => new(Toasts));
 
         // The title bar search: an overlay, not a page.

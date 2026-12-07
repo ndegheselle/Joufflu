@@ -1,0 +1,62 @@
+<UserControl
+    x:Class="Joufflu.Samples.Views.FileExplorer.ExplorerMenusSamples"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:Joufflu.FileExplorer.Controls.Base;assembly=Joufflu.FileExplorer"
+    xmlns:c="clr-namespace:Joufflu.Samples.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fileExplorer="clr-namespace:Joufflu.FileExplorer.Controls;assembly=Joufflu.FileExplorer"
+    xmlns:fonts="clr-namespace:Joufflu.Assets.Fonts;assembly=Joufflu"
+    xmlns:joufflu="clr-namespace:Joufflu;assembly=Joufflu"
+    xmlns:local="clr-namespace:Joufflu.Samples.Views.FileExplorer"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="clr-namespace:Joufflu.Toolkit;assembly=Joufflu"
+    d:DataContext="{d:DesignInstance Type=local:ExplorerMenusSamplesViewModel}"
+    mc:Ignorable="d">
+    <ScrollViewer Padding="{DynamicResource {x:Static joufflu:Dimensions.Spacing}}" VerticalScrollBarVisibility="Auto">
+        <StackPanel toolkit:Spacing.Gap="{DynamicResource {x:Static joufflu:Dimensions.Spacing}}">
+            <TextBlock toolkit:Sizing.Size="xl" FontWeight="Bold" TextWrapping="Wrap" Text="Menus and drops" />
+
+            <c:CodeExample
+                Title="Stacked menus"
+                Code="{Binding StackedMenusCode}"
+                Description="The menu of a node is made of the menu templates of all its types, stacked from the most generic to the most specific. To add items to the file menu, derive a node type from FileSystemFile and give it a template holding only the new items. The library does it too : FileSystemSource reads a .zip as a FileSystemArchive, a FileSystemFile whose menu only holds Extract here, placed after OpenWith. Right click Report.pdf, then Archive.zip.">
+                <fileExplorer:Explorer Height="300" Source="{Binding Source}">
+                    <fileExplorer:Explorer.Resources>
+                        <DataTemplate x:Key="{base:ContextMenuTemplateKey local:ReportFile}">
+                            <ContextMenu>
+                                <MenuItem
+                                    base:ExplorerMenu.Anchor="OpenWith"
+                                    base:ExplorerMenu.Placement="After"
+                                    Command="{Binding Source.SendCommand}"
+                                    CommandParameter="{Binding Node}"
+                                    Header="Send by mail">
+                                    <MenuItem.Icon>
+                                        <fonts:FontIcon Text="{x:Static fonts:LucideFontIcons.Mail}" />
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                            </ContextMenu>
+                        </DataTemplate>
+                    </fileExplorer:Explorer.Resources>
+                </fileExplorer:Explorer>
+            </c:CodeExample>
+
+            <c:CodeExample
+                Title="ContextMenuBuilding"
+                Code="{Binding ContextMenuBuildingCode}"
+                Description="For anything templates can't do (removing a built-in item, or a menu depending on the screen rather than on the node type), handle ContextMenuBuilding. It is raised once the templates are stacked, and bubbles, so a handler on an Explorer sees the menus of its tree and list. Find the built-in items with ExplorerMenu.Find. Here no menu has Copy path.">
+                <fileExplorer:Explorer x:Name="NoCopyPathExplorer" Height="300" Source="{Binding Source}" />
+            </c:CodeExample>
+
+            <c:CodeExample
+                Title="Drop handlers"
+                Code="{Binding DropHandlersCode}"
+                Description="DropHandlers decides what a control accepts dropped on it. The handlers are asked in order, and the first one taking the drop handles it. By default, FileDropHandler takes files and directories from the disk, and VirtualFilesDropHandler files that don't exist on the disk (Outlook attachments and mails, files inside a zip). Remove one to refuse what it takes, or add your own : here a text is written into Dropped text.txt.">
+                <StackPanel toolkit:Spacing.Gap="{DynamicResource {x:Static joufflu:Dimensions.Spacing}}">
+                    <TextBox Text="Select this text and drag it onto the explorer." />
+                    <fileExplorer:Explorer x:Name="TextDropExplorer" Height="300" Source="{Binding Source}" />
+                </StackPanel>
+            </c:CodeExample>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

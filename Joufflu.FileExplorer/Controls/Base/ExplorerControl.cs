@@ -42,7 +42,8 @@ public abstract class ExplorerControl : Control
 
     /// <summary>
     /// Only browsing and opening the nodes, false by default : renaming, copying, cutting, pasting, deleting,
-    /// creating a directory, dropping and dragging out are turned off, their menu items and shortcuts with them.
+    /// creating a directory, extracting an archive, dropping and dragging out are turned off, their menu items and
+    /// shortcuts with them.
     /// Inherited, so setting it on an <see cref="Explorer"/> makes its tree and list read only too.
     /// </summary>
     public bool IsReadOnly

@@ -2,6 +2,7 @@
     x:Class="Joufflu.Samples.Views.FileExplorer.ExplorerListSamples"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:Joufflu.FileExplorer.Controls.Base;assembly=Joufflu.FileExplorer"
     xmlns:c="clr-namespace:Joufflu.Samples.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fileExplorer="clr-namespace:Joufflu.FileExplorer.Controls;assembly=Joufflu.FileExplorer"
@@ -18,7 +19,7 @@
             <c:CodeExample
                 Title="ExplorerList"
                 Code="{Binding ExplorerListCode}"
-                Description="Lists the nodes of the opened folder, directories first then by natural name order, with each file's size. Double click a folder to open it, right click a node for its menu.">
+                Description="Lists the nodes of the opened folder, directories first then by natural name order, with each file's size. A click on a header sorts on its column. Double click a folder to open it, right click a node for its menu. Select several nodes as in Windows : Ctrl and Shift clicks, Ctrl+A, or a box drawn from the empty space of the list (with Ctrl held, the box toggles the nodes it touches). A left or right click on the empty space clears the selection.">
                 <fileExplorer:ExplorerList Height="300" Source="{Binding Source}" />
             </c:CodeExample>
 
@@ -41,6 +42,21 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                    </fileExplorer:ExplorerList.ExtraColumns>
+                </fileExplorer:ExplorerList>
+            </c:CodeExample>
+
+            <c:CodeExample
+                Title="Sorting"
+                Code="{Binding ExplorerListSortingCode}"
+                Description="A click on a column header sorts the list on it, a second click reverses the order ; an arrow shows the sorted column. The built-in columns sort on Name, ModifiedAt and Size. An extra column sorts once it names the property of the nodes it sorts on, a dotted path being allowed ; a column without one isn't sortable. Here the full path column sorts on Path.">
+                <fileExplorer:ExplorerList Height="300" Source="{Binding Source}">
+                    <fileExplorer:ExplorerList.ExtraColumns>
+                        <GridViewColumn
+                            Width="260"
+                            base:ExplorerColumn.SortMember="Path"
+                            DisplayMemberBinding="{Binding Path}"
+                            Header="Full path" />
                     </fileExplorer:ExplorerList.ExtraColumns>
                 </fileExplorer:ExplorerList>
             </c:CodeExample>

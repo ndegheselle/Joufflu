@@ -6,8 +6,8 @@ using System.Windows.Media;
 namespace Joufflu.Inputs.Controls
 {
     /// <summary>
-    /// Colour picker: a swatch button that opens a popup with a saturation/brightness square,
-    /// a hue slider, an alpha slider and an editable hex value.
+    /// Colour picker: an editable hex value with a swatch button beside it. The swatch opens a popup
+    /// with a saturation/brightness square, a hue slider, an alpha slider, and the hex and opacity values.
     /// Two-way bindable through <see cref="Color"/>.
     /// </summary>
     [TemplatePart(Name = PartSaturationArea, Type = typeof(FrameworkElement))]

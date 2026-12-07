@@ -72,10 +72,6 @@ tooltip wraps: `320` by default.
 > trigger composes as usual — the [navigation menu](../navigation/navigation-menu.md)
 > gives each item a right-placed tooltip only while the menu is collapsed.
 
-{: .note }
-> `Tooltip` was named `ThemedTooltip` before. Its `Placement` takes a `PopupSide`, which
-> replaces `TooltipPlacement` with the same values.
-
 ## PopupPlacement
 
 `PopupPlacement` places any `Popup` on a side of its `PlacementTarget`, lined up with it,

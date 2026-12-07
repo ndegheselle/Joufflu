@@ -2,48 +2,19 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Joufflu.Feedback;
 using Joufflu.FileExplorer.FileSystem;
-using Joufflu.FileExplorer.Nodes;
 
 namespace Joufflu.Samples.Views.FileExplorer;
 
-public class ExplorerSamplesViewModel : ObservableObject
+public class ExplorerSamplesViewModel : ObservableObject, IDisposable
 {
-    /// <summary>Source of the complete explorer, keeping a navigation of its own.</summary>
-    public IExplorerSource Source { get; private set; }
+    /// <summary>Source of the complete explorer, keeping a navigation of its own and watching the disk.</summary>
+    public FileSystemWatcherSource Source { get; }
 
     public string ExplorerCode =>
         "<fileExplorer:Explorer Source=\"{Binding Source}\" />";
 
     public string ReadOnlyCode =>
         "<fileExplorer:Explorer Source=\"{Binding Source}\" IsReadOnly=\"True\" />";
-
-    /// <summary>Source reading the files as <see cref="NamedFile"/>, for the stacked menu sample.</summary>
-    public NamedFilesSource NamedSource { get; }
-
-    public string StackedMenusCode =>
-        """
-        // A file of the disk with a menu of its own
-        public class NamedFile(FileInfo file, IExplorerDirectory? parent) : FileSystemFile(file, parent);
-
-        // The source creates them, and holds the command : the menu items are bound to the menu context
-        public class NamedFilesSource : FileSystemSource
-        {
-            public IRelayCommand<IExplorerNode?> ShowNameCommand { get; }
-
-            protected override IExplorerNode CreateNode(FileSystemInfo entry, IExplorerDirectory? parent)
-                // Zips are left to the base, which reads them as FileSystemArchive : they keep "Extract here".
-                => entry is FileInfo file && !FileSystemArchive.IsArchive(file) ? new NamedFile(file, parent) : base.CreateNode(entry, parent);
-        }
-
-        <!-- Only the new item : the built-in file items are kept, from the FileSystemFile menu -->
-        <DataTemplate x:Key="{base:ContextMenuTemplateKey local:NamedFile}">
-            <ContextMenu>
-                <MenuItem Header="Show the name"
-                          base:ExplorerMenu.Placement="After" base:ExplorerMenu.Anchor="OpenWith"
-                          Command="{Binding Source.ShowNameCommand}" CommandParameter="{Binding Node}" />
-            </ContextMenu>
-        </DataTemplate>
-        """;
 
     public string CustomNodeTemplateCode =>
         """
@@ -70,8 +41,9 @@ public class ExplorerSamplesViewModel : ObservableObject
     public ExplorerSamplesViewModel(IToastService toasts)
     {
         Source = new FileSystemWatcherSource(Directory.GetCurrentDirectory(), toasts);
-        NamedSource = new NamedFilesSource(Directory.GetCurrentDirectory(), toasts);
-        NamedSource.Open();
         Source.Open();
     }
+
+    /// <summary>Stops watching the directory.</summary>
+    public void Dispose() => Source.Dispose();
 }

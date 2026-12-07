@@ -20,12 +20,12 @@ from:
 
 `Derive.BorderThickness`, `Derive.CornerRadius` and `Derive.Margin` build the
 value on the element instead, from a real `DynamicResource`. A scalar edited at
-runtime — by the [theme customizer](../themes/customize-theme.html), for instance — flows
+runtime — by the [theme customizer](../themes/customize-theme.md), for instance — flows
 straight through, and no derived resource key has to be declared or re-pushed by
 hand.
 
 Point it at the key of the category the element belongs to (`DisplayThickness`,
-`DisplayRadius`, `InputRadius`, `ActionRadius`…, see [Design tokens](../themes/tokens.html)), so the
+`DisplayRadius`, `InputRadius`, `ActionRadius`…, see [Design tokens](../themes/tokens.md)), so the
 part follows the rest of the control when a theme reshapes that category. The global `Thickness` and
 `Radius` are for an app's own layout.
 

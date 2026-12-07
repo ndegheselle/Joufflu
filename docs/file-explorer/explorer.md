@@ -34,7 +34,7 @@ parent folder and one copying the path of the opened folder),
 
 `IsReadOnly="True"` keeps browsing and opening, and turns off everything that changes
 the files or carries them elsewhere: rename, copy, cut, paste, delete, new folder,
-dropping and dragging out. Their menu items are removed (in your own menus too, when
+"Extract here", dropping and dragging out. Their menu items are removed (in your own menus too, when
 they run the `ExplorerMenuContext` commands) and their shortcuts do nothing. "Copy
 path" stays, it only copies text.
 

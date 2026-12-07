@@ -29,17 +29,17 @@ folder for all).
 | Control | Shows |
 |---|---|
 | `Explorer` | Everything: control bar (breadcrumb), tree, list, status bar. Has `ExtraColumns` (passed to its list) |
-| `ExplorerList` | Nodes of the opened folder (folders first, natural order, size column). Multi-selection: Ctrl/Shift click, Ctrl+A, box drawn from empty space (Ctrl toggles). `SelectedNodes` read-only (bind `OneWay`), `View` = sorted/filtered nodes, `ExtraColumns`. Header click sorts (again: reverses), like Windows: directories first ascending, all reversed descending, ties by name, missing values last. `SortMember` (default `Name`), `SortDirection` (bindable); built-in columns `Name`/`ModifiedAt`/`Size`; an extra column sorts with `base:ExplorerColumn.SortMember="Prop"` (dotted path ok), else not sortable; `ExplorerColumn.SortDirection` (read-only) for a custom `HeaderTemplate` |
+| `ExplorerList` | Nodes of the opened folder (folders first, natural order, size column). Multi-selection: Ctrl/Shift click, Ctrl+A, box drawn from empty space (Ctrl toggles). `SelectedNodes` read-only (bind `OneWay`), `View` = sorted/filtered nodes, `ExtraColumns`. Header click sorts (again: reverses), like Windows: directories first ascending, all reversed descending, ties by name, missing values last. `SortMember` (default `Name`), `SortDirection` (bindable); built-in columns `Name`/`ModifiedAt`/`Size`; an extra column sorts with `base:ExplorerColumn.SortMember="Prop"` (dotted path ok), else not sortable; `ExplorerColumn.SortDirection` (read-only) on the column; in a custom `HeaderTemplate` set `base:ExplorerColumn.TrackSortDirection="True"` on an element and trigger on its `base:ExplorerColumn.HeaderSortDirection` (a binding on `Column.(base:ExplorerColumn.SortDirection)` fails silently at run time) |
 | `ExplorerTree` | Loaded hierarchy; folders only by default. Select opens, double-click expands |
 | `ExplorerControlBar` | Breadcrumb/navigation bar alone: back, forward, parent folder buttons, breadcrumb, copy path of the opened folder button (also in read only). `BackCommand`, `ForwardCommand` for a custom template |
 
 `VisibleNodes`: `All`, `Files`, `Directories` (tree default `Directories`, list default `All`).
 
 `IsReadOnly` (all controls, inherited from `Explorer` to its tree and list): browse and open
-only. Rename, copy, cut, paste, delete, new folder, drop and drag out are off; their
+only. Rename, copy, cut, paste, delete, new folder, "Extract here", drop and drag out are off; their
 shortcuts do nothing and their menu items are removed, in custom menus too when bound to
 the `ExplorerMenuContext` commands (`ExplorerMenuContext.IsReadOnly` tells a custom menu).
-"Copy path" stays.
+"Copy path" stays. Custom items that change files: set `base:ExplorerMenu.IsChanging="True"`.
 
 ```xml
 <fileExplorer:Explorer Source="{Binding Source}" />
@@ -54,8 +54,8 @@ the `ExplorerMenuContext` commands (`ExplorerMenuContext.IsReadOnly` tells a cus
 Built in: per-node-type context menus, drag and drop (between controls and with Windows
 Explorer; like Windows, a drop moves within a drive and copies across drives, `Ctrl` forces
 a copy, `Shift` a move), shortcuts `F2` rename (in the box, `Tab`/`Shift+Tab` validate then rename the next/previous node in display order, `ExplorerNodeRename.Next`; the list selects and scrolls to it, protected virtual `RevealNode` for a custom control), `Ctrl+C`/`Ctrl+X`/`Ctrl+V`, `Delete`. Navigation history per source
-(shared by the controls on it): `Alt+Left`/`Alt+Right`, mouse side buttons, bar buttons; folders
-gone since are skipped.
+(shared by the controls on it, read only ones too): `Alt+Left`/`Alt+Right`, mouse side buttons,
+bar buttons; folders gone since are skipped, reopening the current folder records nothing.
 
 ## Sources
 

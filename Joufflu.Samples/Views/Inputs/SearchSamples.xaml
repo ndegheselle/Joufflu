@@ -22,7 +22,19 @@
                 <StackPanel toolkit:Spacing.Gap="4">
                     <inputs:Search toolkit:Sizing.Size="xs" />
                     <inputs:Search toolkit:Sizing.Size="sm" />
-                    <inputs:Search />
+                    <!--  Bound like the snippet: the text beside it shows the last settled search  -->
+                    <Grid toolkit:Spacing.Gap="8,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <inputs:Search SearchCommand="{Binding SearchCommand}" SearchText="{Binding Query}" />
+                        <TextBlock
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Text="{Binding LastSearch}"
+                            TextWrapping="Wrap" />
+                    </Grid>
                     <inputs:Search toolkit:Sizing.Size="lg" />
                 </StackPanel>
             </c:CodeExample>

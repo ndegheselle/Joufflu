@@ -69,9 +69,8 @@ When the popup does not fit on the screen, it flips to the opposite side.
 ```
 
 {: .note }
-> `Dropdown.Placement` and its `DropdownPlacement` corners are gone: `BottomRight` is
-> now `Side="Bottom"` with `Alignment="End"`, `TopLeft` is `Side="Top"`. A tooltip on the
-> same button keeps its own `Tooltip.Placement`, so the two popups are placed apart.
+> A tooltip on the same button keeps its own `Tooltip.Placement`, so the two popups are
+> placed apart.
 
 ## Button style
 

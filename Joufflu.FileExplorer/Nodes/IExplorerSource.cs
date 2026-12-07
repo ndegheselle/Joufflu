@@ -55,7 +55,9 @@ public interface IExplorerSource : INotifyPropertyChanged
 }
 
 /// <summary>
-/// Rename of a node, handed over to <see cref="IExplorerSource.Rename"/> : the node and the name it is given.
+/// Rename typed in a control : the node, the name it is given and the node edited next. The rename box hands it to
+/// the command ending the edition, which passes <see cref="Node"/> and <see cref="Name"/> to
+/// <see cref="IExplorerSource.Rename"/>.
 /// </summary>
 /// <remarks>
 /// The node is carried along with the name, the source keeping no state about an edition in progress : which node is

@@ -30,9 +30,13 @@ using DataObject = Joufflu.Data.Model.DataObject; // System.Windows has one too
 
 ## Nodes
 
-The controls take a `Node`: `DataFill` and `DataEdit` edit a `DataObject` root in place,
-`DataDisplay` only shows it, and takes any node or a `JToken`
-([Data display](data-display.md#show-a-node)).
+The controls take a `Node`: `DataFill`, `DataForm` and `DataEdit` edit a `DataObject` root in
+place, `DataDisplay` only shows it, and takes any node or a `JToken`
+([Data display](data-display.md#show-a-jtoken)).
+
+The editors take a `JToken` bound to `Node` too, read as `ToDataNode()` does
+([From JSON](#from-json)). A token that is not an object becomes the only property of an empty
+root, under the key `value`.
 
 | Node | Holds |
 |---|---|
@@ -70,7 +74,8 @@ New values start at `null` when nullable, else at the type's default (`""`, `0`,
 today, the first option).
 
 {: .note }
-> Not supported: arrays with a list of item schemas, or with no `items` schema. A schema with no type (`{}`) becomes a value filled in as free text.
+> Not supported: arrays with a list of item schemas, or with no `items` schema. A schema with no type (`{}`) becomes a value filled in as free text, starting at `null`; its
+> `Type` is `Object`, which stands for any JSON value. `ToJsonSchema()` writes it back with no type.
 
 ## To a schema
 
@@ -84,6 +89,8 @@ string json = schema.ToJson();
 
 Keys, `Description`, `IsNullable`, `IsRequired`, the enum `Options` and the `x-input` /
 `x-file-filter` of a [form input](data-form.md) are kept; values are not.
+The `Title` and the rules (`minimum`, `maximum`, `minLength`, `maxLength`, `pattern`) are not
+written either, so a form built from the result has no labels or checks of its own.
 
 ## From JSON
 

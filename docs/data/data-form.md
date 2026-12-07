@@ -2,7 +2,7 @@
 title: Data form
 parent: Data
 grand_parent: Joufflu controls
-nav_order: 4
+nav_order: 2
 ---
 
 # Data form
@@ -13,8 +13,17 @@ nav_order: 4
 [`DataFill`](data-fill.md), but as a form rather than a tree: a labelled field per property,
 objects as groups of fields, arrays as lists of items.
 
+```csharp
+var schema = JsonSchema.FromType<Shipment>();
+Node = (DataObject)schema.ToDataNode();
+```
+
 ```xml
 <data:DataForm Node="{Binding Node}" ManualValues="{Binding ManualValues}" />
+```
+
+```csharp
+Json = Node?.ToToken()?.ToString();
 ```
 
 Each field reads what the schema says of it:

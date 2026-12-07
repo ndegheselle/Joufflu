@@ -53,7 +53,9 @@ public static class DataFactory
             if (type.HasFlag(JsonObjectType.Array)) return EnumDataType.Array;
             if (type.HasFlag(JsonObjectType.Object)) return EnumDataType.Object;
 
-            // If no type is declared, guess from the schema's structure
+            // No type declared: items still make it an array. Anything else (`{}`) accepts any JSON
+            // value, which Object stands for: a DataValue of that type holds whatever it is given,
+            // starts at null, is filled in as free text and writes no type back in ToJsonSchema.
             if (schema.Item != null || schema.Items.Count > 0) return EnumDataType.Array;
             return EnumDataType.Object;
         }

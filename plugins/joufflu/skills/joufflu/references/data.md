@@ -15,8 +15,10 @@ using DataObject = Joufflu.Data.Model.DataObject; // always alias: clashes with 
 
 ## Controls
 
-`DataFill` and `DataEdit` edit a `Node` (`DataObject`, two-way) in place and take an optional
-`ManualValues`. `DataDisplay` only takes a `Node` (one-way): any `DataNode` (an object shows its
+`DataFill`, `DataForm` and `DataEdit` edit a `Node` (`DataObject`, two-way) in place and take an
+optional `ManualValues`. A `JToken` bound to their `Node` is read as `ToDataNode()`
+(`DataObjectTypeConverter`); a token that is not an object becomes the only property of an empty
+root, keyed `value`. `DataDisplay` only takes a `Node` (one-way): any `DataNode` (an object shows its
 properties, an array or a value is the first level itself) or a `JToken` bound directly (read as
 `ToDataNode()`). The editors of `DataFill` and `DataEdit` all take the width of the narrowest one
 (`SharedWidth`), so they line up across depths.
@@ -45,6 +47,7 @@ string? json = Node.ToToken()?.ToString();
 `ToDataNode()` follows `$ref` and sets `IsNullable` and `IsRequired` from the schema.
 `node.ToJsonSchema()` does the reverse (types, formats, `Description`, `IsNullable`,
 `IsRequired`, enum `Options` with `x-enumNames`, `x-input` / `x-file-filter` of a `DataValue.Input`; values are not written, time spans use `time-span`).
+`Title` and the rules (`minimum`, `maximum`, `minLength`, `maxLength`, `pattern`) are not written either.
 
 | Schema | `EnumDataType` | Editor | JSON |
 |---|---|---|---|
@@ -58,7 +61,7 @@ string? json = Node.ToToken()?.ToString();
 | `array` | `Array` → `DataArray` (`Values`, `Template`) | tree | array |
 | `object` | `Object` → `DataObject` (`Properties`) | tree | object |
 
-Not supported: arrays with a list of item schemas, or with no `items` schema. A schema with no type (`{}`) becomes a value filled in as free text.
+Not supported: arrays with a list of item schemas, or with no `items` schema. A schema with no type (`{}`) becomes a `DataValue` of `Type` `Object` (any JSON value): filled in as free text, starts at `null`, written back with no type by `ToJsonSchema()`.
 
 Nullable values start at `null`, others at `""`, `0`, `false`, today, `TimeSpan.Zero` or
 the first option. Object keys are unique and case-sensitive (errors on `Key` through

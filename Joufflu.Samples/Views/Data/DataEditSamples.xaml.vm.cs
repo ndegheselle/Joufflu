@@ -16,6 +16,7 @@ public partial class DataEditSamplesViewModel : ObservableObject
     private string? _json;
 
     public string EditCode =>
+        "public DataObject Node { get; set; } = new(\"\");\n\n" +
         "<data:DataEdit Node=\"{Binding Node}\" />\n\n" +
         "Json = Node.ToToken()?.ToString();";
 
